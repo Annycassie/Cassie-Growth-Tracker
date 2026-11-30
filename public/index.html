@@ -394,6 +394,8 @@ function ageBadge(){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(v,d){return v==null||v===''?'-':Number(v).toFixed(d)}
+function degIn(v){return v==null?'':Math.round(0-Number(v)*100)}
+function degTxt(v){if(v==null)return '-';var n=Math.round(Math.abs(Number(v))*100);return (v>0&&n?'远视':'')+n}
 function sgn(v,d){if(v==null)return '-';var n=Number(v);return (n>0?'+':'')+n.toFixed(d)}
 function daysSince(d){return Math.floor((new Date(today()).getTime()-new Date(d).getTime())/864e5)}
 function idxWith(rs,test,from){
@@ -660,7 +662,7 @@ function statusCard(){
     tile('ruler','身高','cm','linear-gradient(155deg,#eaf3ff,#cfe2ff);--ac:#3d63c9','<div class="sv">'+(h?h.v.toFixed(1):'-')+'</div>'+hx,h&&md(h.d))+
     tile('run','体重','kg','linear-gradient(155deg,#e8f9f0,#c3ebd5);--ac:#1c8c64','<div class="sv">'+(w?w.v.toFixed(1):'-')+'</div>'+(wlv?wx.replace('<div class="r2">','<div class="r2 wl'+wlv+'">'):wx),w&&md(w.d))+
     tile('eye','视力','','linear-gradient(155deg,#fff0e2,#ffd8bd);--ac:#cc6a1c',eye,vd&&md(vd))+
-    tile('axis','眼轴','mm','linear-gradient(155deg,#fff4d6,#ffe3a0);--ac:#b07a00',axs+ax+kx,ad&&md(ad))+
+    tile('axis','眼轴','mm','linear-gradient(155deg,#fff4d6,#ffe3a0);--ac:#b07a00',axs+ax,ad&&md(ad))+
     tile('bone','骨龄','','linear-gradient(155deg,#f3eeff,#dccfff);--ac:#7650d3',bone,bal&&md(bal.d))+
     tile('flower','青春发育','','linear-gradient(155deg,#ffe8f1,#ffcde1);--ac:#cf3a7b',pubBody+pubx,pd&&md(pd))+
   '</div>'+note+'</div>';
@@ -718,8 +720,8 @@ function itemHtml(r){
   if(hw.length)lines.push(hw.join(' · ')+(r.src==='hospital'?' (医院)':'')+(r.tod?' · '+r.tod:''));
   var e=[];
   if(r.vl!=null||r.vr!=null)e.push('裸眼 '+fmt(r.vl,1)+'/'+fmt(r.vr,1));
-  if(r.spl!=null||r.spr!=null)e.push('球镜 '+sgn(r.spl,2)+'/'+sgn(r.spr,2));
-  if(r.cyl!=null||r.cyr!=null)e.push('柱镜 '+sgn(r.cyl,2)+'/'+sgn(r.cyr,2));
+  if(r.spl!=null||r.spr!=null)e.push('近视 '+degTxt(r.spl)+'/'+degTxt(r.spr)+' 度');
+  if(r.cyl!=null||r.cyr!=null)e.push('散光 '+degTxt(r.cyl)+'/'+degTxt(r.cyr)+' 度');
   if(r.all!=null||r.alr!=null)e.push('眼轴 '+fmt(r.all,2)+'/'+fmt(r.alr,2)+' mm');
   if(r.k1l!=null||r.k2l!=null||r.k1r!=null||r.k2r!=null)e.push('角膜曲率 左 '+fmt(r.k1l,2)+'/'+fmt(r.k2l,2)+' 右 '+fmt(r.k1r,2)+'/'+fmt(r.k2r,2)+' D');
   else if(r.kl!=null||r.kr!=null)e.push('角膜曲率 ≈'+(r.kl?(337.5/r.kl).toFixed(2):'-')+'/'+(r.kr?(337.5/r.kr).toFixed(2):'-')+' D');
@@ -780,7 +782,7 @@ function addView(){
 
   // card 2
   function pair(lab,idl,idr,vl,vr,plh,txt){
-    var t=txt?'type="text" inputmode="text" autocapitalize="off" autocomplete="off"':'type="number" inputmode="decimal" step="0.01"';
+    var t=txt==='deg'?'type="number" inputmode="numeric" step="1" min="0"':txt?'type="text" inputmode="text" autocapitalize="off" autocomplete="off"':'type="number" inputmode="decimal" step="0.01"';
     return '<div class="lb">'+lab+'</div><input id="'+idl+'" '+t+' value="'+val(vl)+'" placeholder="'+plh+'"><input id="'+idr+'" '+t+' value="'+val(vr)+'" placeholder="'+plh+'">';
   }
   h+='<div class="card addc" data-t="eye" id="c_eye"><h2>'+ic('eye')+'眼睛</h2>'+
@@ -794,8 +796,8 @@ function addView(){
     pair('角膜曲率 K1<small>平坦子午线 D</small>','e_k1l','e_k1r',r.k1l,r.k1r,'42.50')+
     pair('角膜曲率 K2<small>陡峭子午线 D</small>','e_k2l','e_k2r',r.k2l,r.k2r,'43.50')+
     '<div class="axh" id="k_hint">学龄儿童参考:均值 <b>约 43.1~43.3</b> · 正常范围 <b>40~45</b> D</div>'+
-    pair('近视度数<small>球镜 SPH(D)</small>','e_spl','e_spr',r.spl,r.spr,'-1.25',true)+
-    pair('散光度数<small>柱镜 CYL(D)</small>','e_cyl','e_cyr',r.cyl,r.cyr,'-0.50',true)+
+    pair('近视度数<small>单位:度,如 25</small>','e_spl','e_spr',degIn(r.spl),degIn(r.spr),'如 25','deg')+
+    pair('散光度数<small>单位:度,如 25</small>','e_cyl','e_cyr',degIn(r.cyl),degIn(r.cyr),'如 25','deg')+
   '</div>'+
 
   '<label>备注</label><input id="e_note" type="text" value="'+esc(r.vnote||'')+'" placeholder="如 医生建议三个月后复查">'+
@@ -910,6 +912,8 @@ function bindAdd(){
     if(!date)return toast('c_eye','请选择日期');
     var ids=['vl','vr','spl','spr','cyl','cyr','all','alr','k1l','k2l','k1r','k2r'],v={};
     for(var i=0;i<ids.length;i++){v[ids[i]]=pn('e_'+ids[i]);if(Number.isNaN(v[ids[i]]))return toast('c_eye','数字格式不对,请检查')}
+    ['spl','spr','cyl','cyr'].forEach(function(k){if(v[k]!=null){if(v[k]<0||v[k]>2000)v[k]=NaN;else v[k]=(0-Math.round(v[k]))/100||0}});
+    if(['spl','spr','cyl','cyr'].some(function(k){return Number.isNaN(v[k])}))return toast('c_eye','近视、散光请填 0~2000 之间的度数,不用写符号');
     var any=ids.some(function(k){return v[k]!=null});
     if(!any)return toast('c_eye','请至少填写一项眼睛数据');
     var chk=[['vl',0.01,2.5,'视力'],['vr',0.01,2.5,'视力'],['spl',-20,10,'球镜'],['spr',-20,10,'球镜'],['cyl',-10,10,'柱镜'],['cyr',-10,10,'柱镜'],['all',18,32,'眼轴'],['alr',18,32,'眼轴'],['k1l',36,52,'角膜曲率'],['k2l',36,52,'角膜曲率'],['k1r',36,52,'角膜曲率'],['k2r',36,52,'角膜曲率']];
@@ -1267,10 +1271,10 @@ var COLS=[
   ['BMI',function(r){var b=bmi(r);return b==null?null:Math.round(b*100)/100}],
   ['左眼裸眼视力',function(r){return r.vl}],
   ['右眼裸眼视力',function(r){return r.vr}],
-  ['左眼球镜(D)',function(r){return r.spl}],
-  ['右眼球镜(D)',function(r){return r.spr}],
-  ['左眼柱镜(D)',function(r){return r.cyl}],
-  ['右眼柱镜(D)',function(r){return r.cyr}],
+  ['左眼近视(度)',function(r){return r.spl==null?null:Math.round(Math.abs(r.spl)*100)}],
+  ['右眼近视(度)',function(r){return r.spr==null?null:Math.round(Math.abs(r.spr)*100)}],
+  ['左眼散光(度)',function(r){return r.cyl==null?null:Math.round(Math.abs(r.cyl)*100)}],
+  ['右眼散光(度)',function(r){return r.cyr==null?null:Math.round(Math.abs(r.cyr)*100)}],
   ['左眼眼轴(mm)',function(r){return r.all}],
   ['右眼眼轴(mm)',function(r){return r.alr}],
   ['左眼角膜曲率K1(D)',function(r){return r.k1l}],
