@@ -24,7 +24,7 @@ h2 svg{width:30px;height:30px;flex:none}
 label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px;font-weight:600}
 input,select{width:100%;font:inherit;padding:11px 13px;border:2.5px solid var(--line);border-radius:16px;background:#fffdf9;color:var(--ink)}
 input:focus,select:focus{outline:none;border-color:var(--lav);background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 button{font:inherit;border:0;border-radius:999px;padding:13px 18px;background:var(--h);color:#fff;font-weight:800;width:100%;margin-top:14px;box-shadow:0 4px 0 var(--pinkd);transition:transform .08s,box-shadow .08s}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pinkd)}
 button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 4px 0 #ddd0f5}
@@ -229,12 +229,12 @@ button.save svg path:first-child{fill:#fff}
 .eg .axh.warn b{color:#c2570c}
 .st b.kok{color:#1f9d63}
 .st b.kwarn{color:#e8761a}
-.row.r3e{grid-template-columns:1.2fr 1.6fr .58fr;gap:5px}
+.row.r3e{grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,.58fr);gap:5px}
 .row.r3e input,.row.r3e select{padding:11px 2px 11px 8px;font-size:14px;min-width:0;background-position:right 3px center}
 .row.r3e input[type=date]{padding-right:2px}
 .row.r3e input::-webkit-calendar-picker-indicator{display:none}
 .row.r3e>div{min-width:0}
-.row.r2e{grid-template-columns:1fr 1.2fr}
+.row.r2e{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 .row.r2e>div{min-width:0}
 .row.r2e input,.row.r2e select{padding-left:10px;padding-right:6px;font-size:14px}
 .addc input,.addc select,.addc textarea{font-size:14px;padding-top:10px;padding-bottom:10px}
@@ -242,6 +242,8 @@ button.save svg path:first-child{fill:#fff}
 .addc input,.addc select{height:46px;box-sizing:border-box}
 html{overflow-x:hidden;-webkit-text-size-adjust:100%}
 .row>div,.row>label,.card{min-width:0}
+.row>div{overflow:hidden;padding:2px;margin:-2px}
+input[type=date]{width:100%;inline-size:100%;box-sizing:border-box;-webkit-min-logical-width:0;-webkit-min-logical-height:0}
 input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:1.3}
 input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
@@ -282,6 +284,9 @@ button.ths.z{opacity:.72}
 .cyear{display:flex;align-items:center;gap:10px;margin:18px 4px 8px;font-weight:900;color:var(--ink);font-size:15px}
 .cyear i{flex:1;height:0;border-top:2.5px dotted #e8d6bd}
 .cc{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:12px;margin-bottom:10px;border:2.5px solid #fff;box-shadow:0 4px 0 #f4e3cf,0 8px 16px rgba(120,80,40,.06);cursor:pointer}
+.cc{position:relative}
+.cdel{position:absolute;top:6px;right:8px;width:26px;height:26px;min-height:0;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:#b9a9a0;font-size:17px;line-height:24px;font-weight:700;box-shadow:0 1px 3px rgba(120,80,40,.18);z-index:2}
+.cdel:active{transform:none;background:#ffe3e3;color:#d04a4a}
 .cc:active{transform:translateY(2px);box-shadow:0 2px 0 #f4e3cf}
 .cc-ic{width:50px;height:50px;border-radius:16px;padding:7px;flex:none}
 .cc-ic svg{width:100%;height:100%;display:block}
@@ -290,7 +295,7 @@ button.ths.z{opacity:.72}
 .cc-mid small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .cc-mid p{margin:3px 0 0;font-size:13px;font-weight:800}
 .cc-mid small.cn{font-style:normal;color:#9a8db0}
-.cc-md{width:54px;text-align:center;flex:none}
+.cc-md{width:54px;text-align:center;flex:none;padding-top:16px}
 .cc-md svg{width:44px;height:44px;display:block;margin:0 auto}
 .cc-md span{font-size:11px;font-weight:800;color:var(--ink)}
 button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
@@ -343,13 +348,13 @@ load();
 
 // field groups
 var HW=['h','w','src','tod'];
-var EYE=['vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','vsrc','hosp','cyc','vnote'];
+var EYE=['vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','vsrc','hosp','cyc','vnote'];
 var BONE=['ba','bam','bpf','pah','bnote','bhosp'];
 var HOSP2=['青医附院','青岛市立医院','其他'];
 var BPF=['骨精灵','医院测量'];
 var PUB=['pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp','pnote','phosp'];
 var addTab='hw';
-var MEAS=['h','w','vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','ba','pah','pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp'];
+var MEAS=['h','w','vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','ba','pah','pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp'];
 var SRC_HW={self:'自己测量',hospital:'医院检查'};
 var VSRC=['医院眼科','眼镜店/视光中心','学校筛查'];
 var HOSP=['青岛眼科医院','青岛市立医院','青医附院','学校筛查','其他'];
@@ -601,9 +606,14 @@ function statusCard(){
   if(kl||kr){
     var cr=function(a,k){if(!a||!k)return '-';return (a.v/k.v).toFixed(2)};
     var hi=function(a,k){return a&&k&&a.v/k.v>2.9&&childAge()!=null&&childAge()>=6?' hi':''};
-    var kc=function(k){return k&&(k.v<7.5||k.v>8.4)?' class="kwarn"':' class="kok"'};
-    kx='<div class="rf"><div class="r2"><small>角膜曲率</small>左 <b'+kc(kl)+'>'+(kl?kl.v.toFixed(2):'-')+'</b> · 右 <b'+kc(kr)+'>'+(kr?kr.v.toFixed(2):'-')+'</b></div>'+
-       '<div class="r2"><small>轴率比</small>左 <b class="'+hi(al,kl).trim()+'">'+cr(al,kl)+'</b> · 右 <b class="'+hi(ar,kr).trim()+'">'+cr(ar,kr)+'</b></div></div>';
+    var kside=function(a,b,m){
+      var x=latestOf(rs,a),y=latestOf(rs,b);
+      if(x||y){var bad=[x,y].some(function(q){return q&&(q.v<40||q.v>45)});
+        return '<b class="'+(bad?'kwarn':'kok')+'">'+(x?x.v.toFixed(2):'-')+'/'+(y?y.v.toFixed(2):'-')+'</b>'}
+      return m?'<b class="'+((337.5/m.v<40||337.5/m.v>45)?'kwarn':'kok')+'">≈'+(337.5/m.v).toFixed(2)+'</b>':'<b>-</b>';
+    };
+    kx='<div class="rf"><div class="r2"><small>角膜曲率 D (K1/K2)</small></div><div class="r2">左 '+kside('k1l','k2l',kl)+'</div><div class="r2">右 '+kside('k1r','k2r',kr)+'</div>'+
+       '<div class="r2"><small>轴率比 (眼轴/曲率半径)</small></div><div class="r2">左 <b class="'+hi(al,kl).trim()+'">'+cr(al,kl)+'</b> · 右 <b class="'+hi(ar,kr).trim()+'">'+cr(ar,kr)+'</b></div></div>';
   }
   var ax='';
   function latestAny(k){return latestOf(rs,k)}
@@ -711,7 +721,8 @@ function itemHtml(r){
   if(r.spl!=null||r.spr!=null)e.push('球镜 '+sgn(r.spl,2)+'/'+sgn(r.spr,2));
   if(r.cyl!=null||r.cyr!=null)e.push('柱镜 '+sgn(r.cyl,2)+'/'+sgn(r.cyr,2));
   if(r.all!=null||r.alr!=null)e.push('眼轴 '+fmt(r.all,2)+'/'+fmt(r.alr,2)+' mm');
-  if(r.kl!=null||r.kr!=null)e.push('角膜曲率 '+fmt(r.kl,2)+'/'+fmt(r.kr,2)+' mm');
+  if(r.k1l!=null||r.k2l!=null||r.k1r!=null||r.k2r!=null)e.push('角膜曲率 左 '+fmt(r.k1l,2)+'/'+fmt(r.k2l,2)+' 右 '+fmt(r.k1r,2)+'/'+fmt(r.k2r,2)+' D');
+  else if(r.kl!=null||r.kr!=null)e.push('角膜曲率 ≈'+(r.kl?(337.5/r.kl).toFixed(2):'-')+'/'+(r.kr?(337.5/r.kr).toFixed(2):'-')+' D');
   if(e.length)lines.push('👀 '+e.join(' · '));
   if(r.note)lines.push(esc(r.note));
   if(r.vnote)lines.push('眼睛备注:'+esc(r.vnote));
@@ -780,8 +791,9 @@ function addView(){
     pair('裸眼视力','e_vl','e_vr',r.vl,r.vr,'1.0')+
     pair('眼轴 mm','e_all','e_alr',r.all,r.alr,'23.45')+
     axHint(d)+
-    pair('角膜曲率<small>平均 mm</small>','e_kl','e_kr',r.kl,r.kr,'7.80')+
-    '<div class="axh" id="k_hint">学龄儿童参考:均值 <b>7.80~7.84</b> · 正常范围 <b>7.5~8.4</b> mm</div>'+
+    pair('角膜曲率 K1<small>平坦子午线 D</small>','e_k1l','e_k1r',r.k1l,r.k1r,'42.50')+
+    pair('角膜曲率 K2<small>陡峭子午线 D</small>','e_k2l','e_k2r',r.k2l,r.k2r,'43.50')+
+    '<div class="axh" id="k_hint">学龄儿童参考:均值 <b>约 43.1~43.3</b> · 正常范围 <b>40~45</b> D</div>'+
     pair('近视度数<small>球镜 SPH(D)</small>','e_spl','e_spr',r.spl,r.spr,'-1.25',true)+
     pair('散光度数<small>柱镜 CYL(D)</small>','e_cyl','e_cyr',r.cyl,r.cyr,'-0.50',true)+
   '</div>'+
@@ -874,9 +886,9 @@ function bindAdd(){
   var tb=$('add_tabs');
   Array.prototype.forEach.call(tb.children,function(b){b.onclick=function(){addTab=b.dataset.t;showAddTab()}});
   showAddTab();
-  (function(){var kl=$('e_kl'),kr=$('e_kr'),kh=$('k_hint');if(!kl||!kh)return;
-    function chk(){var o=false;[kl,kr].forEach(function(i){var v=parseFloat(i.value);if(!isNaN(v)&&(v<7.5||v>8.4))o=true});kh.className='axh'+(o?' warn':'')}
-    kl.addEventListener('input',chk);kr.addEventListener('input',chk);chk()})();
+  (function(){var ks=['e_k1l','e_k2l','e_k1r','e_k2r'].map($),kh=$('k_hint');if(!ks[0]||!kh)return;
+    function chk(){var o=false;ks.forEach(function(i){var v=parseFloat(i.value);if(!isNaN(v)&&(v<40||v>45))o=true});kh.className='axh'+(o?' warn':'')}
+    ks.forEach(function(i){i.addEventListener('input',chk)});chk()})();
   $('a_src').onchange=function(){hwSrc=this.value};
   $('a_tod').onchange=function(){hwTod=this.value};
 
@@ -896,12 +908,18 @@ function bindAdd(){
   $('e_save').onclick=function(){
     var date=$('e_date').value;
     if(!date)return toast('c_eye','请选择日期');
-    var ids=['vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr'],v={};
+    var ids=['vl','vr','spl','spr','cyl','cyr','all','alr','k1l','k2l','k1r','k2r'],v={};
     for(var i=0;i<ids.length;i++){v[ids[i]]=pn('e_'+ids[i]);if(Number.isNaN(v[ids[i]]))return toast('c_eye','数字格式不对,请检查')}
     var any=ids.some(function(k){return v[k]!=null});
     if(!any)return toast('c_eye','请至少填写一项眼睛数据');
-    var chk=[['vl',0.01,2.5,'视力'],['vr',0.01,2.5,'视力'],['spl',-20,10,'球镜'],['spr',-20,10,'球镜'],['cyl',-10,10,'柱镜'],['cyr',-10,10,'柱镜'],['all',18,32,'眼轴'],['alr',18,32,'眼轴'],['kl',6,9.5,'角膜曲率'],['kr',6,9.5,'角膜曲率']];
+    var chk=[['vl',0.01,2.5,'视力'],['vr',0.01,2.5,'视力'],['spl',-20,10,'球镜'],['spr',-20,10,'球镜'],['cyl',-10,10,'柱镜'],['cyr',-10,10,'柱镜'],['all',18,32,'眼轴'],['alr',18,32,'眼轴'],['k1l',36,52,'角膜曲率'],['k2l',36,52,'角膜曲率'],['k1r',36,52,'角膜曲率'],['k2r',36,52,'角膜曲率']];
     for(var j=0;j<chk.length;j++){var c=chk[j];if(v[c[0]]!=null&&(v[c[0]]<c[1]||v[c[0]]>c[2]))return toast('c_eye',c[3]+'数值看起来不对,请检查')}
+    var oldr=editing?(byId(editing)||{}):{};
+    [['l','kl'],['r','kr']].forEach(function(sd){
+      var a=v['k1'+sd[0]],b=v['k2'+sd[0]],ks=[a,b].filter(function(q){return q!=null});
+      if(ks.length)v[sd[1]]=Math.round(337.5/(ks.reduce(function(x,y){return x+y},0)/ks.length)*100)/100;
+      else v[sd[1]]=oldr[sd[1]]!=null?oldr[sd[1]]:null;
+    });
     v.hosp=$('e_hosp').value;v.vsrc=v.hosp==='学校筛查'?'学校筛查':(v.hosp==='其他'&&editing&&(byId(editing)||{}).vsrc==='眼镜店/视光中心'?'眼镜店/视光中心':'医院眼科');v.cyc=$('e_cyc').value;v.vnote=$('e_note').value.trim();
     var t=applyGroup(EYE,v,date,!!editing);
     if(editing)editing=t.id;
@@ -1255,8 +1273,12 @@ var COLS=[
   ['右眼柱镜(D)',function(r){return r.cyr}],
   ['左眼眼轴(mm)',function(r){return r.all}],
   ['右眼眼轴(mm)',function(r){return r.alr}],
-  ['左眼角膜曲率(mm)',function(r){return r.kl}],
-  ['右眼角膜曲率(mm)',function(r){return r.kr}],
+  ['左眼角膜曲率K1(D)',function(r){return r.k1l}],
+  ['左眼角膜曲率K2(D)',function(r){return r.k2l}],
+  ['右眼角膜曲率K1(D)',function(r){return r.k1r}],
+  ['右眼角膜曲率K2(D)',function(r){return r.k2r}],
+  ['左眼平均曲率半径(mm)',function(r){return r.kl}],
+  ['右眼平均曲率半径(mm)',function(r){return r.kr}],
   ['检查地点',function(r){return r.vsrc}],
   ['医院名称',function(r){return r.hosp}],
   ['是否散瞳',function(r){return r.cyc}],
@@ -1676,7 +1698,7 @@ function contestView(){
     var kd=kindOf(c);
     h+='<div class="cc '+kd+'" data-cedit="'+c.id+'"><div class="cc-ic" style="background:'+s[2]+'">'+ic(s[0])+'</div>'+
        '<div class="cc-mid"><em class="ctag '+kd+'">'+(kd==='match'?'正式比赛':kd==='exam'?'等级考试':'演出 · 活动')+'</em><b>'+esc(c.name||s[1]+'比赛')+'</b><small>'+fmtCD(c.date)+' · '+(kd==='exam'?esc(c.grade||'考级'):esc(c.level||'其他'))+'</small>'+(c.result?'<p style="color:'+s[3]+'">'+esc(c.result)+'</p>':'')+(c.note?'<small class="cn">'+esc(c.note)+'</small>':'')+'<small class="catt" data-catt="'+c.id+'"></small></div>'+
-       '<div class="cc-md">'+(kd==='exam'?examBadge(c.grade,awOf(c)):medalSvg(awOf(c)))+'<span>'+awardShort(awOf(c))+'</span></div></div>';
+       '<div class="cc-md">'+(kd==='exam'?examBadge(c.grade,awOf(c)):medalSvg(awOf(c)))+'<span>'+awardShort(awOf(c))+'</span></div><button class="cdel" data-cdel="'+c.id+'" aria-label="删除这场比赛">×</button></div>';
   });
   return h;
 }
@@ -1700,6 +1722,9 @@ function bindContest(v){
   Array.prototype.forEach.call(v.querySelectorAll('.ths'),function(b){b.onclick=function(){cfilter=cfilter===b.dataset.sp?'all':b.dataset.sp;render()}});
   if($('c_all'))$('c_all').onclick=function(){cfilter='all';render()};
   Array.prototype.forEach.call(v.querySelectorAll('[data-cedit]'),function(b){b.onclick=function(){cedit=b.dataset.cedit;render();window.scrollTo(0,0)}});
+  Array.prototype.forEach.call(v.querySelectorAll('[data-cdel]'),function(b){b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();var id=b.dataset.cdel;
+    if(!window.confirm('确定删除这场比赛吗?相关的证书和作品照片也会一起删除。'))return;
+    data.contests=CT().filter(function(x){return x.id!==id});cDropFiles(id);save();render()}});
   repAll(function(all){if(!all)return;var n={};all.forEach(function(r){if(r.kind==='contest')n[r.date]=(n[r.date]||0)+1});
     Array.prototype.forEach.call(v.querySelectorAll('[data-catt]'),function(el){var c=n[el.dataset.catt];if(c)el.textContent='📎 '+c+' 份证书/作品'})});
   function fillSel(id,list,cur){var el=$(id);if(!list.some(function(o){return o[0]===cur}))cur=list[0][0];el.innerHTML=list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join('')}
