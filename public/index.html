@@ -132,6 +132,10 @@ button.save svg path:first-child{fill:#fff}
 .st .sl small{font-size:11px;font-weight:700;margin-left:3px}
 .st .sv{font-size:26px;font-weight:800;line-height:1.2;margin-top:4px;color:var(--ink)}
 .st .sv.eye{font-size:19px;line-height:1.3}
+.st .sv.eye .cmp{font-size:11px;font-weight:800;color:var(--mute);margin-left:6px;letter-spacing:-.3px;white-space:nowrap}
+.st .sv.eye>div{white-space:nowrap}
+.st .sv.axr .cmp{font-size:13px;margin-left:6px;letter-spacing:0}
+.st .btag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;font-weight:800;color:#e0475b;background:#ffe1e6;box-shadow:inset 0 0 0 1.5px #ffc2cc;border-radius:10px;padding:1px 8px;letter-spacing:0}
 .st .sv.eye small{font-size:12px;font-weight:700;color:var(--mute);margin-right:4px}
 .st .sd{font-size:11px;color:var(--mute);margin-top:auto;padding-top:4px;white-space:nowrap}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -155,6 +159,7 @@ button.save svg path:first-child{fill:#fff}
 .st .rf{background:rgba(255,255,255,.66);border:none;border-radius:14px;padding:6px 9px;margin-top:8px}
 .st .r1{font-size:12px}
 .st .r2{font-size:12px;margin-top:2px}
+.st .r1.one{font-size:11px;letter-spacing:-.3px;white-space:nowrap}.st .r1.one b{font-size:12px}
 .st .r2 b.hi,.st .r2 .hi{background:#ffe1e6;color:#e0475b;border-radius:8px;padding:0 6px}
 .st .sd{font-size:11px;margin-top:auto;padding-top:8px}
 .st .sd:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(74,59,92,.28);margin-right:5px;vertical-align:1px}
@@ -218,14 +223,30 @@ button.save svg path:first-child{fill:#fff}
 .agb2 .s1{left:-6px;top:6px}.agb2 .s2{right:-5px;top:30px;font-size:11px;animation-delay:.6s}.agb2 .s3{left:4px;bottom:16px;font-size:9px;animation-delay:1.1s}
 .st .r2.wl1{color:#ee7a22!important}.st .r2.wl2{color:#e33d2b!important}
 .srcfold{margin-top:10px}
-.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4ecff;color:var(--ink);font-weight:800;font-size:14px;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #ddd0f5}
+.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--mute);font-weight:600;font-size:13px;border-radius:16px;padding:9px 14px;box-shadow:0 0 0 1.5px #f0e8dc}
 .srcfold>summary::-webkit-details-marker{display:none}
 .srcfold>summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
 .srcfold[open]>summary em{display:none}
 .srcfold .src{margin-top:10px;font-size:12px;color:var(--mute);line-height:1.5}
 .filters .pillrow{flex:1 1 0;min-width:0}
 .filters .pillrow button{flex:1 1 0;padding:7px 4px;white-space:nowrap}
+.pillrow.q{background:#f4eee6;border:none;padding:3px}
+.pillrow.q button{color:var(--mute);font-size:12.5px}
+.pillrow.q button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(74,59,92,.16)}
+.srcrow{display:flex;align-items:center;gap:12px;margin:-2px 2px 12px;font-size:12px;min-height:26px}
+.srcrow .lb{color:var(--mute);font-weight:700}
+.srcrow .pillrow.q2{background:none;border:none;padding:0;gap:14px;flex:0 0 auto}
+.srcrow .pillrow.q2 button{flex:none;padding:3px 0;border-radius:0;font-size:13px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
+.srcrow .pillrow.q2 button.on{background:none;color:var(--h);border-bottom-color:var(--h)}
+.srcrow .lg{margin-left:auto;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:4px}
+.srcrow .lg i.ln{width:12px;height:3px;border:none;border-radius:2px;margin-left:6px}
+.srcrow .lg i{width:9px;height:9px;border-radius:50%;border:2px solid #9a8fb0;display:inline-block}
+
 .eg .axh.warn{background:#ffe9d2;color:#b25a12}
+#a_sl{margin:8px 0 2px;padding:7px 10px;border-radius:12px;background:#fff3c4;font-size:12.5px;color:var(--mute);font-weight:600;text-align:center}
+#a_sl b{color:var(--ink);font-weight:800;font-size:13.5px}
+#a_sl.warn{background:#ffe9d2;color:#b25a12}
+#a_sl.warn b{color:#c2570c}
 .eg .axh.warn b{color:#c2570c}
 .st b.kok{color:#1f9d63}
 .st b.kwarn{color:#e8761a}
@@ -244,6 +265,9 @@ html{overflow-x:hidden;-webkit-text-size-adjust:100%}
 .row>div,.row>label,.card{min-width:0}
 .row>div{overflow:hidden;padding:2px;margin:-2px}
 input[type=date]{width:100%;inline-size:100%;box-sizing:border-box;-webkit-min-logical-width:0;-webkit-min-logical-height:0}
+.tsel{display:flex;align-items:center;gap:4px;min-width:0}.tsel select{flex:1;min-width:0;width:100%}.tsel b{color:var(--mute);font-size:16px}
+input[type=time]{min-width:0;max-width:100%;width:100%;-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:1.3;box-sizing:border-box}
+input[type=time]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
 input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:1.3}
 input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
@@ -299,7 +323,12 @@ button.ths.z{opacity:.72}
 .cc-md svg{width:44px;height:44px;display:block;margin:0 auto}
 .cc-md span{font-size:11px;font-weight:800;color:var(--ink)}
 button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
-.gform{margin:14px 0 20px}
+.gform{margin:14px 0 22px}
+.gform .addtabs{margin-bottom:12px}
+.gform .addtabs button.on{background:#f5a623;color:#fff}
+.tr-t{display:flex;align-items:center;gap:8px;margin:18px 4px 10px}.tr-t svg{width:24px;height:24px}.tr-t b{font-size:18px;color:var(--ink)}
+.fpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);background:#3b2f55;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;z-index:60;box-shadow:0 6px 18px rgba(40,20,70,.3);max-width:86vw;text-align:center;animation:pop .35s}
+.fpop.out{opacity:0;transition:opacity .45s}
 #g_new{margin:6px 0 22px}
 .gf-t{display:flex;align-items:center;gap:8px;margin:0 4px 10px}
 .gf-t svg{width:26px;height:26px}
@@ -318,7 +347,31 @@ button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
 .cc.exam .cc-ic{box-shadow:0 0 0 3px #fff,0 0 0 5px #bdebdc}
 .d-exam{background:#6fd0b0}
 .shm svg{width:44px;height:44px}
+.hw{background:#fff;border-radius:22px;padding:14px 14px 12px;margin:14px 0;box-shadow:0 4px 0 #eadff8,0 8px 18px rgba(150,120,200,.10)}
+.hw h3{margin:0 0 10px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.hw h3 svg{width:24px;height:24px;flex:none}
+.hwi .rpp{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#7a63a8}
+.hwi .rpp small{font-size:9px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hwt{display:flex;gap:6px;background:#f4ecff;border-radius:999px;padding:4px;margin-bottom:10px}
+.hwt button{flex:1;margin:0;padding:8px 6px;font-size:13px;border-radius:999px;background:transparent;color:#8a7aa8;box-shadow:none}
+.hwt button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 #ddd0f5}
+.hwg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hwi{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f4ecff;border:2px solid #fff;box-shadow:0 2px 0 #ddd0f5,0 0 0 1px #eadff8;cursor:pointer}
+.hwi img{width:100%;height:100%;object-fit:cover;display:block}
+.hwi .rpp{height:100%}
+.hwi i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:800;color:#fff;padding:12px 5px 3px;background:linear-gradient(transparent,rgba(60,40,90,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hwm{display:block;width:100%;margin:10px 0 0;padding:9px;font-size:13px}
 .rpbtns{display:flex;gap:8px}
+.brow{display:flex;gap:10px;margin-top:16px}
+.brow button{margin:0;min-width:0}
+.brow .save{flex:2}
+.brow .ghost{flex:1;padding-left:6px;padding-right:6px}
+.rprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.rprow b{font-size:15px;color:var(--ink)}
+.rprow b{flex:none;min-width:110px}
+.rprow button{margin:0;width:auto;flex:1;padding:11px 26px;font-size:14px}
+#rc_box,#rw_box{margin-top:2px}
+#rc_msg:empty,#rw_msg:empty{display:none}
 .rpbtns button{margin-top:10px;flex:1;padding:12px 8px;font-size:14px}
 </style>
 </head>
@@ -347,14 +400,14 @@ function save(){
 load();
 
 // field groups
-var HW=['h','w','src','tod'];
+var HW=['h','w','src','tod','sb','sw'];
 var EYE=['vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','vsrc','hosp','cyc','vnote'];
 var BONE=['ba','bam','bpf','pah','bnote','bhosp'];
 var HOSP2=['青医附院','青岛市立医院','其他'];
 var BPF=['骨精灵','医院测量'];
 var PUB=['pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp','pnote','phosp'];
 var addTab='hw';
-var MEAS=['h','w','vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','ba','pah','pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp'];
+var MEAS=['h','w','vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','sb','sw','ba','pah','pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp'];
 var SRC_HW={self:'自己测量',hospital:'医院检查'};
 var VSRC=['医院眼科','眼镜店/视光中心','学校筛查'];
 var HOSP=['青岛眼科医院','青岛市立医院','青医附院','学校筛查','其他'];
@@ -364,7 +417,7 @@ var BAM=['中华05(RUS-CHN)','TW3-C RUS','TW3-C 腕骨','GP图谱法','其他'];
 var tab='home', adding=false, editing=null, flash='', hwSrc='self', hwTod='晚上';
 var $=function(id){return document.getElementById(id)};
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function sorted(){return data.records.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function sorted(){return data.records.slice().sort(function(a,b){if(a.date!==b.date)return a.date<b.date?-1:1;var x=a.src==='hospital'?0:1,y=b.src==='hospital'?0:1;return x-y})}
 function byId(id){return data.records.filter(function(x){return x.id===id})[0]}
 var BMIT={m:[[16.4,17.7],[16.7,18.1],[17.0,18.7],[17.4,19.2],[17.8,19.7],[18.1,20.3],[18.5,20.8],[18.9,21.4],[19.2,21.9],[19.6,22.5],[19.9,23.0],[20.3,23.6],[20.7,24.1],[21.0,24.7],[21.4,25.2],[21.9,25.7],[22.3,26.1],[22.6,26.4],[22.9,26.6],[23.1,26.9],[23.3,27.1],[23.5,27.4],[23.7,27.6],[23.8,27.8],[24.0,28.0]],
  f:[[16.2,17.5],[16.5,18.0],[16.8,18.5],[17.2,19.0],[17.6,19.4],[18.1,19.9],[18.5,20.4],[19.0,21.0],[19.5,21.5],[20.0,22.1],[20.5,22.7],[21.1,23.3],[21.5,23.9],[21.9,24.5],[22.2,25.0],[22.6,25.6],[22.8,25.9],[23.0,26.3],[23.2,26.6],[23.4,26.9],[23.6,27.1],[23.7,27.4],[23.8,27.6],[23.9,27.8],[24.0,28.0]]};
@@ -394,6 +447,13 @@ function ageBadge(){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(v,d){return v==null||v===''?'-':Number(v).toFixed(d)}
+function sleepH(r){
+  if(!r||!r.sb||!r.sw)return null;
+  var a=r.sb.split(':'),b=r.sw.split(':');if(a.length<2||b.length<2)return null;
+  var m=((+b[0])*60+(+b[1]))-((+a[0])*60+(+a[1]));if(m<=0)m+=1440;
+  return Math.round(m/6)/10;
+}
+function durTxt(h){if(h==null)return '';var m=Math.round(h*60);return Math.floor(m/60)+' 小时'+(m%60?' '+(m%60)+' 分':'')}
 function degIn(v){return v==null?'':Math.round(0-Number(v)*100)}
 function degTxt(v){if(v==null)return '-';var n=Math.round(Math.abs(Number(v))*100);return (v>0&&n?'远视':'')+n}
 function sgn(v,d){if(v==null)return '-';var n=Number(v);return (n>0?'+':'')+n.toFixed(d)}
@@ -425,6 +485,7 @@ var ICONS={
   paint:function(){return svgw('<path d="M24 5C13 5 4 13 4 24s8 19 18 19c4 0 5-3 3-6-2-3 0-6 4-6h5c6 0 10-4 10-9C44 12 35 5 24 5z" fill="#ffe1a8" stroke="'+INK+'" stroke-width="2.5"/><circle cx="15" cy="21" r="3.2" fill="#ff6b6b"/><circle cx="23" cy="14" r="3.2" fill="#4dabf7"/><circle cx="33" cy="17" r="3.2" fill="#51cf66"/><circle cx="14" cy="31" r="3.2" fill="#b197fc"/>')},
   book:function(){return svgw('<path d="M24 13C18 9 10 9 4 11v27c6-2 14-2 20 2 6-4 14-4 20-2V11c-6-2-14-2-20 2z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M24 13v27" stroke="'+INK+'" stroke-width="2.2"/><path d="M9 18c4-1 8-.5 11 1M9 24c4-1 8-.5 11 1M28 19c3-1.5 7-2 11-1M28 25c3-1.5 7-2 11-1" fill="none" stroke="#ff8fa3" stroke-width="2"/><path d="M36 11v9l3-2 3 2v-9" fill="#ffd36e" stroke="'+INK+'" stroke-width="2"/>')},
   star:function(){return svgw('<path d="M24 4l5.8 12.3 13.4 1.6-9.9 9.2 2.7 13.3L24 33.5l-12 6.9 2.7-13.3L4.8 17.9l13.4-1.6z" fill="#ffd36e" stroke="'+INK+'" stroke-width="2.5"/><circle cx="19" cy="21" r="1.6" fill="'+INK+'"/><circle cx="29" cy="21" r="1.6" fill="'+INK+'"/><path d="M21 26q3 2.5 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8"/>')},
+  moon:function(){return svgw('<path d="M32 6a18 18 0 1 0 10 31A15 15 0 0 1 32 6z" fill="#ffe08a" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><circle cx="39" cy="12" r="2.2" fill="#b9a6ff"/><circle cx="43" cy="22" r="1.6" fill="#b9a6ff"/>')},
   ruler:function(){return svgw('<g transform="rotate(-35 24 24)"><rect x="3" y="15" width="42" height="18" rx="3.5" fill="#ffd36e" stroke="'+INK+'" stroke-width="2.5"/><path d="M10 15v8M16 15v5M22 15v8M28 15v5M34 15v8M40 15v5" stroke="'+INK+'" stroke-width="2" fill="none"/></g>')},
   eye:function(){return svgw('<path d="M3 24c6-10 14-14 21-14s15 4 21 14c-6 10-14 14-21 14S9 34 3 24z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="24" cy="24" r="9.5" fill="#6ec6ff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="24" cy="24" r="4.2" fill="'+INK+'"/><circle cx="27.5" cy="20.5" r="2.2" fill="#fff"/>')},
   storybook:function(){return svgw('<rect x="11" y="6" width="31" height="36" rx="3.5" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><rect x="6" y="4" width="32" height="36" rx="4" fill="#b9a6ff" stroke="'+INK+'" stroke-width="2.5"/><rect x="6" y="4" width="7" height="36" rx="3.5" fill="#8f7ae0" stroke="'+INK+'" stroke-width="2.2"/><rect x="17" y="23" width="16" height="12" rx="1" fill="#ffe58a" stroke="'+INK+'" stroke-width="2"/><rect x="17" y="18" width="4" height="5" fill="#ffe58a" stroke="'+INK+'" stroke-width="1.8"/><rect x="29" y="18" width="4" height="5" fill="#ffe58a" stroke="'+INK+'" stroke-width="1.8"/><rect x="22.5" y="15" width="5" height="8" fill="#ffe58a" stroke="'+INK+'" stroke-width="1.8"/><path d="M21.5 15L25 8.5l3.5 6.5zM16.5 18l2.5-5 2.5 5zM28.5 18l2.5-5 2.5 5z" fill="#ff8fa3" stroke="'+INK+'" stroke-width="1.8"/><path d="M22.5 35v-4a2.5 2.5 0 0 1 5 0v4z" fill="#ff8fa3" stroke="'+INK+'" stroke-width="1.6"/><path d="M17 7l1 2.5 2.5 1-2.5 1L17 14l-1-2.5-2.5-1 2.5-1z" fill="#fff"/><path d="M31 40v6l3-2.4 3 2.4v-6" fill="#ff6b8b" stroke="'+INK+'" stroke-width="2"/>')},
@@ -576,7 +637,7 @@ function refCtx(){
 function cmpLines(val,target,pctTxt,dp,pre){
   dp=dp==null?1:dp;var d=val-target,ad=Math.abs(d).toFixed(dp);
   var dt=Math.abs(d)<0.05?'持平':(d<0?'低 '+ad:'高 '+ad);
-  return '<div class="rf"><div class="r1">vs P'+refSel+' <b>'+target.toFixed(dp)+'</b></div><div class="r2">'+(pre||'')+dt+' · '+pctTxt+'</div></div>';
+  return '<div class="rf"><div class="r1 one">vs P'+refSel+' <b>'+target.toFixed(dp)+'</b> · '+pctTxt+'</div></div>';
 }
 function statusCard(){
   var rs=sorted(),cx=refCtx();
@@ -599,10 +660,11 @@ function statusCard(){
   var vd=[l&&l.d,r&&r.d,sl&&sl.d,sr&&sr.d,cl&&cl.d,cr&&cr.d].filter(Boolean).sort().pop();
   function dg(e,my){if(!e)return '-';var n=Math.round(Math.abs(e.v)*100);return (my&&e.v>0&&n?'远视':'')+n}
   var dl=function(name,a,b,my){return (a||b)?'<div class="r2"><small>'+name+'</small>左 <b>'+dg(a,my)+'</b> · 右 <b>'+dg(b,my)+'</b> 度</div>':''};
-  var eye='<div class="sv eye"><div><small>左</small>'+(l?l.v.toFixed(1):'-')+'</div><div><small>右</small>'+(r?r.v.toFixed(1):'-')+'</div></div>'+
-    ((sl||sr||cl||cr)?'<div class="rf">'+dl('近视',sl,sr,true)+dl('散光',cl,cr,false)+'</div>':'');
+  function vx(a,c){var t=[];if(a)t.push('近视'+dg(a,true));if(c)t.push('散光'+dg(c,false));return t.length?'<span class="cmp">'+t.join(' · ')+'</span>':''}
+  var eye='<div class="sv eye"><div><small>左</small>'+(l?l.v.toFixed(1):'-')+vx(sl,cl)+'</div><div><small>右</small>'+(r?r.v.toFixed(1):'-')+vx(sr,cr)+'</div></div>';
   var al=latestOf(rs,'all'),ar=latestOf(rs,'alr'),ad=[al&&al.d,ar&&ar.d].filter(Boolean).sort().pop();
-  var axs='<div class="sv eye"><div><small>左</small>'+(al?al.v.toFixed(2):'-')+'</div><div><small>右</small>'+(ar?ar.v.toFixed(2):'-')+'</div></div>';
+  function axc(e){if(!e||!cx.a)return '';var t=cx.a[3];return '<span class="cmp">· '+axlPct(cx.a,e.v)+'</span>'}
+  var axs='<div class="sv eye axr"><div><small>左</small>'+(al?al.v.toFixed(2):'-')+axc(al)+'</div><div><small>右</small>'+(ar?ar.v.toFixed(2):'-')+axc(ar)+'</div></div>';
   var kl=latestOf(rs,'kl'),kr=latestOf(rs,'kr');
   var kx='';
   if(kl||kr){
@@ -623,10 +685,10 @@ function statusCard(){
   if(bal){
     var ag=ageAtDate(bal.d);
     if(ag!=null){var df=bal.v-ag,adf=Math.abs(df).toFixed(1),hi=df>=1;
-      bx='<div class="rf"><div class="r1">当时实际 <b>'+baText(ag)+'</b></div><div class="r2">'+(Math.abs(df)<0.05?'与年龄相当':(df>0?'提前 ':'落后 ')+adf+' 岁')+(hi?' <b class="hi">≥1岁</b>':'')+'</div></div>';}
+      bx=hi?'<span class="btag">≥1岁</span>':'';}
   }
   var bam=latestOf(rs,'bam');
-  var bone='<div class="sv">'+(bal?baText(bal.v):'-')+'</div>'+bx;
+  var bone='<div class="sv">'+(bal?baText(bal.v):'-')+bx+'</div>';
   var girl=data.child.sex==='女';
   var pb=latestAny('pb'),pp=latestAny('pp'),ul=latestAny('ul'),ovl=latestAny('ovl'),ovr=latestAny('ovr'),fn=latestAny('fn'),tvl=latestAny('tvl'),tvr=latestAny('tvr'),mc=latestAny('mc');
   var pd=PUB.slice(0,PUB.indexOf('pnote')).map(function(k){return latestAny(k)}).filter(Boolean).map(function(x){return x.d}).sort().pop();
@@ -636,22 +698,22 @@ function statusCard(){
   rs.some(function(r){if(r.pb!=null&&r.pb>=2){onset=r;return true}return false});
   if(girl){
     if(pb){
-      pubBody='<div class="sv ps '+(pb.v>=2?'on':'off')+'">Tanner '+pb.v+'期</div><div class="pn">乳房 · '+BN[pb.v]+'</div>';
-    }else pubBody='<div class="sv ps">未分期</div><div class="pn">还没填乳房 Tanner 分期</div>';
+      pubBody='<div class="sv ps '+(pb.v>=2?'on':'off')+'">Tanner '+pb.v+'期</div>';
+    }else pubBody='<div class="sv ps">未分期</div>';
     if(pb)pl+='<div class="r2"><small>状态</small><b'+(pb.v>=2?' class="hi"':'')+'>'+(pb.v>=2?'已进入青春期':'未发育')+'</b></div>';
     if(onset){var oa=ageAtDate(onset.date);pl+='<div class="r2"><small>首次 T2</small>'+(oa!=null?baText(oa):onset.date.slice(5))+'</div>'}
     if(ul)pl+='<div class="r2"><small>子宫</small>'+ul.v.toFixed(1)+' cm</div>';
   }else{
     var tv=(tvl&&tvl.v>=4)||(tvr&&tvr.v>=4);
-    if(tvl||tvr)pubBody='<div class="sv ps '+(tv?'on':'off')+'">'+(tv?'已发育':'未发育')+'</div><div class="pn">睾丸 '+(tvl?tvl.v:'-')+' / '+(tvr?tvr.v:'-')+' ml</div>';
-    else pubBody='<div class="sv ps">未记录</div><div class="pn">睾丸容积 ≥4 ml 为开始发育</div>';
+    if(tvl||tvr)pubBody='<div class="sv ps '+(tv?'on':'off')+'">'+(tv?'已发育':'未发育')+'</div>';
+    else pubBody='<div class="sv ps">未记录</div>';
   }
   if(!pd)pubBody='<div class="sv ps">-</div>';
-  var pubx=pl?'<div class="rf">'+pl+'</div>':'';
+  var pubx='';
   if(cx.a&&(al||ar)){
     var tg=cx.a[3];
     var ls=function(e,n){return e?'<div class="r2"><small>'+n+'</small>'+((e.v-tg)<0?'低 ':'高 ')+Math.abs(e.v-tg).toFixed(2)+' · '+axlPct(cx.a,e.v)+'</div>':''};
-    ax='<div class="rf"><div class="r1">vs P50 <b>'+tg.toFixed(2)+'</b></div>'+ls(al,'左')+ls(ar,'右')+'</div>';
+    ax='';
   }
   var seg=cx.hr?'<div class="seg sm pseg">'+[50,75,90].map(function(p){return '<button data-p="'+p+'" class="'+(refSel===p?'on':'')+'">P'+p+'</button>'}).join('')+'</div>':'';
   var note='';
@@ -712,12 +774,20 @@ function home(){
   }
   return h+bkNotice()+statusCard()+growBar()+trendBody();
 }
-function itemHtml(r){
-  var lines=[];
+function itemGroup(r,v){
+  if(v==='body')return hasHW(r)||!!r.note;
+  if(v==='eye')return EYE.some(function(k){return r[k]!=null&&r[k]!==''&&['vsrc','hosp','cyc','vnote'].indexOf(k)<0})||!!r.vnote;
+  return r.ba!=null||r.pah!=null||!!r.bnote||MEAS.slice(MEAS.indexOf('pb')).some(function(k){return r[k]!=null})||!!r.mc||!!r.bd||!!r.pnote;
+}
+function itemHtml(r,view){
+  var lines=[];var G=[];var cg='body';
+  function pushL(l){lines.push(l);G.push(cg)}
   var hw=[];
   if(r.h!=null)hw.push('身高 '+fmt(r.h,1)+' cm');
   if(r.w!=null)hw.push('体重 '+fmt(r.w,1)+' kg');
-  if(hw.length)lines.push(hw.join(' · ')+(r.src==='hospital'?' (医院)':'')+(r.tod?' · '+r.tod:''));
+  if(hw.length)pushL(hw.join(' · ')+(r.src==='hospital'?' (医院)':'')+(r.tod?' · '+r.tod:''));
+  if(r.sb&&r.sw)pushL('😴 入睡 '+r.sb+' · 起床 '+r.sw+' · 睡眠 '+durTxt(sleepH(r)));
+  cg='eye';
   var e=[];
   if(r.vl!=null||r.vr!=null)e.push('裸眼 '+fmt(r.vl,1)+'/'+fmt(r.vr,1));
   if(r.spl!=null||r.spr!=null)e.push('近视 '+degTxt(r.spl)+'/'+degTxt(r.spr)+' 度');
@@ -725,11 +795,14 @@ function itemHtml(r){
   if(r.all!=null||r.alr!=null)e.push('眼轴 '+fmt(r.all,2)+'/'+fmt(r.alr,2)+' mm');
   if(r.k1l!=null||r.k2l!=null||r.k1r!=null||r.k2r!=null)e.push('角膜曲率 左 '+fmt(r.k1l,2)+'/'+fmt(r.k2l,2)+' 右 '+fmt(r.k1r,2)+'/'+fmt(r.k2r,2)+' D');
   else if(r.kl!=null||r.kr!=null)e.push('角膜曲率 ≈'+(r.kl?(337.5/r.kl).toFixed(2):'-')+'/'+(r.kr?(337.5/r.kr).toFixed(2):'-')+' D');
-  if(e.length)lines.push('👀 '+e.join(' · '));
-  if(r.note)lines.push(esc(r.note));
-  if(r.vnote)lines.push('眼睛备注:'+esc(r.vnote));
-  if(r.ba!=null||r.pah!=null){var bl=[];if(r.ba!=null)bl.push('骨龄 '+baText(r.ba)+(r.bam?'('+esc(r.bam)+(r.bpf?' · '+esc(r.bpf):'')+')':(r.bpf?'('+esc(r.bpf)+')':'')));if(r.pah!=null)bl.push('预测身高 '+fmt(r.pah,1)+' cm');lines.push('🦴 '+bl.join(' · '))}
-  if(r.bnote)lines.push('骨龄备注:'+esc(r.bnote));
+  if(e.length)pushL('👀 '+e.join(' · '));
+  cg='body';
+  if(r.note)pushL(esc(r.note));
+  cg='eye';
+  if(r.vnote)pushL('眼睛备注:'+esc(r.vnote));
+  cg='pub';
+  if(r.ba!=null||r.pah!=null){var bl=[];if(r.ba!=null)bl.push('骨龄 '+baText(r.ba)+(r.bam?'('+esc(r.bam)+(r.bpf?' · '+esc(r.bpf):'')+')':(r.bpf?'('+esc(r.bpf)+')':'')));if(r.pah!=null)bl.push('预测身高 '+fmt(r.pah,1)+' cm');pushL('🦴 '+bl.join(' · '))}
+  if(r.bnote)pushL('骨龄备注:'+esc(r.bnote));
   var pl=[];
   if(r.pb!=null)pl.push('乳房 T'+r.pb);
   if(r.ul!=null)pl.push('子宫 '+fmt(r.ul,1)+' cm');
@@ -747,9 +820,10 @@ function itemHtml(r){
   if(r.lhp!=null)hl.push('激发LH峰值 '+r.lhp);
   if(r.fshp!=null)hl.push('激发FSH峰值 '+r.fshp);
   if(hl.length)pl.push(hl.join(' / ')+' (IU/L)');
-  if(pl.length)lines.push('🌸 '+pl.join(' · '));
-  if(r.pnote)lines.push('青春发育备注:'+esc(r.pnote));
-  return '<div class="item"><div><b>'+r.date+'</b>'+lines.map(function(l){return '<small>'+l+'</small>'}).join('')+(hasAny(r,MEAS.slice(2))?'<small class="rpb" data-rd="'+r.date+'"></small>':'')+'</div>'+
+  if(pl.length)pushL('🌸 '+pl.join(' · '));
+  if(r.pnote)pushL('青春发育备注:'+esc(r.pnote));
+  if(view)lines=lines.filter(function(l,i){return G[i]===view});
+  return '<div class="item"><div><b>'+r.date+'</b>'+lines.map(function(l){return '<small>'+l+'</small>'}).join('')+(view!=='body'&&hasAny(r,MEAS.slice(2))?'<small class="rpb" data-rd="'+r.date+'"></small>':'')+'</div>'+
     '<div><button class="small ghost" data-edit="'+r.id+'">编辑</button></div></div>';
 }
 
@@ -758,6 +832,8 @@ function opts(list,sel,empty){
   return (empty?'<option value="">'+empty+'</option>':'')+list.map(function(o){return '<option'+(o===sel?' selected':'')+'>'+o+'</option>'}).join('');
 }
 function val(v){return v!=null?v:''}
+function tsel(id,v){return '<input id="'+id+'" type="time" lang="en-GB" step="60" value="'+(v||'')+'">'}
+function bindTsel(){}
 function addView(){
   var r=editing?byId(editing):null;
   var d=r?r.date:today();
@@ -766,7 +842,7 @@ function addView(){
   function ph(k,t){var v=lastVal(k);return v!=null?String(v):t}
   r=r||{};
   hwSrc=r.src||'self';hwTod=r.tod||'晚上';
-  var h='<div id="growForm" class="gform"><div class="gf-t">'+ic('star')+'<b>'+(editing?'编辑 '+d:'记录一次成长')+'</b><span>分开保存,各填各的</span></div>';
+  var h='<div id="growForm" class="gform">'+(editing?'<div class="gf-t">'+ic('star')+'<b>编辑 '+d+'</b></div>':'');
   h+='<div class="pillrow addtabs" id="add_tabs">'+[['hw','身高体重'],['eye','眼睛'],['bone','骨龄'],['pub','青春发育']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(addTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
 
   // card 1
@@ -776,8 +852,11 @@ function addView(){
   '<div class="row r3h"><div><label>身高 (cm)</label><input id="a_h" type="number" inputmode="decimal" step="0.1" value="'+val(r.h)+'" placeholder="'+ph('h','如 128.5')+'"></div>'+
   '<div><label>体重 (kg)</label><input id="a_w" type="number" inputmode="decimal" step="0.1" value="'+val(r.w)+'" placeholder="'+ph('w','如 26.4')+'"></div>'+
   '<div><label>测量时间</label><select id="a_tod"><option value="早晨"'+(hwTod==='早晨'?' selected':'')+'>早晨</option><option value="晚上"'+(hwTod==='晚上'?' selected':'')+'>晚上</option></select></div></div>'+
-  '<button id="a_save" class="save">'+ic('star')+'保存身高体重</button>'+
-  (editing&&hasAny(r,['h','w'])?'<button id="a_del" class="danger">清除这天的身高体重</button>':'')+
+  '<div class="row sleeprow"><div><label>入睡时间(前一晚)</label>'+tsel('a_sb',r.sb)+'</div>'+
+  '<div><label>起床时间(当天)</label>'+tsel('a_sw',r.sw)+'</div></div>'+
+  '<div class="axh" id="a_sl">'+(sleepH(r)!=null?'睡眠时长 <b>'+durTxt(sleepH(r))+'</b>':'填写入睡和起床时间,自动算睡眠时长')+'</div>'+
+  '<div class="brow"><button id="a_save" class="save">'+ic('star')+'保存身高体重</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
+  (editing&&hasAny(r,['h','w','sb','sw'])?'<button id="a_del" class="danger">清除这天的身高体重和睡眠</button>':'')+
   '</div>';
 
   // card 2
@@ -802,7 +881,7 @@ function addView(){
 
   '<label>备注</label><input id="e_note" type="text" value="'+esc(r.vnote||'')+'" placeholder="如 医生建议三个月后复查">'+
   rpHtml('rp')+
-  '<button id="e_save" class="save">'+ic('star')+'保存眼睛检查</button>'+
+  '<div class="brow"><button id="e_save" class="save">'+ic('star')+'保存眼睛检查</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
   (editing&&hasAny(r,MEAS.slice(2))?'<button id="e_del" class="danger">清除这天的眼睛检查</button>':'')+
   '</div>';
 
@@ -815,7 +894,7 @@ function addView(){
   '<div class="row"><div><label>测定方法</label><select id="b_bam">'+opts(BAM,r.bam||BAM[0])+'</select></div><div><label>测定平台</label><select id="b_bpf">'+opts(BPF,r.bpf||BPF[0])+'</select></div></div>'+
   '<label>备注</label><input id="b_note" type="text" value="'+esc(r.bnote||'')+'" placeholder="如 骨龄较实际年龄提前">'+
   rpHtml('rb')+
-  '<button id="b_save" class="save">'+ic('star')+'保存骨龄</button>'+
+  '<div class="brow"><button id="b_save" class="save">'+ic('star')+'保存骨龄</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
   (editing&&hasAny(r,['ba','pah'])?'<button id="b_del" class="danger">清除这天的骨龄</button>':'')+'</div>';
   function sel(id,lab,cur,pre,n,none){var o='<option value="">'+none+'</option>';for(var i=1;i<=n;i++)o+='<option value="'+i+'"'+(cur===i?' selected':'')+'>'+pre+i+'</option>';return '<div><label>'+lab+'</label><select id="'+id+'">'+o+'</select></div>'}
   function num(id,lab,v,plh,st){return '<div><label>'+lab+'</label><input id="'+id+'" type="number" inputmode="decimal" step="'+(st||'0.1')+'" value="'+val(v)+'" placeholder="'+plh+'"></div>'}
@@ -848,10 +927,10 @@ function addView(){
     '<div class="row">'+num('q_lhp','激发后 LH 峰值 (IU/L)',r.lhp,'做了激发试验再填','0.01')+num('q_fshp','激发后 FSH 峰值 (IU/L)',r.fshp,'如 8.0','0.01')+'</div></details>';
   }
   q+='<label>备注</label><input id="q_note" type="text" value="'+esc(r.pnote||'')+'" placeholder="如 医生建议三个月后复查">'+rpHtml('rq')+
-  '<button id="q_save" class="save">'+ic('star')+'保存青春发育</button>'+
+  '<div class="brow"><button id="q_save" class="save">'+ic('star')+'保存青春发育</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
   (editing&&hasAny(r,PUB.slice(0,PUB.indexOf('pnote')))?'<button id="q_del" class="danger">清除这天的青春发育</button>':'');
   h+='<div class="card addc" data-t="pub" id="c_pub"><h2>'+ic('flower')+'青春发育</h2>'+q+'</div>';
-  h+='<button id="a_back" class="ghost">'+(editing?'返回':'收起')+'</button></div>';
+  h+='</div>';
   return h;
 }
 function pn(id){
@@ -868,10 +947,20 @@ function cleanup(t){
   if(!hasAny(t,MEAS)){data.records=data.records.filter(function(x){return x!==t})}
 }
 // write one group of fields to the record for `date`
+function hasHW(r){return r.h!=null||r.w!=null||!!r.sb}
 function applyGroup(keys,vals,date,overwrite){
   var old=editing?byId(editing):null;
   if(old&&old.date!==date){keys.forEach(function(k){delete old[k]});cleanup(old)}
-  var t=data.records.filter(function(x){return x.date===date})[0];
+  var same=data.records.filter(function(x){return x.date===date}),t;
+  if(keys===HW){
+    var sc=(vals.src||'self');
+    t=same.filter(function(x){return hasHW(x)&&(x.src||'self')===sc})[0];
+    if(t){if(old&&old!==t&&old.date===date&&hasHW(old)){HW.forEach(function(k){delete old[k]});cleanup(old)}}
+    else if(old&&old.date===date&&hasHW(old))t=old;
+    else t=same.filter(function(x){return !hasHW(x)})[0];
+  }else{
+    t=(old&&old.date===date)?old:same[0];
+  }
   if(!t){t={id:Date.now().toString(36)+Math.floor(Math.random()*1000),date:date};data.records.push(t)}
   keys.forEach(function(k){
     var v=vals[k];
@@ -884,6 +973,19 @@ function showAddTab(){
   Array.prototype.forEach.call(document.querySelectorAll('.addc'),function(c){c.style.display=c.dataset.t===addTab?'':'none'});
   var tb=$('add_tabs');if(tb)Array.prototype.forEach.call(tb.children,function(b){b.className=b.dataset.t===addTab?'on':''});
 }
+function pop(msg){
+  var e=document.createElement('div');e.className='fpop';e.textContent=msg;document.body.appendChild(e);
+  setTimeout(function(){e.classList.add('out')},2200);setTimeout(function(){e.remove()},2700);
+}
+function gotoTrend(view,date,tod,msg){
+  tview=view;
+  if(range!=='all'){var lim=new Date(today()).getTime()-parseInt(range,10)*864e5;if(new Date(date).getTime()<lim)range='all'}
+  if(view==='body'&&todf!=='all'&&tod)todf=tod;
+  if(view==='eye')vsf='all';
+  flash='';adding=false;editing=null;tab='home';render();
+  var el=$('trendTop');window.scrollTo(0,el?Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-14):0);
+  pop(msg);
+}
 function bindAdd(){
   var tb=$('add_tabs');
   Array.prototype.forEach.call(tb.children,function(b){b.onclick=function(){addTab=b.dataset.t;showAddTab()}});
@@ -893,17 +995,23 @@ function bindAdd(){
     ks.forEach(function(i){i.addEventListener('input',chk)});chk()})();
   $('a_src').onchange=function(){hwSrc=this.value};
   $('a_tod').onchange=function(){hwTod=this.value};
+  bindTsel('a_sb');bindTsel('a_sw');
+  (function(){var sb=$('a_sb'),sw=$('a_sw'),sl=$('a_sl');
+    function up(){var h=sleepH({sb:sb.value,sw:sw.value});sl.className='axh';sl.innerHTML=h!=null?'睡眠时长 <b>'+durTxt(h)+'</b>':'填写入睡和起床时间,自动算睡眠时长';if(h!=null&&(h<4||h>14))sl.className='axh warn'}
+    sb.addEventListener('input',up);sw.addEventListener('input',up);up()})();
 
   $('a_save').onclick=function(){
     var date=$('a_date').value,hh=pn('a_h'),ww=pn('a_w');
     if(!date)return toast('c_hw','请选择日期');
     if(Number.isNaN(hh)||Number.isNaN(ww))return toast('c_hw','数字格式不对');
-    if(hh==null&&ww==null)return toast('c_hw','请至少填写身高或体重');
+    var sbv=($('a_sb').value||'').slice(0,5)||null,swv=($('a_sw').value||'').slice(0,5)||null;
+    if((sbv&&!swv)||(!sbv&&swv))return toast('c_hw','入睡和起床时间请一起填写');
+    if(hh==null&&ww==null&&!sbv)return toast('c_hw','请至少填写身高、体重或睡眠时间');
     if(hh!=null&&(hh<60||hh>200))return toast('c_hw','身高数值看起来不对,请检查');
     if(ww!=null&&(ww<8||ww>120))return toast('c_hw','体重数值看起来不对,请检查');
-    var t=applyGroup(HW,{h:hh,w:ww,src:hwSrc,tod:hwTod},date,!!editing);
+    var t=applyGroup(HW,{h:hh,w:ww,src:hwSrc,tod:hwTod,sb:sbv,sw:swv},date,!!editing);
     if(editing)editing=t.id;
-    flash='身高体重已保存('+date+'),真棒!';adding=false;editing=null;render();window.scrollTo(0,0);
+    gotoTrend('body',date,(hh!=null||ww!=null)?hwTod:null,'身高体重已保存('+date+'),真棒!');
   };
   if($('a_del'))bindDel('a_del',HW);
 
@@ -927,7 +1035,7 @@ function bindAdd(){
     v.hosp=$('e_hosp').value;v.vsrc=v.hosp==='学校筛查'?'学校筛查':(v.hosp==='其他'&&editing&&(byId(editing)||{}).vsrc==='眼镜店/视光中心'?'眼镜店/视光中心':'医院眼科');v.cyc=$('e_cyc').value;v.vnote=$('e_note').value.trim();
     var t=applyGroup(EYE,v,date,!!editing);
     if(editing)editing=t.id;
-    flash='眼睛检查已保存('+date+'),真棒!';adding=false;editing=null;render();window.scrollTo(0,0);
+    gotoTrend('eye',date,null,'眼睛检查已保存('+date+'),真棒!');
   };
   if($('e_del'))bindDel('e_del',EYE);
 
@@ -942,7 +1050,7 @@ function bindAdd(){
     v.bhosp=$('b_hosp').value;v.bam=$('b_bam').value;v.bpf=$('b_bpf').value;v.bnote=$('b_note').value.trim();
     var t=applyGroup(BONE,v,date,!!editing);
     if(editing)editing=t.id;
-    flash='骨龄已保存('+date+'),真棒!';adding=false;editing=null;render();window.scrollTo(0,0);
+    gotoTrend('pub',date,null,'骨龄已保存('+date+'),真棒!');
   };
   if($('b_del'))bindDel('b_del',BONE);
 
@@ -971,10 +1079,10 @@ function bindAdd(){
     v.phosp=$('q_hosp').value;v.pnote=$('q_note').value.trim();
     var t=applyGroup(PUB,v,date,!!editing);
     if(editing)editing=t.id;
-    flash='青春发育已保存('+date+'),真棒!';adding=false;editing=null;render();window.scrollTo(0,0);
+    gotoTrend('pub',date,null,'青春发育已保存('+date+'),真棒!');
   };
   if($('q_del'))bindDel('q_del',PUB);
-  if($('a_back'))$('a_back').onclick=function(){editing=null;flash='';adding=false;render()};
+  Array.prototype.forEach.call(document.querySelectorAll('.aback'),function(b){b.onclick=function(){editing=null;flash='';adding=false;render()}});
 }
 function bindDel(btnId,keys){
   var armed=false;
@@ -990,13 +1098,18 @@ function bindDel(btnId,keys){
 }
 
 /* ---------- trend ---------- */
-var tview='body', range='30', todf='晚上', vsf='医院眼科';
+var tview='body', range='30', todf='晚上', vsf='医院眼科', srcf='all';
 var C1='#3fa7ff',C2='#2cc08a',C3='#f5b719',CP='#ff7aa8';
 var CV='#8a5be0';
 function pubPanels(){
   var girl=data.child.sex==='女';
   var a=[{t:'骨龄 与 实际年龄',ic:'bone',u:'岁',d:1,s:[{n:'骨龄',c:CV,g:function(r){return r.ba}},{n:'实际年龄',c:'#b7aec9',g:function(r){return r.ba!=null?ageAtDate(r.date):null}}]}];
   if(girl)a.push({t:'Tanner 分期',ic:'flower',u:'期',d:0,s:[{n:'乳房',c:CP,g:function(r){return r.pb}}]});
+  if(girl){
+    a.push({t:'子宫长径',ic:'flower',u:'cm',d:1,s:[{n:'子宫',c:CV,g:function(r){return r.ul}}]});
+    a.push({t:'卵巢体积',ic:'flower',u:'ml',d:2,s:[{n:'左',c:C1,g:function(r){return r.ovl}},{n:'右',c:CP,g:function(r){return r.ovr}}]});
+  }
+  if(girl){}
   else{
     a.push({t:'睾丸容积',ic:'flower',u:'ml',d:0,s:[{n:'左',c:C1,g:function(r){return r.tvl}},{n:'右',c:CP,g:function(r){return r.tvr}}]});
   }
@@ -1006,7 +1119,8 @@ var PANELS={
   body:[
     {t:'身高',ic:'ruler',u:'cm',d:1,s:[{n:'身高',c:C1,g:function(r){return r.h}}]},
     {t:'体重',ic:'run',u:'kg',d:1,s:[{n:'体重',c:C2,g:function(r){return r.w}}]},
-    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'BMI',c:C3,g:bmi}]}
+    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'BMI',c:C3,g:bmi}]},
+    {t:'睡眠时长',ic:'moon',u:'小时',d:1,nt:true,s:[{n:'睡眠',c:CP,g:sleepH}]}
   ],
   eye:[
     {t:'裸眼视力',ic:'eye',u:'',d:1,s:[{n:'左眼',c:C1,g:function(r){return r.vl}},{n:'右眼',c:CP,g:function(r){return r.vr}}]},
@@ -1023,13 +1137,16 @@ function niceScale(mn,mx,n){
   var dec=0;while(dec<4&&Math.abs(Math.round(step*Math.pow(10,dec))-step*Math.pow(10,dec))>1e-6)dec++;
   return {lo:Math.floor(mn/step+1e-9)*step,hi:Math.ceil(mx/step-1e-9)*step,step:step,dec:dec};
 }
-function viewRecords(){
+function viewRecords(noTod){
   var rs=sorted();
   if(range!=='all'){
     var lim=new Date(today()).getTime()-parseInt(range,10)*864e5;
     rs=rs.filter(function(r){return new Date(r.date).getTime()>=lim});
   }
-  if(tview==='body'&&todf!=='all'){
+  if(tview==='body'&&srcf!=='all'){
+    rs=rs.filter(function(r){return (r.src||'self')===srcf});
+  }
+  if(!noTod&&tview==='body'&&todf!=='all'){
     rs=rs.filter(function(r){return r.tod===todf});
   }
   if(tview==='eye'&&vsf!=='all'){
@@ -1072,10 +1189,12 @@ function nestedIcon(name,x,y,size){
   return ic(name).replace('<svg viewBox','<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox');
 }
 function buildChart(host){
-  var panels=tview==='pub'?pubPanels():PANELS[tview],rs=viewRecords();
+  var panels=tview==='pub'?pubPanels():PANELS[tview],rs=viewRecords(tview==='body');
+  if(tview==='body')panels.forEach(function(p){if(p.nt)return;p.s.forEach(function(s){if(s.w)return;var g0=s.g;s.g=function(r){return (todf==='all'||r.tod===todf)?g0(r):null};s.w=1})});
   var dated=rs.filter(function(r){return panels.some(function(p){return p.s.some(function(s){return s.g(r)!=null})})});
   if(dated.length<2){host.innerHTML='<div class="empty">这段时间内至少需要 2 天的记录才能画趋势,试试上面选「全部」</div>';return}
-  var W=360,L=40,R=16,TT=30,PH=84,GAP=16,BLK=TT+PH+GAP,H=panels.length*BLK+22;
+  function uq(s){var o=[],ex=[];dated.forEach(function(r){if(s.g(r)==null)return;var l=o[o.length-1];if(l&&l.date===r.date){ex.push(l);o[o.length-1]=r}else o.push(r)});return {o:o,ex:ex}}
+  var W=360,L=40,R=(tview==='eye'||tview==='pub'?30:16),TT=30,PH=84,GAP=30,BLK=TT+PH+GAP,H=panels.length*BLK-GAP+26;
   var t0=new Date(dated[0].date).getTime(),t1=new Date(dated[dated.length-1].date).getTime();
   var X=function(t){return L+(t-t0)/Math.max(1,t1-t0)*(W-L-R)};
   var svg=se('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':panels.map(function(p){return p.t}).join('、')+'趋势图'});
@@ -1107,7 +1226,7 @@ function buildChart(host){
     if(ly.none){svg.appendChild(se('text',{x:L,y:top+PH/2,'font-size':12,fill:'#85799a'},'此区间没有数据'));return}
     var right=[];
     p.s.forEach(function(s){
-      var pts=dated.filter(function(r){return s.g(r)!=null});
+      var pts=uq(s).o;
       if(!pts.length)return;
       var last=s.g(pts[pts.length-1]),first=s.g(pts[0]);
       right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date});
@@ -1139,8 +1258,9 @@ function buildChart(host){
         svg.appendChild(se('text',{x:L+6,y:cy-4,'font-size':10,fill:'#e8782f','text-anchor':'start','font-weight':700},'同龄偏高线 '+ct[0].toFixed(1)));}
     }
     // series
+    var ends=[];
     p.s.forEach(function(s){
-      var pts=dated.filter(function(r){return s.g(r)!=null}).map(function(r){return {t:new Date(r.date).getTime(),v:s.g(r)}});
+      var UQ=uq(s),pts=UQ.o.map(function(r){return {t:new Date(r.date).getTime(),v:s.g(r)}});
       if(!pts.length)return;
       var XY=pts.map(function(q){return [X(q.t),ly.Y(q.v)]});
       var d=smoothPath(XY);
@@ -1148,6 +1268,7 @@ function buildChart(host){
         svg.appendChild(se('path',{d:d+' L'+XY[XY.length-1][0].toFixed(1)+' '+(top+PH)+' L'+XY[0][0].toFixed(1)+' '+(top+PH)+' Z',fill:'url(#gr'+s.c.slice(1)+')'}));
       }
       svg.appendChild(se('path',{d:d,fill:'none',stroke:s.c,'stroke-width':3.4,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      UQ.ex.forEach(function(r){svg.appendChild(se('circle',{cx:X(new Date(r.date).getTime()).toFixed(1),cy:ly.Y(s.g(r)).toFixed(1),r:5.2,fill:'#fff',stroke:s.c,'stroke-width':2.4}))});
       var dense=pts.length>40;
       XY.forEach(function(q,k){
         var last=k===XY.length-1;
@@ -1155,14 +1276,21 @@ function buildChart(host){
         if(dense)return;
         svg.appendChild(se('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:4.6,fill:s.c,stroke:'#fff','stroke-width':2.6}));
       });
+      if(p.s.length>1&&/^[左右]/.test(s.n))ends.push({n:s.n.charAt(0),c:s.c,x:XY[XY.length-1][0],y:XY[XY.length-1][1]});
     });
+    ends.sort(function(a,b){return a.y-b.y});
+    for(var ei=1;ei<ends.length;ei++){if(ends[ei].ly==null)ends[ei].ly=ends[ei].y;var pv=ends[ei-1].ly==null?ends[ei-1].y:ends[ei-1].ly;if(ends[ei].ly-pv<14)ends[ei].ly=pv+14}
+    ends.forEach(function(e){svg.appendChild(se('text',{x:(e.x+11).toFixed(1),y:((e.ly==null?e.y:e.ly)+4.5).toFixed(1),'font-size':13,'font-weight':800,fill:e.c},e.n))});
   });
-  // x axis labels
-  var ay=panels.length*BLK+8;
-  for(var k=0;k<=3;k++){
-    var tm=t0+(t1-t0)*k/3,dd=new Date(tm);
-    svg.appendChild(se('text',{x:X(tm),y:ay+4,'font-size':10,fill:'#85799a','text-anchor':k===0?'start':k===3?'end':'middle'},(dd.getMonth()+1)+'/'+dd.getDate()));
-  }
+  // x axis labels under every chart
+  layout.forEach(function(ly){
+    if(ly.none)return;
+    var ay=ly.top+PH+16;
+    for(var k=0;k<=3;k++){
+      var tm=t0+(t1-t0)*k/3,dd=new Date(tm);
+      svg.appendChild(se('text',{x:X(tm),y:ay,'font-size':9,fill:'#b9afc9','text-anchor':k===0?'start':k===3?'end':'middle'},(dd.getMonth()+1)+'/'+dd.getDate()));
+    }
+  });
   // hover layer
   var times=dated.map(function(r){return new Date(r.date).getTime()});
   var cross=se('line',{y1:TT-16,y2:panels.length*BLK-GAP,stroke:'#f0a3bd','stroke-width':2.4,'stroke-dasharray':'0.1 6','stroke-linecap':'round',visibility:'hidden'});
@@ -1228,17 +1356,18 @@ function buildChart(host){
     if(!wrap.contains(ev.target))hide();
   });
 }
-function pill(name,opts,cur){
-  return '<div class="pillrow" data-f="'+name+'">'+opts.map(function(o){return '<button data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>';
+function pill(name,opts,cur,cls){
+  return '<div class="pillrow'+(cls?' '+cls:'')+'" data-f="'+name+'">'+opts.map(function(o){return '<button data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>';
 }
 function trendBody(){
-  var h='';
+  var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b></div>';
   h+='<div class="filters">'+pill('view',[['body','身高体重'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
-  h+='<div class="filters">'+pill('range',[['all','全部'],['90','近90天'],['30','近30天']],range)+
-     (tview==='pub'?'':tview==='body'?pill('tod',[['all','全天'],['早晨','早晨'],['晚上','晚上']],todf):pill('vsrc',[['all','全部'],['医院眼科','医院'],['眼镜店/视光中心','视光中心'],['学校筛查','学校']],vsf))+'</div>';
-  if(tview==='eye')h+='<div class="legend"><span><i style="background:'+C1+'"></i>左眼</span><span><i style="background:'+CP+'"></i>右眼</span></div>';
+  h+='<div class="filters">'+pill('range',[['all','全部'],['90','近90天'],['30','近30天']],range,'q')+
+     (tview==='body'?pill('tod',[['all','全天'],['早晨','早晨'],['晚上','晚上']],todf,'q'):'')+'</div>';
+  if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>空心圈=医院</span>':'')+'</div>';
+  if(tview==='eye')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('vsrc',[['all','全部'],['医院眼科','医院'],['眼镜店/视光中心','视光'],['学校筛查','学校']],vsf,'q2')+'</div>';
   h+='<div class="card" id="chartHost"></div>';
-  h+='<details class="card" id="allRec"><summary>全部记录(共 '+data.records.length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
+  h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',eye:'视力',pub:'青春发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
   return h;
 }
 function bindTrend(){
@@ -1249,13 +1378,14 @@ function bindTrend(){
     chev.textContent=det.open?'点击收起':'点击展开';
     if(!det.open)return;
     var rs=sorted().slice().reverse();
-    $('allBody').innerHTML=exportButtons('xmsg')+(rs.length?rs.map(itemHtml).join(''):'<div class="empty">暂无</div>');
+    rs=rs.filter(function(r){return itemGroup(r,tview)});
+    $('allBody').innerHTML=exportButtons('xmsg')+(rs.length?rs.map(function(r){return itemHtml(r,tview)}).join(''):'<div class="empty">暂无</div>');
     bindExport($('allBody'),'xmsg');bindEdits($('allBody'));fillBadges($('allBody'));
   });
   Array.prototype.forEach.call(document.querySelectorAll('.pillrow[data-f]'),function(row){
     Array.prototype.forEach.call(row.children,function(b){b.onclick=function(){
       var f=row.dataset.f,v=b.dataset.v;
-      if(f==='view'){tview=v;range=v==='body'?'30':'all'}else if(f==='range')range=v;else if(f==='vsrc')vsf=v;else todf=v;
+      if(f==='view'){tview=v;range=v==='body'?'30':'all'}else if(f==='range')range=v;else if(f==='vsrc')vsf=v;else if(f==='srcf')srcf=v;else todf=v;
       render();
     }});
   });
@@ -1268,6 +1398,9 @@ var COLS=[
   ['测量方式',function(r){return r.h!=null||r.w!=null?(r.src==='hospital'?'医院检查':'自己测量'):null}],
   ['身高(cm)',function(r){return r.h}],
   ['体重(kg)',function(r){return r.w}],
+  ['入睡时间',function(r){return r.sb}],
+  ['起床时间',function(r){return r.sw}],
+  ['睡眠时长(小时)',function(r){return sleepH(r)}],
   ['BMI',function(r){var b=bmi(r);return b==null?null:Math.round(b*100)/100}],
   ['左眼裸眼视力',function(r){return r.vl}],
   ['右眼裸眼视力',function(r){return r.vr}],
@@ -1458,8 +1591,9 @@ function showViewer(rec){
   document.body.appendChild(v);
 }
 function rpHtml(p,lab){
-  var what=p==='rc'?'证书或作品':'报告';
-  return '<label>'+(lab||'检查报告')+'</label><div id="'+p+'_box"></div><div class="rpbtns"><button id="'+p+'_cam" class="ghost" type="button">拍照</button><button id="'+p+'_add" class="ghost" type="button">相册 / PDF(可多选)</button></div><input id="'+p+'_camf" type="file" accept="image/*" capture="environment" style="display:none"><input id="'+p+'_file" type="file" accept="image/*,application/pdf" multiple style="display:none"><div id="'+p+'_msg" class="hint">可以一次选多张,也可以反复添加'+what+';照片会自动压缩后保存在这台手机里</div>';
+  if(p==='rc'||p==='rw')return '<div class="rprow"><b>'+lab+'</b><button id="'+p+'_add" class="ghost" type="button">上传</button></div><div id="'+p+'_box"></div><input id="'+p+'_file" type="file" accept="image/*,application/pdf" multiple style="display:none"><div id="'+p+'_msg" class="hint"></div>';
+  var what=p==='rc'?'证书':p==='rw'?'作品或参赛照片':'报告';
+  return '<label>'+(lab||'检查报告')+'</label><div id="'+p+'_box"></div><div class="rpbtns"><button id="'+p+'_add" class="ghost" type="button">上传(拍照 / 相册 / PDF)</button></div><input id="'+p+'_file" type="file" accept="image/*,application/pdf" multiple style="display:none"><div id="'+p+'_msg" class="hint">可以一次选多张,也可以反复添加'+what+';照片会自动压缩后保存在这台手机里</div>';
 }
 function renderReports(p,kind,date){
   var box=$(p+'_box');if(!box)return;
@@ -1468,7 +1602,7 @@ function renderReports(p,kind,date){
     if(!$(p+'_box'))return;
     if(all===null){box.innerHTML='<div class="hint">这个浏览器暂时无法保存报告(可能是无痕模式)。</div>';return}
     var list=all.filter(function(r){return r.date===date&&(r.kind||'eye')===kind}).sort(function(a,b){return a.ts-b.ts});
-    if(!list.length){box.innerHTML='<div class="hint" style="margin-top:2px">'+(kind==='contest'?'还没有上传证书或作品':'这一天还没有上传报告')+'</div>';return}
+    if(!list.length){box.innerHTML=(kind==='contest'||kind==='cwork')?'':'<div class="hint" style="margin-top:2px">这一天还没有上传报告</div>';return}
     box.innerHTML='<div class="rpg">'+list.map(function(r){
       var inner;
       if(r.type==='application/pdf')inner='<div class="rpp">PDF<small>'+esc(r.name)+'</small></div>';
@@ -1497,7 +1631,7 @@ function bindReports(p,kind,dateId){
   inp.onchange=function(){var src=inp.__src||inp;inp.__src=null;
     var files=Array.prototype.slice.call(src.files||[]),date=dt.value,msg=$(p+'_msg');
     inp.value='';src.value='';
-    if(!date){msg.textContent=kind==='contest'?'请稍后再试':'请先选择日期';return}
+    if(!date){msg.textContent=(kind==='contest'||kind==='cwork')?'请稍后再试':'请先选择日期';return}
     if(!files.length)return;
     try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
     var done=0,okc=0,bad='';
@@ -1506,7 +1640,7 @@ function bindReports(p,kind,dateId){
       var isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
       var fin=function(ok,why){
         done++;if(ok)okc++;else bad=why||'保存失败';
-        if(done===files.length){msg.textContent=okc?('已保存 '+okc+' 份'+(kind==='contest'?'证书/作品':'报告')+(bad?(',另有失败:'+bad):'')):bad;renderReports(p,kind,date)}
+        if(done===files.length){msg.textContent=okc?((kind==='contest'||kind==='cwork')?(bad?'有失败:'+bad:''):('已保存 '+okc+' 份报告'+(bad?(',另有失败:'+bad):''))):bad;renderReports(p,kind,date)}
       };
       var put=function(b,type){
         repPut({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:date,kind:kind,name:f.name||'报告',type:type,size:b.size,blob:b,ts:Date.now()},function(ok){fin(ok,'这个浏览器无法保存')});
@@ -1655,7 +1789,7 @@ function kindsFor(sp){return EXAMSP[sp]?KINDS:KINDS.slice(0,2)}
 function examBadge(grade,aw){var g=(grade||'').trim()||'考级',fs=g.length<=2?17:g.length<=3?13:10,col={ex_a:['#8ee3c8','#2fb391'],ex_b:['#a8dcff','#4a9fe0'],ex_c:['#d3e9c6','#7cb55f'],ex_n:['#f3e6d8','#c9a98a'],none:['#ece6f5','#b3a6c9']}[aw]||['#d3e9c6','#7cb55f'];
   return '<svg viewBox="0 0 48 48" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3l17 6v13c0 11-8 18-17 23C15 40 7 33 7 22V9z" fill="'+col[0]+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M24 8l12 4.2V22c0 8-5.6 13.2-12 16.6C17.6 35.2 12 30 12 22v-9.8z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/><text x="24" y="'+(fs>12?29:28)+'" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="'+INK+'" font-family="sans-serif">'+esc(g)+'</text></svg>'}
 function cKey(){return cedit==='new'?cnewId:cedit}
-function cDropFiles(key){repAll(function(all){(all||[]).forEach(function(r){if(r.kind==='contest'&&r.date===key)repDel(r.id,function(){})})})}
+function cDropFiles(key){repAll(function(all){(all||[]).forEach(function(r){if((r.kind==='contest'||r.kind==='cwork')&&r.date===key)repDel(r.id,function(){})})})}
 function CT(){if(!data.contests)data.contests=[];return data.contests}
 function sportOf(k){return SPORTS.filter(function(s){return s[0]===k})[0]||SPORTS[0]}
 function awardLabel(k){var a=AWARDS.filter(function(x){return x[0]===k})[0];return a?a[1]:''}
@@ -1684,11 +1818,12 @@ function contestView(){
   var cnt={};AWARDS.forEach(function(a){cnt[a[0]]=0});L.forEach(function(c){var k=awMap(awOf(c),'x');if(cnt[k]!=null)cnt[k]++});
   h+='<div class="trophy-hero"><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i>'+
      '<div class="th-top"><div class="th-ic">'+ic('trophy')+'</div><div class="th-txt"><b>勇气闪闪屋</b><span>'+(total?'勇敢出战 <em>'+total+'</em> 次 · 收获 <em>'+won+'</em> 枚奖牌'+(passed?' · 考级通过 <em>'+passed+'</em> 次':''):'第一场比赛,等你来记录')+'</span></div></div>'+
-     '<div class="shelf">'+AWARDS.filter(function(a){return a[0]!=='none'}).map(function(a){return '<div class="shm'+(cnt[a[0]]?'':' z')+'">'+medalSvg(a[0])+'</div>'}).join('')+'</div>'+
+     '<div class="shelf">'+AWARDS.filter(function(a){return a[0]!=='none'}).map(function(a){return '<div class="shm">'+medalSvg(a[0])+'</div>'}).join('')+'</div>'+
      '<div class="th-sports">'+SPORTS.map(function(s){
         var cs=L.filter(function(c){return c.sport===s[0]});
         var best=cs.slice().sort(function(a,b){return AWRANK[awOf(a)]-AWRANK[awOf(b)]})[0];
         return '<button class="ths'+(cfilter===s[0]?' on':'')+(cs.length?'':' z')+'" data-sp="'+s[0]+'" style="--bg:'+s[2]+';--ac:'+s[3]+'"><div class="si">'+ic(s[0])+'</div><b>'+s[1]+'</b><span>'+(cs.length?cs.length+' 场':'待出发')+'</span>'+(best?'<u class="d-'+(/^ex_/.test(best.award||'')?'exam':awMap(awOf(best),'x'))+'"></u>':'')+'</button>'}).join('')+'</div></div>';
+  h+='<div id="hwall"></div>';
   if(cedit){h+=contestForm()}
   else h+='<button id="c_new" class="save">'+ic('star')+'记录一次比赛</button>';
   if(cfilter!=='all'){var fs=sportOf(cfilter);h+='<div class="cfchip">正在看 <b style="color:'+fs[3]+'">'+fs[1]+'</b> 的比赛<button id="c_all">看全部</button></div>'}
@@ -1716,20 +1851,43 @@ function contestForm(){
    '<label>'+(kindOf(c)==='exam'?'考试结果':'奖项')+'</label>'+sel('c_award',awardsFor(c.sport,kindOf(c)),awOf(c)||(kindOf(c)==='exam'?'ex_c':'join'))+
    '<label>成绩 / 作品名称</label><input id="c_result" type="text" value="'+esc(c.result||'')+'" placeholder="'+(kindOf(c)==='exam'?'如 考级曲目《小奏鸣曲》':'如 50米自由泳 38.2秒 / 作品《春天》')+'">'+
    '<label>小感想</label><input id="c_note" type="text" value="'+esc(c.note||'')+'" placeholder="如 第一次上台,一点都不紧张">'+
-   '<input type="hidden" id="c_key" value="'+cKey()+'">'+rpHtml('rc','证书 / 作品照片')+
-   '<button id="c_save" class="save">'+ic('star')+'保存这场比赛</button>'+
-   '<button id="c_cancel" class="ghost">取消</button>'+
+   '<input type="hidden" id="c_key" value="'+cKey()+'">'+rpHtml('rc','证书')+rpHtml('rw','作品 / 参赛照片')+
+   '<div class="brow"><button id="c_save" class="save">'+ic('star')+'保存这场比赛</button><button id="c_cancel" class="ghost">取消</button></div>'+
    (cedit!=='new'?'<button id="c_del" class="danger">删除这场比赛</button>':'')+'</div>';
 }
 function bindContest(v){
-  var nb=$('c_new');if(nb)nb.onclick=function(){cedit='new';cnewId='c'+Date.now().toString(36)+Math.floor(Math.random()*1000);render();window.scrollTo(0,0)};
+  var nb=$('c_new');if(nb)nb.onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;cedit='new';cnewId='c'+Date.now().toString(36)+Math.floor(Math.random()*1000);render();var cf=$('c_form');if(cf)window.scrollTo(0,cf.getBoundingClientRect().top+window.pageYOffset-y0)};
   Array.prototype.forEach.call(v.querySelectorAll('.ths'),function(b){b.onclick=function(){cfilter=cfilter===b.dataset.sp?'all':b.dataset.sp;render()}});
   if($('c_all'))$('c_all').onclick=function(){cfilter='all';render()};
   Array.prototype.forEach.call(v.querySelectorAll('[data-cedit]'),function(b){b.onclick=function(){cedit=b.dataset.cedit;render();window.scrollTo(0,0)}});
   Array.prototype.forEach.call(v.querySelectorAll('[data-cdel]'),function(b){b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();var id=b.dataset.cdel;
     if(!window.confirm('确定删除这场比赛吗?相关的证书和作品照片也会一起删除。'))return;
     data.contests=CT().filter(function(x){return x.id!==id});cDropFiles(id);save();render()}});
-  repAll(function(all){if(!all)return;var n={};all.forEach(function(r){if(r.kind==='contest')n[r.date]=(n[r.date]||0)+1});
+  (function(){var hw=$('hwall');if(!hw)return;
+    repAll(function(all){if(!all||!$('hwall'))return;
+      var names={};CT().forEach(function(c){names[c.id]=c});
+      var ok=function(r){return (r.kind==='contest'||r.kind==='cwork')&&names[r.date]&&(cfilter==='all'||names[r.date].sport===cfilter)};
+      var items=all.filter(ok);if(!items.length){hw.innerHTML='';return}
+      var cn=items.filter(function(r){return r.kind==='contest'}).length,wn=items.length-cn;
+      var hk=window.__hwk||(cn?'contest':'cwork');if(hk==='contest'&&!cn)hk='cwork';if(hk==='cwork'&&!wn)hk='contest';
+      var more=!!window.__hwm;
+      function draw(){
+        (rpUrls.hw||[]).forEach(function(u){URL.revokeObjectURL(u)});rpUrls.hw=[];
+        var list=items.filter(function(r){return r.kind===hk}).sort(function(a,b){var da=names[a.date].date,db=names[b.date].date;return da<db?1:da>db?-1:a.ts-b.ts});
+        var shown=more?list:list.slice(0,6);
+        hw.innerHTML='<div class="hw"><h3>'+ic('star')+'荣誉墙</h3><div class="hwt"><button data-k="contest" class="'+(hk==='contest'?'on':'')+'">证书 '+cn+'</button><button data-k="cwork" class="'+(hk==='cwork'?'on':'')+'">作品 / 照片 '+wn+'</button></div><div class="hwg">'+shown.map(function(r){
+          var inner;if(r.type==='application/pdf')inner='<div class="rpp">PDF<small>'+esc(r.name)+'</small></div>';
+          else{var u=URL.createObjectURL(r.blob);rpUrls.hw.push(u);inner='<img src="'+u+'" alt="">'}
+          return '<div class="hwi" data-id="'+r.id+'">'+inner+'<i>'+esc(names[r.date].name||'比赛')+'</i></div>'}).join('')+'</div>'+
+          (list.length>6?'<button class="ghost hwm" id="hw_more">'+(more?'收起':'查看全部 '+list.length+' 份')+'</button>':'')+'</div>';
+        Array.prototype.forEach.call(hw.querySelectorAll('.hwt button'),function(b){b.onclick=function(){hk=b.dataset.k;window.__hwk=hk;more=false;window.__hwm=false;draw()}});
+        Array.prototype.forEach.call(hw.querySelectorAll('.hwi'),function(el){el.onclick=function(){var rec=list.filter(function(r){return r.id===el.dataset.id})[0];if(rec)showViewer(rec)}});
+        var m=$('hw_more');if(m)m.onclick=function(){more=!more;window.__hwm=more;draw()};
+      }
+      draw();
+    });
+  })();
+  repAll(function(all){if(!all)return;var n={};all.forEach(function(r){if(r.kind==='contest'||r.kind==='cwork')n[r.date]=(n[r.date]||0)+1});
     Array.prototype.forEach.call(v.querySelectorAll('[data-catt]'),function(el){var c=n[el.dataset.catt];if(c)el.textContent='📎 '+c+' 份证书/作品'})});
   function fillSel(id,list,cur){var el=$(id);if(!list.some(function(o){return o[0]===cur}))cur=list[0][0];el.innerHTML=list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join('')}
   function cSync(fromSport){
@@ -1743,7 +1901,7 @@ function bindContest(v){
     $('c_result').placeholder=ex?'如 考级曲目《小奏鸣曲》':'如 50米自由泳 38.2秒 / 作品《春天》'}
   if($('c_sport')){$('c_sport').onchange=function(){cSync(true)};$('c_kind').onchange=function(){cSync(false)}}
   if($('c_cancel'))$('c_cancel').onclick=function(){if(cedit==='new')cDropFiles(cnewId);cedit=null;render()};
-  if($('c_key'))bindReports('rc','contest','c_key');
+  if($('c_key')){bindReports('rc','contest','c_key');bindReports('rw','cwork','c_key')}
   if($('c_del'))$('c_del').onclick=function(){
     if(!window.confirm('确定删除这场比赛吗?'))return;
     data.contests=CT().filter(function(x){return x.id!==cedit});cDropFiles(cedit);save();cedit=null;render()};
@@ -1876,7 +2034,7 @@ function render(){
   if(tab==='contest')bindContest(v);
   if(tab==='set'){bindSet();bindExport(v,'xmsg2')}
   bindEdits(v);
-  if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){adding=true;editing=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-12)};
+  if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;adding=true;editing=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-y0)};
   if(tab==='home')bindRef(v);
   if(tab==='home')bindBk();
   if(tab==='home'&&data.records.length)bindTrend();
