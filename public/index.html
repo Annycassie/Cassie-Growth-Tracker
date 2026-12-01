@@ -14,7 +14,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
   background-color:var(--bg);background-image:radial-gradient(#f5e6d6 1.4px,transparent 1.6px);background-size:22px 22px}
-.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 96px)}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 140px)}
 h1{font-size:24px;margin:2px 0 2px;letter-spacing:.5px}
 h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
 h2 svg{width:30px;height:30px;flex:none}
@@ -33,7 +33,7 @@ button.danger{background:#ffe3e3;color:#b4232a;box-shadow:0 4px 0 #f6c2c2}
 button.green{background:var(--mint);color:#134e3f;box-shadow:0 4px 0 var(--mintd)}
 button.green:active{box-shadow:0 1px 0 var(--mintd)}
 button.small{width:auto;padding:6px 12px;margin:0;font-size:13px;font-weight:700;box-shadow:0 3px 0 #ddd0f5}
-nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;display:flex;padding:6px 12px calc(env(safe-area-inset-bottom) + 6px);border-top:2.5px solid #f0dcc2;box-shadow:0 -6px 18px rgba(120,80,40,.10);z-index:20;-webkit-transform:translateZ(0);transform:translateZ(0)}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;display:flex;padding:6px 12px calc(env(safe-area-inset-bottom) + 50px);border-top:2.5px solid #f0dcc2;box-shadow:0 -6px 18px rgba(120,80,40,.10);z-index:20;-webkit-transform:translateZ(0);transform:translateZ(0)}
 nav button{background:none;color:var(--mute);margin:0;border-radius:24px;padding:6px 0 5px;font-size:12px;font-weight:700;flex:1;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:1px}
 nav button:active{transform:scale(.95);box-shadow:none}
 nav .ni{display:block;width:34px;height:34px;border-radius:50%;padding:4px;transition:background .15s}
@@ -327,7 +327,7 @@ button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
 .gform .addtabs{margin-bottom:12px}
 .gform .addtabs button.on{background:#f5a623;color:#fff}
 .tr-t{display:flex;align-items:center;gap:8px;margin:18px 4px 10px}.tr-t svg{width:24px;height:24px}.tr-t b{font-size:18px;color:var(--ink)}
-.fpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);background:#3b2f55;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;z-index:60;box-shadow:0 6px 18px rgba(40,20,70,.3);max-width:86vw;text-align:center;animation:pop .35s}
+.fpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 132px);background:#3b2f55;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;z-index:60;box-shadow:0 6px 18px rgba(40,20,70,.3);max-width:86vw;text-align:center;animation:pop .35s}
 .fpop.out{opacity:0;transition:opacity .45s}
 #g_new{margin:6px 0 22px}
 .gf-t{display:flex;align-items:center;gap:8px;margin:0 4px 10px}
@@ -361,6 +361,7 @@ button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
 .hwi .rpp{height:100%}
 .hwi i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:800;color:#fff;padding:12px 5px 3px;background:linear-gradient(transparent,rgba(60,40,90,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hwm{display:block;width:100%;margin:10px 0 0;padding:9px;font-size:13px}
+.cedb{margin:8px 0 0;width:auto;padding:6px 18px;font-size:13px}
 .rpbtns{display:flex;gap:8px}
 .brow{display:flex;gap:10px;margin-top:16px}
 .brow button{margin:0;min-width:0}
@@ -1836,7 +1837,7 @@ function contestView(){
     var s=sportOf(c.sport);
     var kd=kindOf(c);
     h+='<div class="cc '+kd+'" data-cedit="'+c.id+'"><div class="cc-ic" style="background:'+s[2]+'">'+ic(s[0])+'</div>'+
-       '<div class="cc-mid"><em class="ctag '+kd+'">'+(kd==='match'?'正式比赛':kd==='exam'?'等级考试':'演出 · 活动')+'</em><b>'+esc(c.name||s[1]+'比赛')+'</b><small>'+fmtCD(c.date)+' · '+(kd==='exam'?esc(c.grade||'考级'):esc(c.level||'其他'))+'</small>'+(c.result?'<p style="color:'+s[3]+'">'+esc(c.result)+'</p>':'')+(c.note?'<small class="cn">'+esc(c.note)+'</small>':'')+'<small class="catt" data-catt="'+c.id+'"></small></div>'+
+       '<div class="cc-mid"><em class="ctag '+kd+'">'+(kd==='match'?'正式比赛':kd==='exam'?'等级考试':'演出 · 活动')+'</em><b>'+esc(c.name||s[1]+'比赛')+'</b><small>'+fmtCD(c.date)+' · '+(kd==='exam'?esc(c.grade||'考级'):esc(c.level||'其他'))+'</small>'+(c.result?'<p style="color:'+s[3]+'">'+esc(c.result)+'</p>':'')+(c.note?'<small class="cn">'+esc(c.note)+'</small>':'')+'<small class="catt" data-catt="'+c.id+'"></small><button type="button" class="small ghost cedb" data-cedit="'+c.id+'">编辑</button></div>'+
        '<div class="cc-md">'+(kd==='exam'?examBadge(c.grade,awOf(c)):medalSvg(awOf(c)))+'<span>'+awardShort(awOf(c))+'</span></div><button class="cdel" data-cdel="'+c.id+'" aria-label="删除这场比赛">×</button></div>';
   });
   return h;
