@@ -707,6 +707,21 @@ details[open]>summary>.pahc{transform:rotate(225deg);margin-bottom:-3px}
 .pah .pahin input{width:auto;flex:1 1 0;min-width:0;height:40px;padding:0 12px;font-size:14px;border-radius:14px}
 .pah .pahin button{width:auto;flex:0 0 auto;height:40px;margin:0;padding:0 18px;box-shadow:0 3px 0 var(--pinkd)}
 .pah .pahin button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pinkd)}
+.foldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.foldrow>details{margin-top:0;min-width:0}.foldrow>details[open]{grid-column:1/-1}.foldrow>details:only-child{grid-column:1/-1}
+.foldrow>details>summary{padding:9px 12px;font-size:12.5px;white-space:nowrap}
+.foldrow>details[open]>summary{margin-bottom:8px}
+.fc{width:7px;height:7px;flex:0 0 auto;border-right:2px solid #b9a6dd;border-bottom:2px solid #b9a6dd;transform:rotate(45deg);margin:0 2px 3px 0;transition:transform .2s}
+.foldrow>details[open]>summary>.fc{transform:rotate(225deg);margin-bottom:-3px}
+.pahfold>summary{color:#6d4bc0}
+.foldrow{display:flex;gap:8px;margin-top:10px}
+.foldrow .fpill{flex:1 1 0;min-width:0;width:auto;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;color:var(--mute);font-weight:700;font-size:12.5px;border-radius:16px;padding:9px 12px;box-shadow:0 0 0 1.5px #f0e8dc;white-space:nowrap}
+.foldrow .fpill:active{transform:none;box-shadow:0 0 0 1.5px #f0e8dc}
+.foldrow .fpill:first-child{color:#6d4bc0}
+.foldrow .fpill.on{background:#f6f0ff;box-shadow:0 0 0 1.5px #d9c8f5}
+.foldrow .fpill.on>.fc{transform:rotate(225deg);margin-bottom:-3px}
+.fpanel{margin-top:10px}.fpanel[hidden]{display:none}
+.fpanel .src{margin-top:2px;font-size:11px;color:var(--mute);line-height:1.5}.fpanel .src li{font-size:11px}.fpanel .src ul{padding-left:16px;margin:0}
 </style>
 </head>
 <body>
@@ -735,7 +750,7 @@ load();
 (function(){try{var c=data.child||{};if(!c.grade||!data.scores)return;var ch=0;data.scores.forEach(function(x){if(!x.grade){x.grade=c.grade;x.term=c.term||'';x.u=Date.now();ch=1}});if(ch)rawSave()}catch(e){}})();
 
 // field groups
-var HW=['h','w','src','tod','sb','sw'];
+var HW=['h','w','src','tod'],SLP=['sb','sw'];
 var EYE=['vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','vsrc','hosp','cyc','vnote'];
 var BONE=['ba','bam','bpf','pah','bnote','bhosp'];
 var HOSP2=['青医附院','青岛市立医院','其他'];
@@ -743,16 +758,16 @@ var BPF=['骨精灵','医院测量'];
 var PUB=['pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp','pnote','phosp'];
 var addTab='hw';
 var MEAS=['h','w','vl','vr','spl','spr','cyl','cyr','all','alr','kl','kr','k1l','k2l','k1r','k2r','sb','sw','ba','pah','pb','pp','ul','ue','ovll','ovlw','ovlt','ovrl','ovrw','ovrt','ovl','ovr','fn','fm','tvl','tvr','mc','bd','lh0','fsh0','e2','lhp','fshp'];
-var SRC_HW={self:'自己测量',hospital:'医院检查'};
+var SRC_HW={self:'自己测量',hospital:'医院检查',school:'学校检测'};
 var VSRC=['医院眼科','眼镜店/视光中心','学校筛查'];
 var HOSP=['青岛眼科医院','青岛市立医院','青医附院','学校筛查','其他'];
 var CYC=['否','是'];
 var BAM=['中华05(RUS-CHN)','TW3-C RUS','TW3-C 腕骨','GP图谱法','其他'];
 
-var tab='home', adding=false, editing=null, flash='', hwSrc='self', hwTod='晚上';
+var refOpen=false, tab='home', adding=false, editing=null, flash='', hwSrc='self', hwTod='晚上';
 var $=function(id){return document.getElementById(id)};
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function sorted(){return data.records.slice().sort(function(a,b){if(a.date!==b.date)return a.date<b.date?-1:1;var x=a.src==='hospital'?0:1,y=b.src==='hospital'?0:1;return x-y})}
+function sorted(){return data.records.slice().sort(function(a,b){if(a.date!==b.date)return a.date<b.date?-1:1;var x=(a.src==='hospital'||a.src==='school')?0:1,y=(b.src==='hospital'||b.src==='school')?0:1;return x-y})}
 function byId(id){return data.records.filter(function(x){return x.id===id})[0]}
 var BMIT={m:[[16.4,17.7],[16.7,18.1],[17.0,18.7],[17.4,19.2],[17.8,19.7],[18.1,20.3],[18.5,20.8],[18.9,21.4],[19.2,21.9],[19.6,22.5],[19.9,23.0],[20.3,23.6],[20.7,24.1],[21.0,24.7],[21.4,25.2],[21.9,25.7],[22.3,26.1],[22.6,26.4],[22.9,26.6],[23.1,26.9],[23.3,27.1],[23.5,27.4],[23.7,27.6],[23.8,27.8],[24.0,28.0]],
  f:[[16.2,17.5],[16.5,18.0],[16.8,18.5],[17.2,19.0],[17.6,19.4],[18.1,19.9],[18.5,20.4],[19.0,21.0],[19.5,21.5],[20.0,22.1],[20.5,22.7],[21.1,23.3],[21.5,23.9],[21.9,24.5],[22.2,25.0],[22.6,25.6],[22.8,25.9],[23.0,26.3],[23.2,26.6],[23.4,26.9],[23.6,27.1],[23.7,27.4],[23.8,27.6],[23.9,27.8],[24.0,28.0]]};
@@ -1083,11 +1098,17 @@ function pahCard(){
   var has=c.fh&&c.mh;
   body+='<details class="pahf"'+(has?'':' open')+'><summary>'+(has?'父母身高 '+c.fh+' / '+c.mh+' cm':'填写父母身高')+'<i class="pahc"></i></summary><div class="pahin"><input id="pah_f" type="number" inputmode="decimal" step="0.5" value="'+(c.fh||'')+'" placeholder="爸爸 cm"><input id="pah_m" type="number" inputmode="decimal" step="0.5" value="'+(c.mh||'')+'" placeholder="妈妈 cm"><button id="pah_save">保存</button></div></details>';
   body+='<details class="pahf"><summary>说明与注意事项<i class="pahc"></i></summary><div class="pahs">这是估算,不是诊断。8 岁左右的预测误差通常有 5 到 6 cm,青春期提前或推迟时误差更大。百分位推算假设孩子一直沿着现在这条线生长,遗传身高只反映家族趋势。Bayley-Pinneau 表来自 1952 年的原始论文,样本是上世纪的美国儿童,用在现代孩子身上常常偏高。以上几个数互相对照着看,不要只盯一个。有疑问请让儿内分泌医生结合骨龄片判断。</div></details>';
-  return '<details class="card scgrp pah" id="pahGrp"'+(pahOpen?' open':'')+'><summary>成年身高预测<small>估算</small><span class="chev">'+(pahOpen?'点击收起':'点击展开')+'</span></summary>'+body+'</details>';
+  return '<div class="fpanel pah" id="pahGrp"'+(pahOpen?'':' hidden')+'>'+body+'</div>';
 }
 function bindPah(){
   var g=$('pahGrp');if(!g)return;
-  g.addEventListener('toggle',function(){pahOpen=g.open;var c=g.querySelector('.chev');if(c)c.textContent=g.open?'点击收起':'点击展开'});
+  Array.prototype.forEach.call(document.querySelectorAll('.fpill'),function(b){b.onclick=function(){
+    var id=b.dataset.f,p=$(id),open=p.hidden;
+    ['pahGrp','refGrp'].forEach(function(k){var e=$(k);if(e)e.hidden=true});
+    Array.prototype.forEach.call(document.querySelectorAll('.fpill'),function(x){x.classList.remove('on')});
+    if(open){p.hidden=false;b.classList.add('on')}
+    pahOpen=!$('pahGrp').hidden;refOpen=!!$('refGrp')&&!$('refGrp').hidden;
+  }});
   var s=$('pah_save');if(s)s.onclick=function(){
     var f=parseFloat($('pah_f').value),m=parseFloat($('pah_m').value);
     function ok(v){return isNaN(v)||(v>=120&&v<=220)}
@@ -1099,7 +1120,7 @@ function bindPah(){
 function statusCard(){
   var rs=sorted(),cx=refCtx();
   function md(d){return d?d.slice(5).replace('-','月')+'日':''}
-  var h=latestOf(rs,'h'),w=latestOf(rs.filter(function(r){return r.src!=='hospital'}),'w')||latestOf(rs,'w'),l=latestOf(rs,'vl'),r=latestOf(rs,'vr');
+  var h=latestOf(rs,'h'),w=latestOf(rs.filter(function(r){return !r.src||r.src==='self'}),'w')||latestOf(rs,'w'),l=latestOf(rs,'vl'),r=latestOf(rs,'vr');
   function tile(icon,label,unit,bg,body,date){
     return '<div class="st" style="background:'+bg+'"><div class="si">'+ic(icon)+'</div><div class="sl">'+label+(unit?'<small>'+unit+'</small>':'')+'</div>'+body+'<div class="sd">'+(date||'还没有记录')+'</div></div>';
   }
@@ -1174,10 +1195,10 @@ function statusCard(){
     ax='';
   }
   var seg=cx.hr?'<div class="seg sm pseg">'+[50,75,90].map(function(p){return '<button data-p="'+p+'" class="'+(refSel===p?'on':'')+'">P'+p+'</button>'}).join('')+'</div>':'';
-  var note='';
+  var note='',refFold='';
   if(cx.why==='nobirth')note='<div class="src">在「设置」里填写出生日期和性别,就能对比同龄 P50 / P75 / P90。</div>';
   else if(cx.why==='range')note='<div class="src">同龄对比参考表覆盖 3~18 岁。</div>';
-  else note='<details class="srcfold"><summary>数据说明与参考标准<em>点击展开</em></summary><div class="src"><ul><li>身高、体重:首都儿科研究所 李辉等(2009)'+(cx.w?',体重为读图估算,误差约 ±0.5 kg。':',体重对比暂只有女孩。')+'</li><li>眼轴:《眼轴长度在近视防控管理中的应用专家共识》(2023),未近视儿童参考值,仅供参考。角膜曲率:学龄儿童均值 7.80~7.84 mm(2022 年眼球参数专家共识),7.5~8.4 mm 为常用正常范围,超出以橙色提示。</li><li>轴率比 = 眼轴 ÷ 角膜曲率半径,6 岁及以上高于 2.90(红色)时建议散瞳验光。</li><li>体重提醒:女孩、男孩的 BMI 参考《学龄儿童青少年超重与肥胖筛查》WS/T 586-2018 的年龄性别界值(6 岁起),BMI 偏高时用橙色轻提醒,仅为提示,不是诊断。</li><li>骨龄:参考《中枢性性早熟诊断与治疗专家共识(2022)》,骨龄超过实际年龄 1 岁及以上为提前(红色)。</li><li>青春发育:采用国际通用的 Marshall &amp; Tanner 分期(1~5 期),乳房 Tanner 1 期为青春期前,2 期起为青春期开始(乳芽期)。男童以睾丸容积 ≥4 ml 为开始发育。分期需由医生检查判定,B超、激素只做记录参考,仅为提醒,不是诊断。</li></ul></div></details>';
+  else refFold='<div class="fpanel" id="refGrp"'+(refOpen?'':' hidden')+'><div class="src"><ul><li>身高、体重:首都儿科研究所 李辉等(2009)'+(cx.w?',体重为读图估算,误差约 ±0.5 kg。':',体重对比暂只有女孩。')+'</li><li>眼轴:《眼轴长度在近视防控管理中的应用专家共识》(2023),未近视儿童参考值,仅供参考。角膜曲率:学龄儿童均值 7.80~7.84 mm(2022 年眼球参数专家共识),7.5~8.4 mm 为常用正常范围,超出以橙色提示。</li><li>轴率比 = 眼轴 ÷ 角膜曲率半径,6 岁及以上高于 2.90(红色)时建议散瞳验光。</li><li>体重提醒:女孩、男孩的 BMI 参考《学龄儿童青少年超重与肥胖筛查》WS/T 586-2018 的年龄性别界值(6 岁起),BMI 偏高时用橙色轻提醒,仅为提示,不是诊断。</li><li>骨龄:参考《中枢性性早熟诊断与治疗专家共识(2022)》,骨龄超过实际年龄 1 岁及以上为提前(红色)。</li><li>青春发育:采用国际通用的 Marshall &amp; Tanner 分期(1~5 期),乳房 Tanner 1 期为青春期前,2 期起为青春期开始(乳芽期)。男童以睾丸容积 ≥4 ml 为开始发育。分期需由医生检查判定,B超、激素只做记录参考,仅为提醒,不是诊断。</li></ul></div></div>';
   return '<div class="card" id="stCard"><div class="sh"><h2>'+ic('star')+'当前状态</h2>'+seg+'</div><div class="status">'+
     tile('ruler','身高','cm','linear-gradient(155deg,#eaf3ff,#cfe2ff);--ac:#3d63c9','<div class="sv">'+(h?h.v.toFixed(1):'-')+'</div>'+hx,h&&md(h.d))+
     tile('run','体重','kg','linear-gradient(155deg,#e8f9f0,#c3ebd5);--ac:#1c8c64','<div class="sv">'+(w?w.v.toFixed(1):'-')+'</div>'+(wlv?wx.replace('<div class="r2">','<div class="r2 wl'+wlv+'">'):wx),w&&md(w.d))+
@@ -1185,14 +1206,14 @@ function statusCard(){
     tile('axis','眼轴','mm','linear-gradient(155deg,#fff4d6,#ffe3a0);--ac:#b07a00',axs+ax,ad&&md(ad))+
     tile('bone','骨龄','','linear-gradient(155deg,#f3eeff,#dccfff);--ac:#7650d3',bone,bal&&md(bal.d))+
     tile('flower','青春发育','','linear-gradient(155deg,#ffe8f1,#ffcde1);--ac:#cf3a7b',pubBody+pubx,pd&&md(pd))+
-  '</div>'+note+'</div>';
+  '</div>'+note+'<div class="foldrow"><button type="button" class="fpill'+(pahOpen?' on':'')+'" data-f="pahGrp">成年身高预测<i class="fc"></i></button>'+(refFold?'<button type="button" class="fpill'+(refOpen?' on':'')+'" data-f="refGrp">数据说明与参考标准<i class="fc"></i></button>':'')+'</div>'+pahCard()+refFold+'</div>';
 }
 function bindRef(root){
   var c=root.querySelector('#stCard');if(!c)return;
   Array.prototype.forEach.call(c.querySelectorAll('.pseg button'),function(b){b.onclick=function(){
     refSel=parseInt(b.dataset.p,10);try{localStorage.setItem('growth-ref-sel',String(refSel))}catch(e){}
     var t=document.createElement('div');t.innerHTML=statusCard();
-    c.parentNode.replaceChild(t.firstChild,c);bindRef(root);
+    c.parentNode.replaceChild(t.firstChild,c);bindRef(root);bindPah();
   }});
 }
 function nameFx(n){
@@ -1245,10 +1266,11 @@ function home(){
     if(!adding)h+='<div class="card empty"><div class="bearbig">'+ic(data.child.sex==='女'?'princess':'bear')+'</div>还没有记录哦<br>点上面「记录一次成长」添加第一条</div>';
     return h;
   }
-  return h+remNotice()+bkNotice()+statusCard()+pahCard()+growBar()+trendBody();
+  return h+remNotice()+bkNotice()+statusCard()+growBar()+trendBody();
 }
 function itemGroup(r,v){
   if(v==='body')return hasHW(r)||!!r.note;
+  if(v==='sleep')return !!(r.sb&&r.sw);
   if(v==='eye')return EYE.some(function(k){return r[k]!=null&&r[k]!==''&&['vsrc','hosp','cyc','vnote'].indexOf(k)<0})||!!r.vnote;
   return r.ba!=null||r.pah!=null||!!r.bnote||MEAS.slice(MEAS.indexOf('pb')).some(function(k){return r[k]!=null})||!!r.mc||!!r.bd||!!r.pnote;
 }
@@ -1258,7 +1280,8 @@ function itemHtml(r,view){
   var hw=[];
   if(r.h!=null)hw.push('身高 '+fmt(r.h,1)+' cm');
   if(r.w!=null)hw.push('体重 '+fmt(r.w,1)+' kg');
-  if(hw.length)pushL(hw.join(' · ')+(r.src==='hospital'?' (医院)':'')+(r.tod?' · '+r.tod:''));
+  if(hw.length)pushL(hw.join(' · ')+(r.src==='hospital'?' (医院)':r.src==='school'?' (学校)':'')+(r.tod?' · '+r.tod:''));
+  cg='sleep';
   if(r.sb&&r.sw)pushL('😴 关灯 '+r.sb+' · 起床 '+r.sw+' · 睡眠 '+durTxt(sleepH(r)));
   cg='eye';
   var e=[];
@@ -1296,7 +1319,7 @@ function itemHtml(r,view){
   if(pl.length)pushL('🌸 '+pl.join(' · '));
   if(r.pnote)pushL('青春发育备注:'+esc(r.pnote));
   if(view)lines=lines.filter(function(l,i){return G[i]===view});
-  return '<div class="item"><div><b>'+r.date+'</b>'+lines.map(function(l){return '<small>'+l+'</small>'}).join('')+(view!=='body'&&hasAny(r,MEAS.slice(2))?'<small class="rpb" data-rd="'+r.date+'"></small>':'')+'</div>'+
+  return '<div class="item"><div><b>'+r.date+'</b>'+lines.map(function(l){return '<small>'+l+'</small>'}).join('')+(view!=='body'&&view!=='sleep'&&hasAny(r,MEAS.slice(2))?'<small class="rpb" data-rd="'+r.date+'"></small>':'')+'</div>'+
     '<div><button class="small ghost" data-edit="'+r.id+'">编辑</button></div></div>';
 }
 
@@ -1327,20 +1350,27 @@ function addView(){
   r=r||{};
   hwSrc=r.src||'self';hwTod=r.tod||'晚上';
   var h='<div id="growForm" class="gform">'+(editing?'<div class="gf-t">'+ic('star')+'<b>编辑 '+d+'</b></div>':'');
-  h+='<div class="pillrow addtabs" id="add_tabs">'+[['hw','身高体重'],['eye','眼睛'],['bone','骨龄'],['pub','青春发育']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(addTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="pillrow addtabs" id="add_tabs">'+[['hw','身高体重'],['sleep','睡眠'],['eye','眼睛'],['bone','骨龄'],['pub','青春发育']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(addTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
 
   // card 1
   h+='<div class="card addc" data-t="hw" id="c_hw"><h2>'+ic('ruler')+'身高体重</h2>'+
   '<div class="row"><div><label>日期</label><input id="a_date" type="date" value="'+d+'"></div>'+
-  '<div><label>测量方式</label><select id="a_src"><option value="self"'+(hwSrc==='self'?' selected':'')+'>自己测量</option><option value="hospital"'+(hwSrc==='hospital'?' selected':'')+'>医院检查</option></select></div></div>'+
+  '<div><label>测量方式</label><select id="a_src"><option value="self"'+(hwSrc==='self'?' selected':'')+'>自己测量</option><option value="hospital"'+(hwSrc==='hospital'?' selected':'')+'>医院检查</option><option value="school"'+(hwSrc==='school'?' selected':'')+'>学校检测</option></select></div></div>'+
   '<div class="row r3h"><div><label>身高 (cm)</label><input id="a_h" type="number" inputmode="decimal" step="0.1" value="'+(editing?val(r.h):val(hDef))+'" placeholder="'+ph('h','如 128.5')+'"></div>'+
   '<div><label>体重 (kg)</label><input id="a_w" type="number" inputmode="decimal" step="0.1" value="'+val(r.w)+'" placeholder="'+ph('w','如 26.4')+'"></div>'+
   '<div><label>测量时间</label><select id="a_tod"><option value="早晨"'+(hwTod==='早晨'?' selected':'')+'>早晨</option><option value="晚上"'+(hwTod==='晚上'?' selected':'')+'>晚上</option></select></div></div>'+
+  '<div class="brow"><button id="a_save" class="save">'+ic('star')+'保存身高体重</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
+  (editing&&hasAny(r,['h','w'])?'<button id="a_del" class="danger">清除这天的身高体重</button>':'')+
+  '</div>';
+
+  // sleep card
+  h+='<div class="card addc" data-t="sleep" id="c_sleep"><h2>'+ic('moon')+'睡眠</h2>'+
+  '<div class="row"><div><label>日期(起床那天)</label><input id="s_date" type="date" value="'+d+'"></div></div>'+
   '<div class="row sleeprow"><div><label>关灯时间(前一晚)</label>'+tsel('a_sb',editing?r.sb:sbDef)+'</div>'+
   '<div><label>起床时间(当天)</label>'+tsel('a_sw',editing?r.sw:swDef)+'</div></div>'+
   '<div class="axh" id="a_sl">'+(sleepH(editing?r:{sb:sbDef,sw:swDef})!=null?'睡眠时长 <b>'+durTxt(sleepH(editing?r:{sb:sbDef,sw:swDef}))+'</b>':'填写关灯和起床时间,自动算睡眠时长')+'</div>'+
-  '<div class="brow"><button id="a_save" class="save">'+ic('star')+'保存身高体重</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
-  (editing&&hasAny(r,['h','w','sb','sw'])?'<button id="a_del" class="danger">清除这天的身高体重和睡眠</button>':'')+
+  '<div class="brow"><button id="s_save" class="save">'+ic('star')+'保存睡眠</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
+  (editing&&hasAny(r,['sb','sw'])?'<button id="s_del" class="danger">清除这天的睡眠</button>':'')+
   '</div>';
 
   // card 2
@@ -1431,7 +1461,7 @@ function cleanup(t){
   if(!hasAny(t,MEAS)){data.records=data.records.filter(function(x){return x!==t})}
 }
 // write one group of fields to the record for `date`
-function hasHW(r){return r.h!=null||r.w!=null||!!r.sb}
+function hasHW(r){return r.h!=null||r.w!=null}
 function applyGroup(keys,vals,date,overwrite){
   var old=editing?byId(editing):null;
   if(old&&old.date!==date){keys.forEach(function(k){delete old[k]});cleanup(old)}
@@ -1464,7 +1494,7 @@ function pop(msg){
 function gotoTrend(view,date,tod,msg){
   tview=view;
   roff=0;tsem=null;if(range!=='all'){var wn=rangeWin();if(wn&&new Date(date).getTime()<wn[0])range='all'}
-  if(view==='body'&&todf!=='all'&&tod)todf=tod;
+  if(view==='body'){srcf='all';if(tod)todf=tod}
   if(view==='eye')vsf='all';
   flash='已保存,真棒!';adding=false;editing=null;tab='home';render();
   var el=$('trendTop');window.scrollTo(0,el?Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-14):0);
@@ -1477,14 +1507,13 @@ function bindAdd(){
   (function(){var ks=['e_k1l','e_k2l','e_k1r','e_k2r'].map($),kh=$('k_hint');if(!ks[0]||!kh)return;
     function chk(){var o=false;ks.forEach(function(i){var v=parseFloat(i.value);if(!isNaN(v)&&(v<40||v>45))o=true});kh.className='axh'+(o?' warn':'')}
     ks.forEach(function(i){i.addEventListener('input',chk)});chk()})();
-  var tch={h:0,sb:0,sw:0},refreshing=false;
-  [['a_h','h'],['a_sb','sb'],['a_sw','sw']].forEach(function(a){$(a[0]).addEventListener('input',function(){if(!refreshing)tch[a[1]]=1})});
+  var tch={h:0},refreshing=false;
+  [['a_h','h']].forEach(function(a){$(a[0]).addEventListener('input',function(){if(!refreshing)tch[a[1]]=1})});
   function refreshDef(){
     if(editing)return;
     var act=$('a_date').value===today()&&$('a_src').value==='self';
     refreshing=true;
-    [['a_h','h'],['a_sb','sb'],['a_sw','sw']].forEach(function(a){if(tch[a[1]])return;$(a[0]).value=act&&addDef[a[1]]!=null?addDef[a[1]]:''});
-    $('a_sb').dispatchEvent(new Event('input'));
+    [['a_h','h']].forEach(function(a){if(tch[a[1]])return;$(a[0]).value=act&&addDef[a[1]]!=null?addDef[a[1]]:''});
     refreshing=false;
   }
   $('a_src').onchange=function(){hwSrc=this.value;refreshDef()};
@@ -1499,17 +1528,25 @@ function bindAdd(){
     var date=$('a_date').value,hh=pn('a_h'),ww=pn('a_w');
     if(!date)return toast('c_hw','请选择日期');
     if(Number.isNaN(hh)||Number.isNaN(ww))return toast('c_hw','数字格式不对');
-    var sbv=($('a_sb').value||'').slice(0,5)||null,swv=($('a_sw').value||'').slice(0,5)||null;
-    if((sbv&&!swv)||(!sbv&&swv))return toast('c_hw','关灯和起床时间请一起填写');
-    if(hh==null&&ww==null&&!sbv)return toast('c_hw','请至少填写身高、体重或睡眠时间');
+    if(hh==null&&ww==null)return toast('c_hw','请至少填写身高或体重');
     if(hh!=null&&(hh<60||hh>200))return toast('c_hw','身高数值看起来不对,请检查');
     if(ww!=null&&(ww<8||ww>120))return toast('c_hw','体重数值看起来不对,请检查');
-    var t=applyGroup(HW,{h:hh,w:ww,src:hwSrc,tod:hwTod,sb:sbv,sw:swv},date,!!editing);
-    if(sbv){data.records.slice().forEach(function(x){if(x!==t&&x.date===date&&x.sb){delete x.sb;delete x.sw;cleanup(x)}});save()}
+    var t=applyGroup(HW,{h:hh,w:ww,src:hwSrc,tod:hwTod},date,!!editing);
     if(editing)editing=t.id;
     gotoTrend('body',date,(hh!=null||ww!=null)?hwTod:null,'身高体重已保存('+date+'),真棒!');
   };
   if($('a_del'))bindDel('a_del',HW);
+  $('s_save').onclick=function(){
+    var date=$('s_date').value;
+    if(!date)return toast('c_sleep','请选择日期');
+    var sbv=($('a_sb').value||'').slice(0,5)||null,swv=($('a_sw').value||'').slice(0,5)||null;
+    if(!sbv||!swv)return toast('c_sleep','请填写关灯和起床时间');
+    var t=applyGroup(SLP,{sb:sbv,sw:swv},date,!!editing);
+    data.records.slice().forEach(function(x){if(x!==t&&x.date===date&&x.sb){delete x.sb;delete x.sw;cleanup(x)}});save();
+    if(editing)editing=t.id;
+    gotoTrend('sleep',date,null,'睡眠已保存('+date+'),真棒!');
+  };
+  if($('s_del'))bindDel('s_del',SLP);
 
   $('e_save').onclick=function(){
     var date=$('e_date').value;
@@ -1614,9 +1651,11 @@ function pubPanels(){
 var PANELS={
   body:[
     {t:'身高',ic:'ruler',u:'cm',d:1,s:[{n:'身高',c:C1,g:function(r){return r.h}}]},
-    {t:'体重',ic:'run',u:'kg',d:1,s:[{n:'自己',c:C2,fill:1,g:function(r){return r.src==='hospital'?null:r.w}},{n:'医院',c:CV,hosp:1,g:function(r){return r.src==='hospital'?r.w:null}}]},
-    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'自己',c:C3,fill:1,g:function(r){return r.src==='hospital'?null:bmiHome(r)}},{n:'医院',c:CV,hosp:1,g:function(r){return r.src==='hospital'?bmi(r):null}}]},
-    {t:'睡眠时长',ic:'moon',u:'小时',d:1,nt:true,sl:true,s:[{n:'关灯',c:CV,g:bedV},{n:'起床',c:CP,g:wakeV}]}
+    {t:'体重',ic:'run',u:'kg',d:1,s:[{n:'自己',c:C2,fill:1,g:function(r){return (!r.src||r.src==='self')?r.w:null}},{n:'医院',c:CV,hosp:1,tag:'医院',g:function(r){return r.src==='hospital'?r.w:null}},{n:'学校',c:CP,hosp:1,tag:'学校',g:function(r){return r.src==='school'?r.w:null}}]},
+    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'自己',c:C3,fill:1,g:function(r){return (!r.src||r.src==='self')?bmiHome(r):null}},{n:'医院',c:CV,hosp:1,tag:'医院',g:function(r){return r.src==='hospital'?bmi(r):null}},{n:'学校',c:CP,hosp:1,tag:'学校',g:function(r){return r.src==='school'?bmi(r):null}}]}
+  ],
+  sleep:[
+    {t:'睡眠时长',ic:'moon',u:'小时',d:1,nt:true,sl:true,ph:250,s:[{n:'关灯',c:CV,g:bedV},{n:'起床',c:CP,g:wakeV}]}
   ],
   eye:[
     {t:'裸眼视力',ic:'eye',u:'',d:1,s:[{n:'左眼',c:C1,g:function(r){return r.vl}},{n:'右眼',c:CP,g:function(r){return r.vr}}]},
@@ -1721,13 +1760,15 @@ function buildChart(host){
   panels.forEach(function(p){p.s.forEach(function(s){if(!s.bg)s.bg=s.g;s.g=s.bg})});
   var dated=rs.filter(function(r){return panels.some(function(p){return p.s.some(function(s){return s.g(r)!=null})})});
   if(dated.length<2){host.innerHTML='<div class="empty">这段时间内至少需要 2 天的记录才能画趋势,试试上面选「全部」</div>';return}
-  var spanD=(new Date(dated[dated.length-1].date)-new Date(dated[0].date))/864e5,aggMode=tview==='body'&&spanD>180?(spanD>1100?'m':'w'):null;
+  var spanD=(new Date(dated[dated.length-1].date)-new Date(dated[0].date))/864e5,aggMode=(tview==='body'||tview==='sleep')&&spanD>180?(spanD>1100?'m':'w'):null;
   if(aggMode){
     dated=bucketize(dated,aggMode);
     panels.forEach(function(p){p.s.forEach(function(s){var g0=s.bg;s.g=function(r){return r.__rs?aggMean(r.__rs,g0):g0(r)}})});
   }
   function uq(s){var o=[],ex=[];dated.forEach(function(r){if(s.g(r)==null)return;var l=o[o.length-1];if(l&&l.date===r.date){ex.push(l);o[o.length-1]=r}else o.push(r)});return {o:o,ex:ex}}
-  var W=360,L=40,R=30,TT=30,PH=84,GAP=30,BLK=TT+PH+GAP,H=panels.length*BLK-GAP+26;
+  var W=360,L=40,R=30,TT=30,PH=84,GAP=30,tops=[],acc=0;
+  panels.forEach(function(p){tops.push(acc+TT);acc+=TT+(p.ph||PH)+GAP});
+  var H=acc-GAP+26;
   var t0=new Date(dated[0].date).getTime(),t1=new Date(dated[dated.length-1].date).getTime();
   var X=function(t){return L+(t-t0)/Math.max(1,t1-t0)*(W-L-R)};
   var svg=se('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':panels.map(function(p){return p.t}).join('、')+'趋势图'});
@@ -1746,31 +1787,40 @@ function buildChart(host){
   var slTop=null;
   var layout=panels.map(function(p,i){
     var vals=[];dated.forEach(function(r){p.s.forEach(function(s){var v=s.g(r);if(v!=null)vals.push(v)})});
-    var top=i*BLK+TT;
-    if(!vals.length)return {p:p,top:top,none:true};
+    var top=tops[i],PH=p.ph||84;
+    if(!vals.length)return {p:p,top:top,ph:PH,none:true};
     var ns=niceScale(Math.min.apply(null,vals),Math.max.apply(null,vals),3);
-    if(p.sl){var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),sp=mx-mn,stp=sp>8?3:sp>4?2:1,pd=Math.max(.8,sp*.2),lo=mn-pd,hi=mx+pd;
-      return {p:p,top:top,ns:{lo:lo,hi:hi,step:stp,dec:0},Y:function(v){return top+((v-lo)/(hi-lo))*PH}}}
+    if(p.sl){var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),sp0=mx-mn,stp=sp0>14?2:sp0>4.5?1:.5,lo=Math.floor((mn-.25)/stp)*stp,hi=Math.ceil((mx+.25)/stp)*stp,need=p.minSpan||2.5;
+      while(hi-lo<need-1e-9){if(mn-lo<=hi-mx)lo-=stp;else hi+=stp}
+      var g0=null,g1=null,gp=20;
+      if(p.s.length>1){var bm=null,wm=null;dated.forEach(function(r){var b=p.s[0].g(r),w=p.s[1].g(r);if(b!=null&&(bm==null||b>bm))bm=b;if(w!=null&&(wm==null||w<wm))wm=w});
+        if(bm!=null&&wm!=null){var a0=Math.ceil(bm+.25),a1=Math.floor(wm-.25);if(a1-a0>=2&&a0>lo&&a1<hi){g0=a0;g1=a1}}}
+      var unit=g0==null?PH/(hi-lo):(PH-gp)/((hi-lo)-(g1-g0));
+      return {p:p,top:top,ph:PH,ns:{lo:lo,hi:hi,step:stp,dec:0,g0:g0,g1:g1,gp:gp},Y:function(v){
+        if(g0==null)return top+(v-lo)*unit;
+        if(v<=g0)return top+(v-lo)*unit;
+        if(v>=g1)return top+(g0-lo)*unit+gp+(v-g1)*unit;
+        return top+(g0-lo)*unit+gp*(v-g0)/(g1-g0)}}}
     if(p.u==='期'){var mx5=Math.max(2,Math.ceil(Math.max.apply(null,vals)));ns={lo:0,hi:Math.min(5,mx5+1),step:1,dec:0}}
-    return {p:p,top:top,ns:ns,Y:function(v){return top+(1-(v-ns.lo)/(ns.hi-ns.lo))*PH}};
+    return {p:p,top:top,ph:PH,ns:ns,Y:function(v){return top+(1-(v-ns.lo)/(ns.hi-ns.lo))*PH}};
   });
   layout.forEach(function(ly,i){
-    var p=ly.p,top=ly.top;
+    var p=ly.p,top=ly.top,PH=ly.ph;
     // title row: key + name, latest value and change on the right
     var tx=L+26;
     svg.appendChild(se('rect',{x:L-4,y:top-4,width:W-L-R+8,height:PH+8,rx:16,fill:p.s.length===1?p.s[0].c:'#b9a6ff','fill-opacity':0.07}));
     svg.insertAdjacentHTML('beforeend',nestedIcon(p.ic,L-4,top-27,22));
     var tte=se('text',{x:tx,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c'},p.t+(p.u?' ('+p.u+')':''));
-    if(p.sl){tte.appendChild(se('tspan',{fill:'#8a5be0','font-size':12,'font-weight':700},'  ⓘ'));slTop=top}
+    if(p.sl||p.avg){tte.appendChild(se('tspan',{fill:'#8a5be0','font-size':12,'font-weight':700},'  ⓘ'));slTop=top}
     svg.appendChild(tte);
     if(ly.none){svg.appendChild(se('text',{x:L,y:top+PH/2,'font-size':12,fill:'#85799a'},'此区间没有数据'));return}
     var right=[];
-    if(p.sl){
-      var sq=dated.filter(function(r){return sleepH(r)!=null});
-      var um=[];sq.forEach(function(r){var l=um[um.length-1];if(l&&l.date===r.date)um[um.length-1]=r;else um.push(r)});
-      if(um.length){var sl1=sleepH(um[um.length-1]),avg=aggMean(um,sleepH);
-        var st=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},fmt(avg,1));
-        st.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  平均'+(um.length>1?'  最近 '+fmt(sl1,1):'')));
+    if(p.sl||p.avg){
+      var gf=sleepH,fv=function(v){return fmt(v,1)};
+      var um=[];dated.forEach(function(r){if(gf(r)==null)return;var l=um[um.length-1];if(l&&l.date===r.date)um[um.length-1]=r;else um.push(r)});
+      if(um.length){var l1=gf(um[um.length-1]),avg=aggMean(um,gf);
+        var st=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},fv(avg));
+        st.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  平均'+(um.length>1?'  最近 '+fv(l1):'')));
         svg.appendChild(st)}
     }
     else p.s.forEach(function(s){
@@ -1779,7 +1829,7 @@ function buildChart(host){
       var last=s.g(pts[pts.length-1]),first=s.g(pts[0]);
       right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date,fd:pts[0].date,hosp:s.hosp});
     });
-    if(p.sl)right=[];
+    if(p.sl||p.avg)right=[];
     if(tview==='body'&&!p.sl&&right.length===1)right[0].single=true;
     var bodyDual=tview==='body'&&!p.sl&&right.length===2;
     var tspans=bodyDual?fmt(right[0].last,p.d):right.map(function(x){
@@ -1800,14 +1850,17 @@ function buildChart(host){
       var rl=right[0],lv2=bmiLevel(rl.last,ageAtDate(rl.ld));
       if(lv2>0)tt.appendChild(se('tspan',{'font-weight':700,fill:lv2>1?'#e0452f':'#e8782f','font-size':12},lv2>1?'  高':'  略高'));
     }
-    if(!p.sl)svg.appendChild(tt);
+    if(!p.sl&&!p.avg)svg.appendChild(tt);
     // grid + ticks
     var ns=ly.ns;
     for(var v=(p.sl?Math.ceil(ns.lo/ns.step)*ns.step:ns.lo);v<=ns.hi+(p.sl?1e-9:ns.step/2);v+=ns.step){
       var y=ly.Y(v);
+      if(p.sl&&ns.g0!=null&&v>ns.g0+1e-9&&v<ns.g1-1e-9)continue;
       svg.appendChild(se('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#e6cfb4','stroke-opacity':.55,'stroke-width':2,'stroke-dasharray':'0.1 6','stroke-linecap':'round'}));
       svg.appendChild(se('text',{x:L-6,y:y+3.5,'font-size':10,fill:'#85799a','text-anchor':'end'},(p.sl?hhmm(v):p.u==='D'?sgn(v,ns.dec):v.toFixed(ns.dec))));
+      if(p.sl&&ns.step===1&&v+.5<ns.hi&&(ns.g0==null||v+.5<=ns.g0+1e-9||v>=ns.g1-1e-9)){var y2=ly.Y(v+.5);svg.appendChild(se('line',{x1:L,x2:W-R,y1:y2,y2:y2,stroke:'#e6cfb4','stroke-opacity':.35,'stroke-width':1.4,'stroke-dasharray':'0.1 5','stroke-linecap':'round'}))}
     }
+    if(p.sl&&ns.g0!=null){var gy=(ly.Y(ns.g0)+ly.Y(ns.g1))/2;svg.appendChild(se('text',{x:(L+W-R)/2,y:gy+3,'font-size':10,fill:'#a596c0','text-anchor':'middle'},'夜间 '+hhmm(ns.g0)+' 到 '+hhmm(ns.g1)+' 已压缩'))}
     if(p.t==='BMI'&&right.length){
       var ct=bmiCut(ageAtDate(right[0].ld));
       if(ct&&ct[0]>ns.lo&&ct[0]<ns.hi){var cy=ly.Y(ct[0]);
@@ -1816,7 +1869,7 @@ function buildChart(host){
     }
     // series
     var ends=[];
-    if(p.sl){
+    if(p.sl&&p.s.length>1){
       var br=dated.filter(function(r){return bedV(r)!=null});var bu=[];br.forEach(function(r){var l=bu[bu.length-1];if(l&&l.date===r.date)bu[bu.length-1]=r;else bu.push(r)});
       if(bu.length>1){
         var XA=bu.map(function(r){return [X(new Date(r.date).getTime()),ly.Y(bedV(r))]}),XB=bu.map(function(r){return [X(new Date(r.date).getTime()),ly.Y(wakeV(r))]});
@@ -1850,7 +1903,7 @@ function buildChart(host){
   // x axis labels under every chart
   layout.forEach(function(ly){
     if(ly.none)return;
-    var ay=ly.top+PH+16;
+    var ay=ly.top+ly.ph+16;
     for(var k=0;k<=3;k++){
       var tm=t0+(t1-t0)*k/3,dd=new Date(tm);
       var longSp=(t1-t0)/864e5>200,wk=!longSp&&(dd.getDay()===0||dd.getDay()===6);svg.appendChild(se('text',{x:X(tm),y:ay,'font-size':9,fill:wk?'#ff5f98':'#b9afc9','font-weight':wk?800:400,'text-anchor':k===0?'start':k===3?'end':'middle'},longSp?String(dd.getFullYear()).slice(2)+'年'+(dd.getMonth()+1)+'月':(dd.getMonth()+1)+'/'+dd.getDate()));
@@ -1858,7 +1911,7 @@ function buildChart(host){
   });
   // hover layer
   var times=dated.map(function(r){return new Date(r.date).getTime()});
-  var cross=se('line',{y1:TT-16,y2:panels.length*BLK-GAP,stroke:'#f0a3bd','stroke-width':2.4,'stroke-dasharray':'0.1 6','stroke-linecap':'round',visibility:'hidden'});
+  var cross=se('line',{y1:TT-16,y2:acc-GAP,stroke:'#f0a3bd','stroke-width':2.4,'stroke-dasharray':'0.1 6','stroke-linecap':'round',visibility:'hidden'});
   svg.appendChild(cross);
   var marks=[];
   layout.forEach(function(ly){
@@ -1876,7 +1929,7 @@ function buildChart(host){
   var slNote=null;
   if(slTop!=null&&dated.some(function(r){return sleepH(r)!=null})){
     slNote=document.createElement('div');slNote.className='slnote';slNote.style.display='none';
-    slNote.textContent='睡眠时长 = 起床时间 减 关灯时间 再减 '+latMin()+' 分钟(关灯后入睡所需时间,可在设置里修改)。阴影是关灯到起床之间躺在床上的时间。';
+    slNote.textContent='睡眠时长 = 起床时间 减 关灯时间 再减 '+latMin()+' 分钟(关灯后入睡所需时间,可在设置里修改)。纵轴每格 1 小时,中间的浅线是半小时,越往下表示越晚。阴影是关灯到起床之间躺在床上的时间。';
     var hit=se('rect',{x:L-4,y:slTop-30,width:150,height:26,fill:'transparent',style:'cursor:pointer'});
     hit.addEventListener('pointerdown',function(ev){ev.stopPropagation()});
     hit.addEventListener('pointermove',function(ev){ev.stopPropagation()});
@@ -1900,7 +1953,7 @@ function buildChart(host){
     else{
       var dp=r.date.split('-');
       hd.innerHTML='<span class="dt">'+dp[0]+'.'+(+dp[1])+'.'+(+dp[2])+'</span><span class="wd'+(wkd?' we':'')+'">周'+'日一二三四五六'.charAt(wd)+'</span>'+
-        (tview==='body'&&r.tod?'<em class="tg">'+r.tod+'</em>':'')+(tview==='body'&&r.src==='hospital'?'<em class="tg hs">医院</em>':'');
+        (tview==='body'&&r.tod?'<em class="tg">'+r.tod+'</em>':'')+(tview==='body'&&r.src==='hospital'?'<em class="tg hs">医院</em>':tview==='body'&&r.src==='school'?'<em class="tg hs">学校</em>':'');
     }
     tip.appendChild(hd);
     function trow(c,name,val,unit,tag){
@@ -1910,11 +1963,11 @@ function buildChart(host){
     }
     panels.forEach(function(p){
       if(tview==='body'&&p.t==='BMI')return;
-      if(p.sl){var sh=sleepH(r);if(sh==null)return;var mm=Math.round(sh*60);trow('#c9a8ff','睡眠时长',Math.floor(mm/60)+'<small>小时</small> '+(mm%60)+'<small>分</small>','');return}
+      if(p.sl||p.avg){var sh=sleepH(r);if(sh==null)return;var mm=Math.round(sh*60);if(p.sl){p.s.forEach(function(s){var v=s.g(r);if(v!=null)trow(s.c,s.n,hhmm(v),'')})}trow('#c9a8ff','睡眠时长',Math.floor(mm/60)+'<small>小时</small> '+(mm%60)+'<small>分</small>','');return}
       p.s.forEach(function(s){
         var v=s.g(r);if(v==null)return;
         var nm=tview==='body'?p.t:(p.s.length>1?s.n+' ':'')+p.t;
-        trow(s.c,nm,(p.u==='D'?sgn(v,p.d):fmt(v,p.d)),(p.u&&p.u!=='D'?p.u:p.u==='D'?'D':''),tview==='body'&&s.hosp?'医院':'');
+        trow(s.c,nm,(p.u==='D'?sgn(v,p.d):fmt(v,p.d)),(p.u&&p.u!=='D'?p.u:p.u==='D'?'D':''),tview==='body'&&s.hosp?(s.tag||'医院'):'');
       });
     });
     tip.style.display='block';
@@ -1948,7 +2001,7 @@ function pill(name,opts,cur,cls){
 }
 var todAuto=false;
 function chartDays(){
-  var ds={};viewRecords(tview==='body').forEach(function(r){if(r.h!=null||r.w!=null||r.sb||tview!=='body')ds[r.date]=1});
+  var ds={};viewRecords(tview==='body').forEach(function(r){if(tview==='body'?(r.h!=null||r.w!=null):tview==='sleep'?!!(r.sb&&r.sw):true)ds[r.date]=1});
   return Object.keys(ds).length;
 }
 function trendBody(){
@@ -1962,14 +2015,14 @@ function trendBody(){
     while(range!=='all'&&chartDays()<2&&data.records.length>=2)range=nxt[range]||'all';
   }
   var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b>'+rangeNav()+'</div>';
-  h+='<div class="filters">'+pill('view',[['body','身高体重'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
+  h+='<div class="filters">'+pill('view',[['body','身高体重'],['sleep','睡眠'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
   if(todf==='all')todf='晚上';
   h+='<div class="filters">'+pill('range',[['30','近30天'],['180','近半年'],['365','近1年'],['term','按学期'],['all','全部']],range,'q')+
      (tview==='body'?pill('tod',[['早晨','早晨'],['晚上','晚上']],todf,'q'):'')+'</div>';
-  if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>虚线空心圈=医院</span>':'')+'</div>';
+  if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院'],['school','学校']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>虚线空心圈=医院/学校</span>':'')+'</div>';
   if(tview==='eye')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('vsrc',[['all','全部'],['医院眼科','医院'],['眼镜店/视光中心','视光'],['学校筛查','学校']],vsf,'q2')+'</div>';
   h+='<div class="card" id="chartHost"></div>';
-  h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',eye:'视力',pub:'青春发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
+  h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',sleep:'睡眠',eye:'视力',pub:'青春发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
   return h;
 }
 function bindTrend(){
@@ -1989,7 +2042,7 @@ function bindTrend(){
   Array.prototype.forEach.call(document.querySelectorAll('.pillrow[data-f]'),function(row){
     Array.prototype.forEach.call(row.children,function(b){b.onclick=function(){
       var f=row.dataset.f,v=b.dataset.v;
-      if(f==='view'){tview=v;range=v==='body'?'30':'all'}else if(f==='range'){range=v;roff=0;tsem=null}else if(f==='vsrc')vsf=v;else if(f==='srcf')srcf=v;else todf=v;
+      if(f==='view'){tview=v;range=(v==='body'||v==='sleep')?'30':'all'}else if(f==='range'){range=v;roff=0;tsem=null}else if(f==='vsrc')vsf=v;else if(f==='srcf')srcf=v;else todf=v;
       var y0=window.pageYOffset;render();window.scrollTo(0,y0);
     }});
   });
@@ -2004,7 +2057,7 @@ function bindTrend(){
 var COLS=[
   ['日期',function(r){return r.date}],
   ['测量时间',function(r){return r.tod}],
-  ['测量方式',function(r){return r.h!=null||r.w!=null?(r.src==='hospital'?'医院检查':'自己测量'):null}],
+  ['测量方式',function(r){return r.h!=null||r.w!=null?(SRC_HW[r.src||'self']||'自己测量'):null}],
   ['身高(cm)',function(r){return r.h}],
   ['体重(kg)',function(r){return r.w}],
   ['关灯时间',function(r){return r.sb}],
@@ -2385,7 +2438,7 @@ function bindSet(){
 }
 
 function bindEdits(root){
-  Array.prototype.forEach.call(root.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){editing=b.dataset.edit;flash='';adding=true;tab='home';var rr=byId(editing)||{};var tv=(typeof tview!=='undefined')?tview:'body';addTab=(tv==='eye'&&hasAny(rr,EYE.slice(0,10)))?'eye':(tv==='pub'&&hasAny(rr,PUB.slice(0,PUB.indexOf('pnote'))))?'pub':hasAny(rr,['h','w'])?'hw':hasAny(rr,EYE.slice(0,10))?'eye':hasAny(rr,['ba','pah'])?'bone':hasAny(rr,PUB.slice(0,PUB.indexOf('pnote')))?'pub':'hw';render();var gf=document.getElementById('growForm');window.scrollTo(0,gf?Math.max(0,gf.getBoundingClientRect().top+window.pageYOffset-12):0)}});
+  Array.prototype.forEach.call(root.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){editing=b.dataset.edit;flash='';adding=true;tab='home';var rr=byId(editing)||{};var tv=(typeof tview!=='undefined')?tview:'body';addTab=(tv==='sleep'&&hasAny(rr,['sb','sw']))?'sleep':(tv==='eye'&&hasAny(rr,EYE.slice(0,10)))?'eye':(tv==='pub'&&hasAny(rr,PUB.slice(0,PUB.indexOf('pnote'))))?'pub':hasAny(rr,['h','w'])?'hw':hasAny(rr,EYE.slice(0,10))?'eye':hasAny(rr,['ba','pah'])?'bone':hasAny(rr,PUB.slice(0,PUB.indexOf('pnote')))?'pub':hasAny(rr,['sb','sw'])?'sleep':'hw';render();var gf=document.getElementById('growForm');window.scrollTo(0,gf?Math.max(0,gf.getBoundingClientRect().top+window.pageYOffset-12):0)}});
 }
 /* ---------- contests ---------- */
 var SPORTS=[['swim','游泳','#d6f0ff','#2b8fd1'],['run','跑步','#ffe2d8','#d2552f'],['piano','钢琴','#ffdce6','#d4486f'],['bass','低音提琴','#f6e4d2','#9a6335'],['paint','美术','#e9e0ff','#7653d4'],['pen','写字','#fff0bd','#bf8408'],['abc','英语','#d8f5e4','#2f9a62'],['star','其他','#ece6f5','#7d6f96']];
