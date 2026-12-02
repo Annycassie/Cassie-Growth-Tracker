@@ -1875,7 +1875,6 @@ function buildChart(host){
       svg.appendChild(se('text',{x:L-6,y:y+3.5,'font-size':10,fill:'#85799a','text-anchor':'end'},(p.sl?hhmm(v):p.u==='D'?sgn(v,ns.dec):v.toFixed(ns.dec))));
       if(p.sl&&ns.step===1&&v+.5<ns.hi&&(ns.g0==null||v+.5<=ns.g0+1e-9||v>=ns.g1-1e-9)){var y2=ly.Y(v+.5);svg.appendChild(se('line',{x1:L,x2:W-R,y1:y2,y2:y2,stroke:'#e6cfb4','stroke-opacity':.35,'stroke-width':1.4,'stroke-dasharray':'0.1 5','stroke-linecap':'round'}))}
     }
-    if(p.sl&&ns.g0!=null){var gy=(ly.Y(ns.g0)+ly.Y(ns.g1))/2;svg.appendChild(se('text',{x:(L+W-R)/2,y:gy+3,'font-size':10,fill:'#a596c0','text-anchor':'middle'},'夜间 '+hhmm(ns.g0)+' 到 '+hhmm(ns.g1)+' 已压缩'))}
     if(p.t==='BMI'&&right.length){
       var ct=bmiCut(ageAtDate(right[0].ld));
       if(ct&&ct[0]>ns.lo&&ct[0]<ns.hi){var cy=ly.Y(ct[0]);
