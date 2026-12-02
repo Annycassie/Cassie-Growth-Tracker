@@ -684,6 +684,29 @@ button.save:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,25
 .fl-row svg{filter:drop-shadow(0 2px 2px rgba(60,30,90,.18))}
 .fl-row svg *[stroke]{stroke-width:2!important}
 .fl-row div:nth-child(odd){margin-top:6px}
+
+.pah summary small{margin-left:8px;font-size:11px;font-weight:800;color:#7650d3;background:#f1e9ff;padding:2px 8px;border-radius:99px}
+.pahn{margin:2px 0 8px;padding:8px 12px;border-radius:12px;background:#f6f0ff;color:#5c4a8a;font-size:12.5px;font-weight:700}
+.pahf{margin-top:12px;padding-top:12px;border-top:1px dashed #eadff5;font-size:13px;font-weight:800;color:#5c4a8a}
+.pahf .row{margin:6px 0 10px}
+.pahnote{margin-top:12px;line-height:1.6}
+.pahd{margin-top:3px}.pahd>summary{list-style:none;display:inline-block;cursor:pointer;font-size:11.5px;font-weight:800;color:#8a6cc8;background:#f3ecff;border-radius:999px;padding:2px 10px}.pahd>summary::-webkit-details-marker{display:none}.pahd[open]>summary{background:#e6d9fb}.pahd[open]>summary::after{content:' 收起'}.pahdn{margin:2px 0 8px}.pahdn .pahn{margin-top:6px}.pahdf{margin-top:12px}
+.pahr,.pahf{border-top:1px dashed #eadff5;margin:0}.pah>summary+.pahr{border-top:0}
+.pahr>summary,.pahf>summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:9px 0;cursor:pointer}
+.pahr>summary::-webkit-details-marker,.pahf>summary::-webkit-details-marker{display:none}
+.pahk{flex:1;font-size:13px;font-weight:800;color:#6d5d94}
+.pahv{font-family:var(--fn);font-size:14px;color:var(--deep,#3a2c63)}.pahv b{font-size:22px;font-weight:900}
+.pahc{width:7px;height:7px;border-right:2px solid #b9a6dd;border-bottom:2px solid #b9a6dd;transform:rotate(45deg);align-self:center;margin:0 3px 3px 4px;transition:transform .2s}
+details[open]>summary>.pahc{transform:rotate(225deg);margin-bottom:-3px}
+.pahs{font-size:12px;color:#8a7da6;line-height:1.55;padding:0 2px 10px}
+.pahf>summary{font-size:12.5px;font-weight:800;color:#8a6cc8;justify-content:space-between}
+.pahin{display:flex;gap:8px;padding:0 0 10px}.pahin input{flex:1;min-width:0;padding:9px 10px;font-size:14px}.pahin .btn{padding:0 16px;white-space:nowrap}
+.pah details[open]>summary{margin-bottom:0}
+.pah .pahr>summary,.pah .pahf>summary{padding:5px 0;line-height:1.15}.pah .pahr+.pahr,.pah .pahr+.pahf{margin-top:0}
+.pah .pahin{align-items:center}
+.pah .pahin input{width:auto;flex:1 1 0;min-width:0;height:40px;padding:0 12px;font-size:14px;border-radius:14px}
+.pah .pahin button{width:auto;flex:0 0 auto;height:40px;margin:0;padding:0 18px;box-shadow:0 3px 0 var(--pinkd)}
+.pah .pahin button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pinkd)}
 </style>
 </head>
 <body>
@@ -974,6 +997,105 @@ function cmpLines(val,target,pctTxt,dp,pre){
   var dt=Math.abs(d)<0.05?'持平':(d<0?'低 '+ad:'高 '+ad);
   return '<div class="rf"><div class="r1 one">vs P'+refSel+' <b>'+target.toFixed(dp)+'</b> · '+pctTxt+'</div></div>';
 }
+/* ---------- 成年身高预测:遗传身高 + 百分位推算 ---------- */
+var pahOpen=false;
+var Z7=[-1.881,-1.2816,-0.6745,0,0.6745,1.2816,1.881];
+function zOfHeight(row,v){
+  var i;
+  if(v<=row[0]){i=0}else if(v>=row[6]){i=5}else{for(i=0;i<6;i++)if(v<=row[i+1])break}
+  var z=Z7[i]+(Z7[i+1]-Z7[i])*(v-row[i])/(row[i+1]-row[i]);
+  return Math.max(-3,Math.min(3,z));
+}
+function heightOfZ(row,z){
+  var i=0;while(i<5&&z>Z7[i+1])i++;
+  return row[i]+(row[i+1]-row[i])*(z-Z7[i])/(Z7[i+1]-Z7[i]);
+}
+/* Bayley-Pinneau (1952) girls: % of mature height by skeletal age (Greulich-Pyle).
+   Tables IIIA/IIIB average, IIIC/IIID accelerated (BA >= 1y ahead), IIIE/IIIF retarded (BA >= 1y behind).
+   Transcribed from page images of the original tables. */
+var BP_G={
+ avg:[[6,72.0],[6.25,72.9],[6.5,73.8],[6.833,75.1],[7,75.7],[7.25,76.5],[7.5,77.2],[7.833,78.2],[8,79.0],[8.25,80.1],[8.5,81.0],[8.833,82.1],[9,82.7],[9.25,83.6],[9.5,84.4],[9.75,85.3],[10,86.2],[10.25,87.4],[10.5,88.4],[10.75,89.6],[11,90.6],[11.25,91.0],[11.5,91.4],[11.75,91.8],[12,92.2],[12.25,93.2],[12.5,94.1],[12.75,95.0],[13,95.8],[13.25,96.7],[13.5,97.4],[13.75,97.8],[14,98.0],[14.25,98.3],[14.5,98.6],[14.75,98.8],[15,99.0],[15.25,99.1],[15.5,99.3],[15.75,99.4],[16,99.6],[16.25,99.6],[16.5,99.7],[16.75,99.8],[17,99.9],[17.5,99.95],[18,100]],
+ acc:[[7,71.2],[7.25,72.2],[7.5,73.2],[7.833,74.2],[8,75.0],[8.25,76.0],[8.5,77.1],[8.833,78.4],[9,79.0],[9.25,80.0],[9.5,80.9],[9.75,81.9],[10,82.8],[10.25,84.1],[10.5,85.6],[10.75,87.0],[11,88.3],[11.25,88.7],[11.5,89.1],[11.75,89.7],[12,90.1],[12.25,91.3],[12.5,92.4],[12.75,93.5],[13,94.5],[13.25,95.5],[13.5,96.3],[13.75,96.8],[14,97.2],[14.25,97.7],[14.5,98.0],[14.75,98.3],[15,98.6],[15.25,98.8],[15.5,99.0],[15.75,99.2],[16,99.3],[16.25,99.4],[16.5,99.5],[16.75,99.7],[17,99.8],[17.5,99.95]],
+ ret:[[6,73.3],[6.25,74.2],[6.5,75.1],[6.833,76.3],[7,77.0],[7.25,77.9],[7.5,78.8],[7.833,79.7],[8,80.4],[8.25,81.3],[8.5,82.3],[8.833,83.6],[9,84.1],[9.25,85.1],[9.5,85.8],[9.75,86.6],[10,87.4],[10.25,88.4],[10.5,89.6],[10.75,90.7],[11,91.8],[11.25,92.2],[11.5,92.6],[11.75,92.9],[12,93.2],[12.25,94.2],[12.5,94.9],[12.75,95.7],[13,96.4],[13.25,97.1],[13.5,97.7],[13.75,98.1],[14,98.3],[14.25,98.6],[14.5,98.9],[14.75,99.2],[15,99.4],[15.25,99.5],[15.5,99.6],[15.75,99.7],[16,99.8],[16.25,99.9],[16.5,99.9],[16.75,99.95],[17,100]]
+};
+function bpPct(cat,ba){
+  var t=BP_G[cat];if(ba<t[0][0]||ba>t[t.length-1][0])return null;
+  for(var i=0;i<t.length-1;i++)if(ba>=t[i][0]&&ba<=t[i+1][0]){var f=(ba-t[i][0])/(t[i+1][0]-t[i][0]);return t[i][1]+(t[i+1][1]-t[i][1])*f}
+  return null;
+}
+function bpCalc(){
+  var c=data.child;if(c.sex!=='女'||!c.birth)return null;
+  var rs=sorted(),bs=rs.filter(function(r){return r.ba!=null}),hs=rs.filter(function(r){return r.h!=null});
+  if(!bs.length||!hs.length)return null;
+  var b=bs[bs.length-1],ca=ageAtDate(b.date);if(ca==null)return null;
+  var h=null,bd=Infinity,bt=new Date(b.date).getTime();
+  hs.forEach(function(r){var d=Math.abs(new Date(r.date).getTime()-bt);if(d<bd){bd=d;h=r}});
+  var gap=b.ba-ca,cat=gap>=1?'acc':(gap<=-1?'ret':'avg');
+  var pc=bpPct(cat,b.ba);
+  var o={ba:b.ba,bad:b.date,bam:b.bam,ca:ca,gap:gap,cat:cat,h:h.h,hd:h.date,hdays:Math.round(bd/864e5)};
+  if(pc==null){o.out=true;return o}
+  o.pct=pc;o.pred=h.h/(pc/100);
+  return o;
+}
+function pahCalc(){
+  var c=data.child,girl=c.sex==='女',sex=girl?'女':'男',rs=sorted(),h=latestOf(rs,'h'),o={girl:girl};
+  var f=+c.fh,m=+c.mh;
+  if(f>100&&m>100)o.mph=(f+m+(girl?-13:13))/2;
+  if(h){
+    var a=ageAtDate(h.d);
+    if(a!=null&&a>=6&&a<=18){
+      var row=refRow(REF_H[sex],a),r18=REF_H[sex][REF_H[sex].length-1],z=zOfHeight(row,h.v);
+      o.h=h;o.age=a;o.z=z;o.p=normCdf(z)*100;o.adult=heightOfZ(r18,z);
+    }else o.range=true;
+  }
+  var b=latestOf(rs,'ba');
+  if(b){o.ba=b.v;o.bad=b.d;var ca=ageAtDate(b.d);if(ca!=null)o.gap=b.v-ca}
+  return o;
+}
+function pahCard(){
+  var c=data.child,o=pahCalc(),body='';
+  function line(k,v,s){return '<details class="pahr"><summary><span class="pahk">'+k+'</span><span class="pahv">'+v+'</span>'+(s?'<i class="pahc"></i>':'')+'</summary>'+(s?'<div class="pahs">'+s+'</div>':'')+'</details>'}
+  function cmp(a,b,nm){var d=a-b;return nm+(Math.abs(d)<0.5?'基本持平':(d>0?'高 ':'低 ')+Math.abs(d).toFixed(1)+' cm')}
+  if(!c.birth){body+='<div class="hint">请先在「设置」里填写出生日期。</div>'}
+  else if(!o.h&&!o.range){body+='<div class="hint">还没有身高记录。</div>'}
+  else if(o.range){body+='<div class="hint">身高参考范围是 6 到 18 岁,目前的年龄不在范围内。</div>'}
+  var bp=bpCalc();
+  if(bp&&!bp.out){
+    var cn={avg:'骨龄相当(与实际年龄相差不到 1 岁)',acc:'骨龄超前 1 岁以上',ret:'骨龄落后 1 岁以上'}[bp.cat];
+    var sub='骨龄 '+baText(bp.ba)+'('+bp.bad.slice(5).replace('-','月')+'日),对应身高 '+bp.h.toFixed(1)+' cm('+(bp.hdays?'相差 '+bp.hdays+' 天':'同一天')+')。属于「'+cn+'」表,此时已达成年身高的 '+bp.pct.toFixed(1)+'%。';
+    if(bp.bam&&!/G-?P|格里|Greulich/i.test(bp.bam))sub+='Bayley-Pinneau 基于 G-P 图谱骨龄,你的骨龄方法是「'+esc(bp.bam)+'」,仅供参考。';
+    if(bp.hdays>180)sub+='身高和拍片相隔较久,建议用接近拍片日的身高。';
+    if(o.mph!=null)sub+='<br>'+cmp(bp.pred,o.mph,'骨龄推算比遗传身高')+(bp.pred<o.mph-8.5||bp.pred>o.mph+8.5?',超出常用范围,建议请医生看看。':'。');
+    body+=line('按骨龄(B-P)','<b>'+bp.pred.toFixed(1)+'</b> cm',sub);
+  }else if(bp&&bp.out){
+    body+=line('按骨龄(B-P)','-','骨龄 '+baText(bp.ba)+' 超出这套表覆盖的范围(这类孩子请医生判断)。');
+  }else if(c.sex!=='女'){
+    body+=line('按骨龄(B-P)','-','目前只收录了女孩的表。');
+  }else if(!o.ba){
+    body+=line('按骨龄(B-P)','-','记录一次骨龄和身高后,这里会按骨龄给出预测。');
+  }
+  if(o.adult!=null){
+    body+=line('按身高百分位','<b>'+o.adult.toFixed(1)+'</b> cm','现在身高 '+o.h.v.toFixed(1)+' cm,约 P'+Math.round(o.p)+'(中国 2009 标准);保持同一条百分位线长到 18 岁的身高。');
+  }
+  if(o.mph!=null){
+    body+=line('按父母身高','<b>'+o.mph.toFixed(1)+'</b> cm','常用范围 '+(o.mph-8.5).toFixed(1)+' 到 '+(o.mph+8.5).toFixed(1)+' cm。公式:'+(o.girl?'(父+母−13)÷2':'(父+母+13)÷2')+'。'+(o.adult!=null?'<br>'+cmp(o.adult,o.mph,'百分位推算比遗传身高')+'。':''));
+  }
+  var has=c.fh&&c.mh;
+  body+='<details class="pahf"'+(has?'':' open')+'><summary>'+(has?'父母身高 '+c.fh+' / '+c.mh+' cm':'填写父母身高')+'<i class="pahc"></i></summary><div class="pahin"><input id="pah_f" type="number" inputmode="decimal" step="0.5" value="'+(c.fh||'')+'" placeholder="爸爸 cm"><input id="pah_m" type="number" inputmode="decimal" step="0.5" value="'+(c.mh||'')+'" placeholder="妈妈 cm"><button id="pah_save">保存</button></div></details>';
+  body+='<details class="pahf"><summary>说明与注意事项<i class="pahc"></i></summary><div class="pahs">这是估算,不是诊断。8 岁左右的预测误差通常有 5 到 6 cm,青春期提前或推迟时误差更大。百分位推算假设孩子一直沿着现在这条线生长,遗传身高只反映家族趋势。Bayley-Pinneau 表来自 1952 年的原始论文,样本是上世纪的美国儿童,用在现代孩子身上常常偏高。以上几个数互相对照着看,不要只盯一个。有疑问请让儿内分泌医生结合骨龄片判断。</div></details>';
+  return '<details class="card scgrp pah" id="pahGrp"'+(pahOpen?' open':'')+'><summary>成年身高预测<small>估算</small><span class="chev">'+(pahOpen?'点击收起':'点击展开')+'</span></summary>'+body+'</details>';
+}
+function bindPah(){
+  var g=$('pahGrp');if(!g)return;
+  g.addEventListener('toggle',function(){pahOpen=g.open;var c=g.querySelector('.chev');if(c)c.textContent=g.open?'点击收起':'点击展开'});
+  var s=$('pah_save');if(s)s.onclick=function(){
+    var f=parseFloat($('pah_f').value),m=parseFloat($('pah_m').value);
+    function ok(v){return isNaN(v)||(v>=120&&v<=220)}
+    if(!ok(f)||!ok(m)){s.textContent='数值不对';setTimeout(function(){s.textContent='保存'},1500);return}
+    data.child=Object.assign({},data.child,{fh:isNaN(f)?null:f,mh:isNaN(m)?null:m});
+    save();pahOpen=true;render();
+  };
+}
 function statusCard(){
   var rs=sorted(),cx=refCtx();
   function md(d){return d?d.slice(5).replace('-','月')+'日':''}
@@ -1123,7 +1245,7 @@ function home(){
     if(!adding)h+='<div class="card empty"><div class="bearbig">'+ic(data.child.sex==='女'?'princess':'bear')+'</div>还没有记录哦<br>点上面「记录一次成长」添加第一条</div>';
     return h;
   }
-  return h+remNotice()+bkNotice()+statusCard()+growBar()+trendBody();
+  return h+remNotice()+bkNotice()+statusCard()+pahCard()+growBar()+trendBody();
 }
 function itemGroup(r,v){
   if(v==='body')return hasHW(r)||!!r.note;
@@ -2763,6 +2885,7 @@ function render(){
   bindEdits(v);
   if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;adding=true;editing=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-y0)};
   if(tab==='home')bindRef(v);
+  if(tab==='home')bindPah();
   if(tab==='home')bindBk();
   if(tab==='home')bindRem();
   if(tab==='home'&&data.records.length)bindTrend();
