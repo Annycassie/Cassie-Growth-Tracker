@@ -574,6 +574,8 @@ h1.stt.c{background:linear-gradient(90deg,#ffb23c,#ff7aa8 60%,#a56cf0);-webkit-b
 .filters .pillrow[data-f=range]{flex:5 1 0}
 .filters .pillrow[data-f=tod]{flex:2 1 0}
 .filters .pillrow[data-f=range] button,.filters .pillrow[data-f=tod] button{padding:7px 2px;font-size:12px}
+.semb{background:#fff4e0;color:#7a4a00;border-radius:20px;padding:12px 14px;font-size:14px;font-weight:700;margin:12px 0 4px;line-height:1.5}.semb .r{display:flex;gap:8px;margin-top:8px}.semb button{margin:0;flex:1;padding:9px 6px;font-size:13.5px}
+.mgrp{margin-top:10px;border-radius:16px;background:#fbf8fd;box-shadow:0 0 0 1.5px #f1e8f8;padding:0 10px}.mgrp>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;font-weight:800;font-size:14px;color:var(--ink)}.mgrp>summary small{color:var(--mute);font-weight:600;font-size:12px}
 .rnav{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0}
 .rnav span{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rnav button{margin:0;width:26px;flex:none;padding:2px 0 4px;font-size:16px;line-height:1;background:#fff;color:var(--ink);border-radius:999px;box-shadow:0 0 0 1.5px #f0e8dc}
@@ -866,8 +868,8 @@ function axHint(dateStr){
   if(!row)return wrap('同龄眼轴参考表覆盖 3~18 岁。');
   return wrap('同龄'+(sex==='女'?'女孩':'男孩')+'参考:P50 <b>'+row[3].toFixed(2)+'</b> · 上限 P95 <b>'+row[6].toFixed(2)+'</b> mm');
 }
-function refCtx(){
-  var age=childAge();if(age==null)return {why:'nobirth'};
+function refCtx(age0){
+  var age=age0!=null?age0:childAge();if(age==null)return {why:'nobirth'};
   var sex=data.child.sex==='女'?'女':'男';
   var hr=refRow(REF_H[sex],age);
   var wr=hr&&REF_W[sex]?refRow(REF_W[sex],age):null;
@@ -883,13 +885,14 @@ function cmpLines(val,target,pctTxt,dp,pre){
 function statusCard(){
   var rs=sorted(),cx=refCtx();
   function md(d){return d?d.slice(5).replace('-','月')+'日':''}
-  var h=latestOf(rs,'h'),w=latestOf(rs,'w'),l=latestOf(rs,'vl'),r=latestOf(rs,'vr');
+  var h=latestOf(rs,'h'),w=latestOf(rs.filter(function(r){return r.src!=='hospital'}),'w')||latestOf(rs,'w'),l=latestOf(rs,'vl'),r=latestOf(rs,'vr');
   function tile(icon,label,unit,bg,body,date){
     return '<div class="st" style="background:'+bg+'"><div class="si">'+ic(icon)+'</div><div class="sl">'+label+(unit?'<small>'+unit+'</small>':'')+'</div>'+body+'<div class="sd">'+(date||'还没有记录')+'</div></div>';
   }
   var hx='',wx='';
-  if(cx.hr&&h){hx=cmpLines(h.v,cx.hr[{50:3,75:4,90:5}[refSel]],pctText(cx.hr,h.v))}
-  if(cx.w&&w){var wt=cx.w['p'+refSel],pc=cx.w.pct(w.v);wx=cmpLines(w.v,wt,pc<3?'低于3P':(pc>97?'高于97P':'约'+Math.round(pc)+'P'))}
+  var cxh=h?refCtx(ageAtDate(h.d)):cx,cxw=w?refCtx(ageAtDate(w.d)):cx;
+  if(cxh.hr&&h){hx=cmpLines(h.v,cxh.hr[{50:3,75:4,90:5}[refSel]],pctText(cxh.hr,h.v))}
+  if(cxw.w&&w){var wt=cxw.w['p'+refSel],pc=cxw.w.pct(w.v);wx=cmpLines(w.v,wt,pc<3?'低于3P':(pc>97?'高于97P':'约'+Math.round(pc)+'P'))}
   var wwarn='',wlv=0;
   (function(){
     for(var i=rs.length-1;i>=0;i--){var r0=rs[i];if(r0.h!=null&&r0.w!=null){
@@ -1075,6 +1078,7 @@ function opts(list,sel,empty){
 function val(v){return v!=null?v:''}
 function tsel(id,v){return '<input id="'+id+'" type="time" lang="en-GB" step="60" value="'+(v||'')+'">'}
 function bindTsel(){}
+var addDef={h:null,sb:null,sw:null};
 function addView(){
   var r=editing?byId(editing):null;
   var d=r?r.date:today();
@@ -1086,8 +1090,10 @@ function addView(){
     var yd=new Date();yd.setDate(yd.getDate()-1);var ys=yd.getFullYear()+'-'+String(yd.getMonth()+1).padStart(2,'0')+'-'+String(yd.getDate()).padStart(2,'0');
     var yi=idxWith(rs,function(x){return x.date===ys&&x.h!=null});
     hDef=yi>=0?rs[yi].h:lastVal('h');
-    var si=idxWith(rs,function(x){return x.date===ys&&x.sb&&x.sw});
+    var ti=idxWith(rs,function(x){return x.date===today()&&x.sb&&x.sw});
+    var si=ti>=0?ti:idxWith(rs,function(x){return x.date===ys&&x.sb&&x.sw});
     sbDef=si>=0?rs[si].sb:lastVal('sb');swDef=si>=0?rs[si].sw:lastVal('sw');
+    addDef={h:hDef,sb:sbDef,sw:swDef};
   }
   r=r||{};
   hwSrc=r.src||'self';hwTod=r.tod||'晚上';
@@ -1203,7 +1209,7 @@ function applyGroup(keys,vals,date,overwrite){
   var same=data.records.filter(function(x){return x.date===date}),t;
   if(keys===HW){
     var sc=(vals.src||'self');
-    t=same.filter(function(x){return hasHW(x)&&(x.src||'self')===sc})[0];
+    t=same.filter(function(x){return hasHW(x)&&(x.src||'self')===sc&&(x.tod||'')===(vals.tod||'')})[0];
     if(t){if(old&&old!==t&&old.date===date&&hasHW(old)){HW.forEach(function(k){delete old[k]});cleanup(old)}}
     else if(old&&old.date===date&&hasHW(old))t=old;
     else t=same.filter(function(x){return !hasHW(x)})[0];
@@ -1242,7 +1248,18 @@ function bindAdd(){
   (function(){var ks=['e_k1l','e_k2l','e_k1r','e_k2r'].map($),kh=$('k_hint');if(!ks[0]||!kh)return;
     function chk(){var o=false;ks.forEach(function(i){var v=parseFloat(i.value);if(!isNaN(v)&&(v<40||v>45))o=true});kh.className='axh'+(o?' warn':'')}
     ks.forEach(function(i){i.addEventListener('input',chk)});chk()})();
-  $('a_src').onchange=function(){hwSrc=this.value};
+  var tch={h:0,sb:0,sw:0},refreshing=false;
+  [['a_h','h'],['a_sb','sb'],['a_sw','sw']].forEach(function(a){$(a[0]).addEventListener('input',function(){if(!refreshing)tch[a[1]]=1})});
+  function refreshDef(){
+    if(editing)return;
+    var act=$('a_date').value===today()&&$('a_src').value==='self';
+    refreshing=true;
+    [['a_h','h'],['a_sb','sb'],['a_sw','sw']].forEach(function(a){if(tch[a[1]])return;$(a[0]).value=act&&addDef[a[1]]!=null?addDef[a[1]]:''});
+    $('a_sb').dispatchEvent(new Event('input'));
+    refreshing=false;
+  }
+  $('a_src').onchange=function(){hwSrc=this.value;refreshDef()};
+  $('a_date').addEventListener('change',refreshDef);
   $('a_tod').onchange=function(){hwTod=this.value};
   bindTsel('a_sb');bindTsel('a_sw');
   (function(){var sb=$('a_sb'),sw=$('a_sw'),sl=$('a_sl');
@@ -1259,6 +1276,7 @@ function bindAdd(){
     if(hh!=null&&(hh<60||hh>200))return toast('c_hw','身高数值看起来不对,请检查');
     if(ww!=null&&(ww<8||ww>120))return toast('c_hw','体重数值看起来不对,请检查');
     var t=applyGroup(HW,{h:hh,w:ww,src:hwSrc,tod:hwTod,sb:sbv,sw:swv},date,!!editing);
+    if(sbv){data.records.slice().forEach(function(x){if(x!==t&&x.date===date&&x.sb){delete x.sb;delete x.sw;cleanup(x)}});save()}
     if(editing)editing=t.id;
     gotoTrend('body',date,(hh!=null||ww!=null)?hwTod:null,'身高体重已保存('+date+'),真棒!');
   };
@@ -1390,7 +1408,7 @@ function snOf(ds){var d=new Date(ds),y=d.getUTCFullYear(),m=d.getUTCMonth()+1;re
 function semWin(sn){var ay=Math.floor(sn/2);return sn%2===0?[Date.UTC(ay,8,1),Date.UTC(ay+1,0,31)]:[Date.UTC(ay+1,1,1),Date.UTC(ay+1,7,31)]}
 function fmtYMD(ms){var d=new Date(ms);return d.getUTCFullYear()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCDate()}
 function semLabel(sn){
-  var w=semWin(sn),nowSn=snOf(today()),gi=GRADES.indexOf((data.child&&data.child.grade)||''),t0=(data.child&&data.child.term)==='下学期'?1:0,nm='';
+  var w=semWin(sn),nowSn=(data.child&&data.child.semSn!=null)?data.child.semSn:snOf(today()),gi=GRADES.indexOf((data.child&&data.child.grade)||''),t0=(data.child&&data.child.term)==='下学期'?1:0,nm='';
   if(gi>=0){var pp=gi*2+t0-(nowSn-sn),g=Math.floor(pp/2);if(g>=0&&g<GRADES.length)nm=GRADES[g]+(pp%2?'下学期':'上学期')}
   var a=new Date(w[0]),b=new Date(w[1]);
   return nm||(a.getUTCFullYear()+'.'+(a.getUTCMonth()+1)+' – '+b.getUTCFullYear()+'.'+(b.getUTCMonth()+1));
@@ -1520,16 +1538,16 @@ function buildChart(host){
     if(p.sl){
       var sq=dated.filter(function(r){return sleepH(r)!=null});
       var um=[];sq.forEach(function(r){var l=um[um.length-1];if(l&&l.date===r.date)um[um.length-1]=r;else um.push(r)});
-      if(um.length){var sl1=sleepH(um[um.length-1]),sf1=sleepH(um[0]);
-        var st=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},fmt(sl1,1));
-        if(um.length>1){var dd1=sl1-sf1;st.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  较起点 '+(dd1>0?'+':'')+dd1.toFixed(1)))}
+      if(um.length){var sl1=sleepH(um[um.length-1]),avg=aggMean(um,sleepH);
+        var st=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},fmt(avg,1));
+        st.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  平均'+(um.length>1?'  最近 '+fmt(sl1,1):'')));
         svg.appendChild(st)}
     }
     else p.s.forEach(function(s){
       var pts=uq(s).o;
       if(!pts.length)return;
       var last=s.g(pts[pts.length-1]),first=s.g(pts[0]);
-      right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date,hosp:s.hosp});
+      right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date,fd:pts[0].date,hosp:s.hosp});
     });
     if(p.sl)right=[];
     if(tview==='body'&&!p.sl&&right.length===1)right[0].single=true;
@@ -1546,6 +1564,7 @@ function buildChart(host){
     if(right.length===1&&right[0].cnt>1){
       var df=right[0].diff,sp=se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  较起点 '+(df>0?'+':'')+df.toFixed(p.d));
       tt.appendChild(sp);
+      if(p.t==='身高'){var dy=(new Date(right[0].ld)-new Date(right[0].fd))/864e5;if(dy>=90)tt.appendChild(se('tspan',{'font-weight':700,fill:'#2f8fe6','font-size':12},'  年增速 '+(df/dy*365>0?'+':'')+(df/dy*365).toFixed(1)))}
     }
     if(p.t==='BMI'&&right.length){
       var rl=right[0],lv2=bmiLevel(rl.last,ageAtDate(rl.ld));
@@ -1696,7 +1715,21 @@ function buildChart(host){
 function pill(name,opts,cur,cls){
   return '<div class="pillrow'+(cls?' '+cls:'')+'" data-f="'+name+'">'+opts.map(function(o){return '<button data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>';
 }
+var todAuto=false;
+function chartDays(){
+  var ds={};viewRecords(tview==='body').forEach(function(r){if(r.h!=null||r.w!=null||r.sb||tview!=='body')ds[r.date]=1});
+  return Object.keys(ds).length;
+}
 function trendBody(){
+  if(tview==='body'&&!todAuto){
+    todAuto=true;
+    var mc=0,ec=0;data.records.forEach(function(r){if(r.h!=null||r.w!=null){if(r.tod==='早晨')mc++;else if(r.tod==='晚上')ec++}});
+    if(mc>ec)todf='早晨';else if(ec>0)todf='晚上';
+  }
+  if(range!=='all'&&range!=='term'&&roff===0){
+    var nxt={'30':'180','180':'365','365':'all'};
+    while(range!=='all'&&chartDays()<2&&data.records.length>=2)range=nxt[range]||'all';
+  }
   var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b>'+rangeNav()+'</div>';
   h+='<div class="filters">'+pill('view',[['body','身高体重'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
   if(todf==='all')todf='晚上';
@@ -1717,7 +1750,9 @@ function bindTrend(){
     if(!det.open)return;
     var rs=sorted().slice().reverse();
     rs=rs.filter(function(r){return itemGroup(r,tview)});
-    $('allBody').innerHTML=exportButtons('xmsg')+(rs.length?rs.map(function(r){return itemHtml(r,tview)}).join(''):'<div class="empty">暂无</div>');
+    var mg=[],mk={};
+    rs.forEach(function(r){var k=r.date.slice(0,7);if(!mk[k]){mk[k]=[];mg.push(k)}mk[k].push(r)});
+    $('allBody').innerHTML=exportButtons('xmsg')+(rs.length?mg.map(function(k,i){var y=k.split('-');return '<details class="mgrp"'+(i===0?' open':'')+'><summary>'+y[0]+' 年 '+(+y[1])+' 月<small>共 '+mk[k].length+' 条</small></summary>'+mk[k].map(function(r){return itemHtml(r,tview)}).join('')+'</details>'}).join(''):'<div class="empty">暂无</div>');
     bindExport($('allBody'),'xmsg');bindEdits($('allBody'));fillBadges($('allBody'));
   });
   Array.prototype.forEach.call(document.querySelectorAll('.pillrow[data-f]'),function(row){
@@ -2407,6 +2442,18 @@ function beanSvg(){
    '<path d="M32 13c13 0 22 9 22 21 0 12-9 22-22 22S10 46 10 34c0-12 9-21 22-21z" fill="#bff0cf" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 27c3-5 8-7 13-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>'+
    '<circle cx="24" cy="36" r="2.6" fill="'+INK+'"/><circle cx="40" cy="36" r="2.6" fill="'+INK+'"/><ellipse cx="19" cy="42" rx="4" ry="2.6" fill="#ff9fb8" opacity=".75"/><ellipse cx="45" cy="42" rx="4" ry="2.6" fill="#ff9fb8" opacity=".75"/><path d="M27 42c2 3 8 3 10 0" fill="none" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/></svg>';
 }
+function semBanner(){
+  var c=data.child;if(!c||!c.grade)return '';
+  var now=snOf(today());
+  if(c.semSn==null){c.semSn=now;save();return ''}
+  if(c.semSn>=now)return '';
+  var snz=0;try{snz=+localStorage.getItem('growth-sem-snooze')||0}catch(e){}
+  if(Date.now()<snz)return '';
+  var gi=GRADES.indexOf(c.grade),t0=c.term==='下学期'?1:0,pp=gi*2+t0+(now-c.semSn),g=Math.floor(pp/2);
+  if(gi<0||g>=GRADES.length)return '';
+  var nm=GRADES[g]+(pp%2?'下学期':'上学期');
+  return '<div class="semb"><div>🎒 新学期到啦,要把年级学期切换成 <b>'+nm+'</b> 吗?</div><div class="r"><button type="button" id="sem_go" data-g="'+GRADES[g]+'" data-t="'+(pp%2?'下学期':'上学期')+'">切换到'+nm+'</button><button type="button" id="sem_no" class="ghost">先不用</button></div></div>';
+}
 function gradeBar(){
   var c=curGT();
   return '<div class="gcard"><i class="gs a">✦</i><i class="gs b">✦</i><div class="gbean">'+beanSvg()+'</div><div class="gmid"><div class="grow">'+
@@ -2521,7 +2568,7 @@ function scoreForm(){
 function studyView(){
   var L=SC().filter(inSem);
   var h='<div class="sthr"><div class="sth"><h1 class="stt">聪明豆豆</h1><i class="sts a">✦</i></div><div class="sub stsub">每一次小进步,<br>都值得记下来</div></div>';
-  h+=gradeBar();
+  h+=semBanner()+gradeBar();
   h+=ptsHero(L);
   h+='<details class="srcfold ptsrule"><summary>积分规则<em>点击展开</em></summary><div class="src"><div class="rh">📝 考试<small>单元 · 期中 · 期末,按得分率</small></div><table class="rt e"><tr><td><i class="rs">★★★★</i>满分 100</td><td><b>+500</b></td></tr><tr><td><i class="rs">★★★</i>95 – 99.5</td><td><b>+300</b></td></tr><tr><td><i class="rs">★★</i>90 – 94.5</td><td><b>+200</b></td></tr><tr><td><i class="rs">★</i>80 – 89.5</td><td><b>+100</b></td></tr><tr><td><i class="rs z">☆</i>70 – 79.5</td><td><b>+10</b></td></tr><tr><td><i class="rs z">·</i>70 以下</td><td><b>0</b></td></tr></table><div class="rh">✏️ 平时小测<small>按错题数</small></div><table class="rt q"><tr><td><i class="rs">★★</i>全对</td><td><b>+150</b></td></tr><tr><td><i class="rs">★</i>错 1 – 2 个</td><td><b>+50</b></td></tr><tr><td><i class="rs z">·</i>错 3 个以上</td><td><b>0</b></td></tr></table><div class="rh">🌟 等级<small>每学期重新计分</small></div><div class="lvg"><span><em>🌱</em><b>小星苗</b>0</span><span><em>⭐</em><b>小星星</b>1500</span><span><em>✨</em><b>闪亮星</b>4000</span><span><em>🌙</em><b>月亮星</b>7500</span><span><em>☀️</em><b>太阳星</b>11000</span><span><em>🌈</em><b>彩虹星</b>15000</span><span><em>🌌</em><b>银河星</b>19000</span><span><em>🪐</em><b>宇宙星</b>23000</span></div><div class="rn">满分不是 100 的试卷,按得分率折算</div></div></details>';
   if(sedit)h+=scoreForm();else h+='<button id="s_new" class="save">'+ic('star')+'记录一次成绩</button>';
@@ -2541,8 +2588,10 @@ function studyView(){
 function bindStudy(v){
   var det=$('scAll');if(det)det.addEventListener('toggle',function(){sopen=det.open;var c=det.querySelector('.chev');if(c)c.textContent=det.open?'点击收起':'点击展开'});
   Array.prototype.forEach.call(v.querySelectorAll('[data-sf]'),function(b){b.onclick=function(){sfilter=(sfilter===b.dataset.sf&&b.classList.contains('sc-card'))?'all':b.dataset.sf;render()}});
-  var gg=$('g_grade');if(gg)gg.onchange=function(){var y=window.pageYOffset;if(!data.child)data.child={};data.child.grade=gg.value;save();render();window.scrollTo(0,y)};
-  Array.prototype.forEach.call(v.querySelectorAll('[data-gt]'),function(b){b.onclick=function(){var y=window.pageYOffset;if(!data.child)data.child={};data.child.term=b.dataset.gt;save();render();window.scrollTo(0,y)}});
+  var sg=$('sem_go');if(sg)sg.onclick=function(){if(!data.child)data.child={};data.child.grade=sg.dataset.g;data.child.term=sg.dataset.t;data.child.semSn=snOf(today());save();render();window.scrollTo(0,0)};
+  var sn2=$('sem_no');if(sn2)sn2.onclick=function(){try{localStorage.setItem('growth-sem-snooze',String(Date.now()+3*864e5))}catch(e){}render()};
+  var gg=$('g_grade');if(gg)gg.onchange=function(){var y=window.pageYOffset;if(!data.child)data.child={};data.child.grade=gg.value;data.child.semSn=snOf(today());save();render();window.scrollTo(0,y)};
+  Array.prototype.forEach.call(v.querySelectorAll('[data-gt]'),function(b){b.onclick=function(){var y=window.pageYOffset;if(!data.child)data.child={};data.child.term=b.dataset.gt;data.child.semSn=snOf(today());save();render();window.scrollTo(0,y)}});
   var nb=$('s_new');if(nb)nb.onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;sedit='new';render();var f=$('s_form');if(f)window.scrollTo(0,f.getBoundingClientRect().top+window.pageYOffset-y0)};
   Array.prototype.forEach.call(v.querySelectorAll('[data-sedit]'),function(b){b.onclick=function(){sedit=b.dataset.sedit;render();var f=$('s_form');window.scrollTo(0,f?Math.max(0,f.getBoundingClientRect().top+window.pageYOffset-12):0)}});
   if($('s_cancel'))$('s_cancel').onclick=function(){sedit=null;render()};
