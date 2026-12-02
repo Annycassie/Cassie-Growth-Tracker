@@ -669,6 +669,21 @@ button.save:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,25
 .ctag.match{box-shadow:0 6px 10px -5px rgba(233,169,58,.8)}.ctag.exam{box-shadow:0 6px 10px -5px rgba(82,184,152,.8)}
 .cfchip{font-family:var(--fd)}
 @media (prefers-reduced-motion:reduce){.shm svg{animation:none!important}}
+
+.fl-row{height:48px!important;align-items:center!important;padding:0 12px!important;margin-top:4px!important;gap:0!important}
+.fl-row div{background:linear-gradient(160deg,#fff,#fff3ee)!important;box-shadow:inset 0 2px 2px #fff,0 8px 14px -6px rgba(255,130,150,.55)!important}
+
+/* v7c hero icons: glass orbs */
+.fl-row{height:58px!important;padding:0 8px!important;margin-top:2px!important}
+.fl-row div{position:relative;width:42px!important;height:42px!important;padding:8px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.95);
+ background:radial-gradient(120% 120% at 30% 18%,#fff 0%,color-mix(in srgb,var(--t) 22%,#fff) 62%,color-mix(in srgb,var(--t) 42%,#fff) 100%)!important;
+ box-shadow:inset 0 2px 3px #fff,inset 0 -5px 8px color-mix(in srgb,var(--t) 38%,transparent),0 12px 16px -8px color-mix(in srgb,var(--t) 85%,transparent),0 0 0 3px rgba(255,255,255,.28)!important;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fl-row div:before{content:'';position:absolute;left:22%;top:9%;width:34%;height:18%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-24deg);pointer-events:none}
+.fl-row div:nth-child(1){--t:#5bbcf5}.fl-row div:nth-child(2){--t:#e0a060}.fl-row div:nth-child(3){--t:#ffc93c}.fl-row div:nth-child(4){--t:#9a7df0}.fl-row div:nth-child(5){--t:#ff8fa3}.fl-row div:nth-child(6){--t:#ff7a6a}
+.fl-row svg{filter:drop-shadow(0 2px 2px rgba(60,30,90,.18))}
+.fl-row svg *[stroke]{stroke-width:2!important}
+.fl-row div:nth-child(odd){margin-top:6px}
 </style>
 </head>
 <body>
@@ -846,12 +861,8 @@ function wavesSvg(){
   return '<svg class="waves" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V26H0z" fill="rgba(255,255,255,.45)"/><path d="M0 18q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V26H0z" fill="rgba(255,255,255,.8)"/></svg>';
 }
 function floaters(){
-  var t=today(),rs=data.records.filter(function(r){return r.date===t});
-  function has(f){return rs.some(f)}
-  var a=has(function(r){return r.h!=null}),b=has(function(r){return r.w!=null}),c=has(function(r){return !!r.sb}),
-    d=has(function(r){return r.vl!=null||r.vr!=null}),e=(data.scores||[]).some(function(x){return (x.date||x.d)===t});
-  var f=[['ruler','身高',a],['run','体重',b],['moon','睡眠',c],['eye','视力',d],['book','成绩',e],['star','全勤',a&&b&&c]];
-  return '<div class="fl-row">'+f.map(function(x){return '<div class="ck'+(x[2]?' on':'')+'"><i>'+ic(x[0])+'</i><em>'+x[1]+'</em></div>'}).join('')+'</div>';
+  var f=[['swim',0],['bass',.5],['star',1],['book',1.5],['note',.8],['run',.3]];
+  return '<div class="fl-row">'+f.map(function(x){return '<div style="animation-delay:'+x[1]+'s">'+ic(x[0])+'</div>'}).join('')+'</div>';
 }
 
 var NAV=[['home','wing','翅膀芽芽'],['contest','fist','勇气闪闪'],['study','book','聪明豆豆'],['set','storybook','设置']];
@@ -1071,6 +1082,21 @@ var BK='growth-lastbackup',BKS='growth-bksnooze',BKF='growth-firstseen';
 function bkGet(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}}
 function bkSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
 function bkDays(){var now=Date.now(),first=bkGet(BKF);if(!first){first=now;bkSet(BKF,first)}var base=bkGet(BK)||first;return {days:Math.floor((now-base)/864e5),never:!bkGet(BK)}}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function yestStr(){var d=new Date();d.setDate(d.getDate()-1);return ymd(d)}
+function remNotice(){
+  if(!data.records.length||adding)return '';
+  var y=yestStr(),first=sorted()[0];
+  if(first&&first.date>y)return '';
+  try{if(localStorage.getItem('growth-yrem')===today())return ''}catch(e){}
+  if(data.records.some(function(r){return r.date===y&&(r.h!=null||r.w!=null)}))return '';
+  return '<div class="semb yrem" id="yrem"><div>⏰ 昨天还没有记身高体重,现在补上吧</div><div class="r"><button type="button" id="yr_go">去补记昨天</button><button type="button" class="ghost" id="yr_no">今天先不提醒</button></div></div>';
+}
+function bindRem(){
+  var g=$('yr_go'),n=$('yr_no');
+  if(g)g.onclick=function(){adding=true;editing=null;render();var d=$('a_date');if(d){d.value=yestStr();d.dispatchEvent(new Event('change'))}window.scrollTo(0,0)};
+  if(n)n.onclick=function(){try{localStorage.setItem('growth-yrem',today())}catch(e){}render()};
+}
 function bkNotice(){
   if(!data.records.length)return '';
   var b=bkDays();if(b.days<90||Date.now()<bkGet(BKS))return '';
@@ -1097,7 +1123,7 @@ function home(){
     if(!adding)h+='<div class="card empty"><div class="bearbig">'+ic(data.child.sex==='女'?'princess':'bear')+'</div>还没有记录哦<br>点上面「记录一次成长」添加第一条</div>';
     return h;
   }
-  return h+bkNotice()+statusCard()+growBar()+trendBody();
+  return h+remNotice()+bkNotice()+statusCard()+growBar()+trendBody();
 }
 function itemGroup(r,v){
   if(v==='body')return hasHW(r)||!!r.note;
@@ -2738,6 +2764,7 @@ function render(){
   if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;adding=true;editing=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-y0)};
   if(tab==='home')bindRef(v);
   if(tab==='home')bindBk();
+  if(tab==='home')bindRem();
   if(tab==='home'&&data.records.length)bindTrend();
   uiFx();
 }
