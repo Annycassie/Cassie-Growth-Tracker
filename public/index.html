@@ -722,6 +722,17 @@ details[open]>summary>.pahc{transform:rotate(225deg);margin-bottom:-3px}
 .foldrow .fpill.on>.fc{transform:rotate(225deg);margin-bottom:-3px}
 .fpanel{margin-top:10px}.fpanel[hidden]{display:none}
 .fpanel .src{margin-top:2px;font-size:11px;color:var(--mute);line-height:1.5}.fpanel .src li{font-size:11px}.fpanel .src ul{padding-left:16px;margin:0}
+.illsum{display:flex;gap:8px;padding:14px 10px}
+.illsum>div{flex:1;text-align:center}.illsum b{display:block;font-family:var(--fn);font-size:26px;color:var(--deep,#3a2c63);line-height:1.1}.illsum small{font-size:11.5px;color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px;align-items:center}.chips .lb2{flex:0 0 100%;font-size:12px;font-weight:700;color:var(--mute)}
+.chips .chip{display:inline-flex;align-items:center;gap:6px;background:#f3ecff;color:#6d4bc0;border-radius:999px;padding:6px 8px 6px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.chips .chip i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#e1d3fa;color:#7b5cc4;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.mrow{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.mrow input{min-width:0;padding:9px 10px;font-size:14px;border-radius:14px}.mrow .m_n{flex:1.3}.mrow .m_d{flex:1.6}.mrow .m_k{flex:0 0 52px;padding:9px 6px;text-align:center}
+.mrow .mx{flex:0 0 32px;width:32px;height:32px;margin:0;padding:0;border-radius:50%;background:#ffe3e3;color:#b4232a;box-shadow:none;font-size:16px}
+#i_addmed{margin:2px 0 12px}
+.illlg{font-size:11.5px;font-weight:700;color:var(--mute);margin:-2px 2px 8px;display:flex;align-items:center;gap:6px}.illlg i{width:14px;height:10px;border-radius:3px;background:rgba(255,127,157,.3)}
+.ilnb{background:#ffe9ee;color:#8a2742}
 </style>
 </head>
 <body>
@@ -1205,7 +1216,7 @@ function statusCard(){
     tile('eye','视力','','linear-gradient(155deg,#fff0e2,#ffd8bd);--ac:#cc6a1c',eye,vd&&md(vd))+
     tile('axis','眼轴','mm','linear-gradient(155deg,#fff4d6,#ffe3a0);--ac:#b07a00',axs+ax,ad&&md(ad))+
     tile('bone','骨龄','','linear-gradient(155deg,#f3eeff,#dccfff);--ac:#7650d3',bone,bal&&md(bal.d))+
-    tile('flower','青春发育','','linear-gradient(155deg,#ffe8f1,#ffcde1);--ac:#cf3a7b',pubBody+pubx,pd&&md(pd))+
+    tile('flower','发育','','linear-gradient(155deg,#ffe8f1,#ffcde1);--ac:#cf3a7b',pubBody+pubx,pd&&md(pd))+
   '</div>'+note+'<div class="foldrow"><button type="button" class="fpill'+(pahOpen?' on':'')+'" data-f="pahGrp">成年身高预测<i class="fc"></i></button>'+(refFold?'<button type="button" class="fpill'+(refOpen?' on':'')+'" data-f="refGrp">数据说明与参考标准<i class="fc"></i></button>':'')+'</div>'+pahCard()+refFold+'</div>';
 }
 function bindRef(root){
@@ -1266,7 +1277,7 @@ function home(){
     if(!adding)h+='<div class="card empty"><div class="bearbig">'+ic(data.child.sex==='女'?'princess':'bear')+'</div>还没有记录哦<br>点上面「记录一次成长」添加第一条</div>';
     return h;
   }
-  return h+remNotice()+bkNotice()+statusCard()+growBar()+trendBody();
+  return h+remNotice()+illNotice()+bkNotice()+statusCard()+growBar()+trendBody();
 }
 function itemGroup(r,v){
   if(v==='body')return hasHW(r)||!!r.note;
@@ -1350,7 +1361,7 @@ function addView(){
   r=r||{};
   hwSrc=r.src||'self';hwTod=r.tod||'晚上';
   var h='<div id="growForm" class="gform">'+(editing?'<div class="gf-t">'+ic('star')+'<b>编辑 '+d+'</b></div>':'');
-  h+='<div class="pillrow addtabs" id="add_tabs">'+[['hw','身高体重'],['sleep','睡眠'],['eye','眼睛'],['bone','骨龄'],['pub','青春发育']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(addTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="pillrow addtabs" id="add_tabs">'+[['hw','身高体重'],['sleep','睡眠'],['eye','眼睛'],['bone','骨龄'],['pub','发育'],['ill','病历']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(addTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
 
   // card 1
   h+='<div class="card addc" data-t="hw" id="c_hw"><h2>'+ic('ruler')+'身高体重</h2>'+
@@ -1372,6 +1383,8 @@ function addView(){
   '<div class="brow"><button id="s_save" class="save">'+ic('star')+'保存睡眠</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
   (editing&&hasAny(r,['sb','sw'])?'<button id="s_del" class="danger">清除这天的睡眠</button>':'')+
   '</div>';
+
+  h+=illForm();
 
   // card 2
   function pair(lab,idl,idr,vl,vr,plh,txt){
@@ -1441,9 +1454,9 @@ function addView(){
     '<div class="row">'+num('q_lhp','激发后 LH 峰值 (IU/L)',r.lhp,'做了激发试验再填','0.01')+num('q_fshp','激发后 FSH 峰值 (IU/L)',r.fshp,'如 8.0','0.01')+'</div></details>';
   }
   q+='<label>备注</label><input id="q_note" type="text" value="'+esc(r.pnote||'')+'" placeholder="如 医生建议三个月后复查">'+rpHtml('rq')+
-  '<div class="brow"><button id="q_save" class="save">'+ic('star')+'保存青春发育</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
-  (editing&&hasAny(r,PUB.slice(0,PUB.indexOf('pnote')))?'<button id="q_del" class="danger">清除这天的青春发育</button>':'');
-  h+='<div class="card addc" data-t="pub" id="c_pub"><h2>'+ic('flower')+'青春发育</h2>'+q+'</div>';
+  '<div class="brow"><button id="q_save" class="save">'+ic('star')+'保存发育</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
+  (editing&&hasAny(r,PUB.slice(0,PUB.indexOf('pnote')))?'<button id="q_del" class="danger">清除这天的发育</button>':'');
+  h+='<div class="card addc" data-t="pub" id="c_pub"><h2>'+ic('flower')+'发育</h2>'+q+'</div>';
   h+='</div>';
   return h;
 }
@@ -1504,6 +1517,7 @@ function bindAdd(){
   var tb=$('add_tabs');
   Array.prototype.forEach.call(tb.children,function(b){b.onclick=function(){addTab=b.dataset.t;showAddTab()}});
   showAddTab();
+  bindIll();
   (function(){var ks=['e_k1l','e_k2l','e_k1r','e_k2r'].map($),kh=$('k_hint');if(!ks[0]||!kh)return;
     function chk(){var o=false;ks.forEach(function(i){var v=parseFloat(i.value);if(!isNaN(v)&&(v<40||v>45))o=true});kh.className='axh'+(o?' warn':'')}
     ks.forEach(function(i){i.addEventListener('input',chk)});chk()})();
@@ -1612,10 +1626,10 @@ function bindAdd(){
     v.phosp=$('q_hosp').value;v.pnote=$('q_note').value.trim();
     var t=applyGroup(PUB,v,date,!!editing);
     if(editing)editing=t.id;
-    gotoTrend('pub',date,null,'青春发育已保存('+date+'),真棒!');
+    gotoTrend('pub',date,null,'发育已保存('+date+'),真棒!');
   };
   if($('q_del'))bindDel('q_del',PUB);
-  Array.prototype.forEach.call(document.querySelectorAll('.aback'),function(b){b.onclick=function(){editing=null;flash='';adding=false;render()}});
+  Array.prototype.forEach.call(document.querySelectorAll('.aback'),function(b){b.onclick=function(){editing=null;iedit=null;flash='';adding=false;render()}});
 }
 function bindDel(btnId,keys){
   var armed=false;
@@ -1809,6 +1823,7 @@ function buildChart(host){
     // title row: key + name, latest value and change on the right
     var tx=L+26;
     svg.appendChild(se('rect',{x:L-4,y:top-4,width:W-L-R+8,height:PH+8,rx:16,fill:p.s.length===1?p.s[0].c:'#b9a6ff','fill-opacity':0.07}));
+    if(tview==='body'||tview==='sleep')IL().forEach(function(e){var ta=new Date(e.start).getTime(),tb=new Date(e.end||today()).getTime();if(tb<t0||ta>t1)return;var xa=X(Math.max(ta,t0)),xb=X(Math.min(tb,t1));if(xb-xa<5){var cc=(xa+xb)/2;xa=cc-2.5;xb=cc+2.5}svg.appendChild(se('rect',{x:xa.toFixed(1),y:top-4,width:(xb-xa).toFixed(1),height:PH+8,rx:3,fill:'#ff7f9d','fill-opacity':.17}))});
     svg.insertAdjacentHTML('beforeend',nestedIcon(p.ic,L-4,top-27,22));
     var tte=se('text',{x:tx,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c'},p.t+(p.u?' ('+p.u+')':''));
     if(p.sl||p.avg){tte.appendChild(se('tspan',{fill:'#8a5be0','font-size':12,'font-weight':700},'  ⓘ'));slTop=top}
@@ -1970,6 +1985,7 @@ function buildChart(host){
         trow(s.c,nm,(p.u==='D'?sgn(v,p.d):fmt(v,p.d)),(p.u&&p.u!=='D'?p.u:p.u==='D'?'D':''),tview==='body'&&s.hosp?(s.tag||'医院'):'');
       });
     });
+    if((tview==='body'||tview==='sleep')&&!r.__rs)IL().forEach(function(e){if(r.date>=e.start&&r.date<=(e.end||today()))trow('#ff7f9d','生病',esc(e.type)+(e.tmax?' '+e.tmax+'°C':''),'')});
     tip.style.display='block';
     var wr=wrap.getBoundingClientRect(),px=x/W*wr.width,tw=tip.offsetWidth;
     var left=px+12;if(left+tw>wr.width)left=px-tw-12;if(left<0)left=0;
@@ -2005,6 +2021,7 @@ function chartDays(){
   return Object.keys(ds).length;
 }
 function trendBody(){
+  if(tview==='ill')return '<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b></div><div class="filters">'+pill('view',[['body','身高体重'],['sleep','睡眠'],['eye','视力'],['pub','发育'],['ill','病历']],tview)+'</div>'+illBody();
   if(tview==='body'&&!todAuto){
     todAuto=true;
     var mc=0,ec=0;data.records.forEach(function(r){if(r.h!=null||r.w!=null){if(r.tod==='早晨')mc++;else if(r.tod==='晚上')ec++}});
@@ -2015,20 +2032,22 @@ function trendBody(){
     while(range!=='all'&&chartDays()<2&&data.records.length>=2)range=nxt[range]||'all';
   }
   var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b>'+rangeNav()+'</div>';
-  h+='<div class="filters">'+pill('view',[['body','身高体重'],['sleep','睡眠'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
+  h+='<div class="filters">'+pill('view',[['body','身高体重'],['sleep','睡眠'],['eye','视力'],['pub','发育'],['ill','病历']],tview)+'</div>';
   if(todf==='all')todf='晚上';
   h+='<div class="filters">'+pill('range',[['30','近30天'],['180','近半年'],['365','近1年'],['term','按学期'],['all','全部']],range,'q')+
      (tview==='body'?pill('tod',[['早晨','早晨'],['晚上','晚上']],todf,'q'):'')+'</div>';
   if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院'],['school','学校']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>虚线空心圈=医院/学校</span>':'')+'</div>';
   if(tview==='eye')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('vsrc',[['all','全部'],['医院眼科','医院'],['眼镜店/视光中心','视光'],['学校筛查','学校']],vsf,'q2')+'</div>';
+  if((tview==='body'||tview==='sleep')&&IL().length)h+='<div class="illlg"><i></i>粉色底纹 = 生病期间</div>';
   h+='<div class="card" id="chartHost"></div>';
-  h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',sleep:'睡眠',eye:'视力',pub:'青春发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
+  h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',sleep:'睡眠',eye:'视力',pub:'发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
   return h;
 }
 function bindTrend(){
   var host=$('chartHost');if(host)buildChart(host);
   var det=$('allRec');
-  det.addEventListener('toggle',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-iedit]'),function(b){b.onclick=function(){iedit=b.dataset.iedit;editing=null;flash='';adding=true;tab='home';addTab='ill';render();var gf=document.getElementById('growForm');window.scrollTo(0,gf?Math.max(0,gf.getBoundingClientRect().top+window.pageYOffset-12):0)}});
+  if(det)det.addEventListener('toggle',function(){
     var chev=det.querySelector('.chev');
     chev.textContent=det.open?'点击收起':'点击展开';
     if(!det.open)return;
@@ -2440,6 +2459,106 @@ function bindSet(){
 function bindEdits(root){
   Array.prototype.forEach.call(root.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){editing=b.dataset.edit;flash='';adding=true;tab='home';var rr=byId(editing)||{};var tv=(typeof tview!=='undefined')?tview:'body';addTab=(tv==='sleep'&&hasAny(rr,['sb','sw']))?'sleep':(tv==='eye'&&hasAny(rr,EYE.slice(0,10)))?'eye':(tv==='pub'&&hasAny(rr,PUB.slice(0,PUB.indexOf('pnote'))))?'pub':hasAny(rr,['h','w'])?'hw':hasAny(rr,EYE.slice(0,10))?'eye':hasAny(rr,['ba','pah'])?'bone':hasAny(rr,PUB.slice(0,PUB.indexOf('pnote')))?'pub':hasAny(rr,['sb','sw'])?'sleep':'hw';render();var gf=document.getElementById('growForm');window.scrollTo(0,gf?Math.max(0,gf.getBoundingClientRect().top+window.pageYOffset-12):0)}});
 }
+
+/* ---------- illness ---------- */
+var ILT=['感冒','发烧','咳嗽','肠胃不适','过敏','受伤','其他'],ILH=['没去医院','门诊','急诊','住院'];
+var iedit=null,imeds=[];
+function IL(){if(!data.illness)data.illness=[];return data.illness}
+function MD(){if(!data.meds)data.meds=[];return data.meds}
+function newId(){return Date.now().toString(36)+Math.floor(Math.random()*1000)}
+function ilDays(e){return Math.max(1,Math.round((new Date(e.end||today())-new Date(e.start))/864e5)+1)}
+function mdText(d){return d.slice(5).replace('-','月')+'日'}
+function ilRange(e){return mdText(e.start)+(e.end?(e.end!==e.start?' 到 '+mdText(e.end):''):' 起')}
+function ilItem(e){
+  var ms=(e.meds||[]).map(function(m){return esc(m.n)+(m.dose?' '+esc(m.dose):'')+(m.days?' '+m.days+' 天':'')}).join('、');
+  return '<div class="item"><div><b>'+esc(e.type)+(e.tmax?' · 最高 '+e.tmax+'°C':'')+'</b><small>'+e.start.slice(0,4)+' 年 '+ilRange(e)+(e.end?' · 共 '+ilDays(e)+' 天':' · 第 '+ilDays(e)+' 天,还没好')+'</small>'+
+    (e.vis&&e.vis!==ILH[0]?'<small>🏥 '+esc(e.vis)+(e.hosp?' · '+esc(e.hosp):'')+'</small>':'')+(ms?'<small>💊 '+ms+'</small>':'')+(e.note?'<small>'+esc(e.note)+'</small>':'')+'</div>'+
+    '<div><button class="small ghost" data-iedit="'+e.id+'">编辑</button></div></div>';
+}
+function illBody(){
+  var list=IL().slice().sort(function(a,b){return a.start<b.start?1:a.start>b.start?-1:0});
+  var yr=new Date();yr.setDate(yr.getDate()-365);var y0=yr.getFullYear()+'-'+String(yr.getMonth()+1).padStart(2,'0')+'-'+String(yr.getDate()).padStart(2,'0');
+  var rec=list.filter(function(e){return (e.end||today())>=y0}),fv=rec.filter(function(e){return e.type==='发烧'||(e.tmax&&e.tmax>=37.3)}).length,dd=0;
+  rec.forEach(function(e){dd+=ilDays(e)});
+  var h='<div class="card illsum"><div><b>'+rec.length+'</b><small>近一年生病次数</small></div><div><b>'+fv+'</b><small>其中发烧</small></div><div><b>'+dd+'</b><small>生病总天数</small></div></div>';
+  h+=list.length?'<div class="card" id="illList">'+list.map(ilItem).join('')+'</div>':'<div class="card empty">还没有记录,点上面「记录一次成长」,选「病历」添加</div>';
+  return h;
+}
+function illNotice(){
+  if(adding)return '';
+  var o=IL().filter(function(e){return !e.end}).sort(function(a,b){return a.start<b.start?1:-1})[0];
+  if(!o)return '';
+  return '<div class="semb ilnb" id="ilnb"><div>🤒 正在生病:'+esc(o.type)+',第 '+ilDays(o)+' 天</div><div class="r"><button type="button" id="iln_ok">已经好了</button><button type="button" class="ghost" id="iln_go">看详情</button></div></div>';
+}
+function bindIllN(){
+  var o=IL().filter(function(e){return !e.end}).sort(function(a,b){return a.start<b.start?1:-1})[0];
+  var ok=$('iln_ok'),go=$('iln_go');
+  if(ok&&o)ok.onclick=function(){data.illness=IL().map(function(e){if(e.id!==o.id)return e;var c=Object.assign({},e);c.end=today()<e.start?e.start:today();return c});save();render()};
+  if(go)go.onclick=function(){tview='ill';render();var el=$('trendTop');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-14))};
+}
+function illForm(){
+  var ie=iedit?(IL().filter(function(x){return x.id===iedit})[0]||{}):{};
+  imeds=(ie.meds||[]).map(function(m){return {n:m.n,dose:m.dose||'',days:m.days||''}});
+  return '<div class="card addc" data-t="ill" id="c_ill"><h2>'+ic('star')+'病历</h2>'+
+  '<div class="row"><div><label>开始日期</label><input id="i_start" type="date" value="'+(ie.start||today())+'"></div><div><label>结束日期(没好留空)</label><input id="i_end" type="date" value="'+(ie.end||'')+'"></div></div>'+
+  '<div class="row"><div><label>类型</label><select id="i_type">'+opts(ILT,ie.type||ILT[0])+'</select></div><div><label>最高体温 (°C)</label><input id="i_t" type="number" inputmode="decimal" step="0.1" value="'+val(ie.tmax)+'" placeholder="如 38.5"></div></div>'+
+  '<div class="row"><div><label>就诊</label><select id="i_vis">'+opts(ILH,ie.vis||ILH[0])+'</select></div><div><label>医院名称(选填)</label><input id="i_hosp" type="text" value="'+esc(ie.hosp||'')+'" placeholder="如 青医附院"></div></div>'+
+  '<label>用药</label><div id="i_meds"></div><div class="chips" id="i_chips"></div>'+
+  '<button type="button" class="ghost" id="i_addmed">+ 添加一种药</button>'+
+  '<label>备注</label><input id="i_note" type="text" value="'+esc(ie.note||'')+'" placeholder="如 咳嗽夜里加重,复诊后好转">'+
+  '<div class="brow"><button id="i_save" class="save">'+ic('star')+'保存生病记录</button><button class="ghost aback">'+(iedit?'返回':'收起')+'</button></div>'+
+  (iedit?'<button id="i_del" class="danger">删除这条生病记录</button>':'')+'</div>';
+}
+function bindIll(){
+  function pull(){
+    Array.prototype.forEach.call(document.querySelectorAll('#i_meds .mrow'),function(row,i){
+      if(!imeds[i])return;
+      imeds[i].n=row.querySelector('.m_n').value;imeds[i].dose=row.querySelector('.m_d').value;imeds[i].days=row.querySelector('.m_k').value;
+    });
+  }
+  function drawMeds(){
+    var box=$('i_meds');if(!box)return;
+    box.innerHTML='<datalist id="m_dl">'+MD().map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')+'</datalist>'+
+      imeds.map(function(m,i){return '<div class="mrow"><input class="m_n" list="m_dl" placeholder="药名" value="'+esc(m.n)+'"><input class="m_d" placeholder="剂量 如 5ml 每次" value="'+esc(m.dose)+'"><input class="m_k" type="number" inputmode="numeric" min="1" placeholder="天" value="'+esc(m.days)+'"><button type="button" class="mx" data-i="'+i+'">×</button></div>'}).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.mx'),function(b){b.onclick=function(){pull();imeds.splice(+b.dataset.i,1);drawMeds()}});
+    Array.prototype.forEach.call(box.querySelectorAll('.m_n'),function(inp,i){inp.addEventListener('change',function(){
+      pull();var lib=MD().filter(function(x){return x.name===inp.value.trim()})[0];
+      if(lib&&!imeds[i].dose){imeds[i].dose=lib.dose||'';drawMeds()}
+    })});
+    var ch=$('i_chips');
+    if(ch)ch.innerHTML=MD().length?'<div class="lb2">常用药(点一下添加)</div>'+MD().map(function(m){return '<span class="chip" data-mid="'+m.id+'">'+esc(m.name)+'<i data-mx="'+m.id+'">×</i></span>'}).join(''):'';
+    if(ch)Array.prototype.forEach.call(ch.querySelectorAll('.chip'),function(c){c.onclick=function(ev){
+      var x=ev.target&&ev.target.dataset&&ev.target.dataset.mx;
+      if(x){if(window.confirm('从常用药里删除这个药吗?(已记录的生病不受影响)')){data.meds=MD().filter(function(m){return m.id!==x});save();pull();drawMeds()}return}
+      var m=MD().filter(function(z){return z.id===c.dataset.mid})[0];if(!m)return;pull();imeds.push({n:m.name,dose:m.dose||'',days:''});drawMeds();
+    }});
+  }
+  if(!$('i_meds'))return;
+  drawMeds();
+  $('i_addmed').onclick=function(){pull();imeds.push({n:'',dose:'',days:''});drawMeds()};
+  $('i_save').onclick=function(){
+    var st=$('i_start').value,en=$('i_end').value;
+    if(!st)return toast('c_ill','请选择开始日期');
+    if(en&&en<st)return toast('c_ill','结束日期不能早于开始日期');
+    var tm=pn('i_t');
+    if(Number.isNaN(tm)||(tm!=null&&(tm<35||tm>42)))return toast('c_ill','体温数值看起来不对(35 到 42)');
+    pull();
+    var ms=imeds.filter(function(m){return m.n.trim()}).map(function(m){return {n:m.n.trim(),dose:m.dose.trim(),days:m.days?parseInt(m.days,10):null}});
+    ms.forEach(function(m){
+      var lib=MD().filter(function(x){return x.name===m.n})[0];
+      if(!lib)MD().push({id:newId(),name:m.n,dose:m.dose});
+      else if(m.dose&&lib.dose!==m.dose){data.meds=MD().map(function(x){if(x!==lib)return x;var c=Object.assign({},x);c.dose=m.dose;return c})}
+    });
+    var o={id:iedit||newId(),start:st,end:en||null,type:$('i_type').value,tmax:tm,vis:$('i_vis').value,hosp:$('i_hosp').value.trim(),meds:ms,note:$('i_note').value.trim()};
+    if(iedit)data.illness=IL().map(function(x){return x.id===iedit?o:x});else IL().push(o);
+    save();iedit=null;
+    gotoTrend('ill',st,null,'生病记录已保存('+st+'),早日康复!');
+  };
+  if($('i_del')){var armed=false;$('i_del').onclick=function(){
+    if(!armed){armed=true;this.textContent='再点一次确认删除';return}
+    data.illness=IL().filter(function(x){return x.id!==iedit});save();iedit=null;adding=false;render();window.scrollTo(0,0);
+  }}
+}
 /* ---------- contests ---------- */
 var SPORTS=[['swim','游泳','#d6f0ff','#2b8fd1'],['run','跑步','#ffe2d8','#d2552f'],['piano','钢琴','#ffdce6','#d4486f'],['bass','低音提琴','#f6e4d2','#9a6335'],['paint','美术','#e9e0ff','#7653d4'],['pen','写字','#fff0bd','#bf8408'],['abc','英语','#d8f5e4','#2f9a62'],['star','其他','#ece6f5','#7d6f96']];
 var AWARDS=[['gold','金奖 / 一等奖'],['silver','银奖 / 二等奖'],['bronze','铜奖 / 三等奖'],['good','优秀奖'],['join','参与奖'],['none','暂未公布']];
@@ -2585,11 +2704,11 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function jstr(o){return JSON.stringify(o,function(k,v){return k==='u'?undefined:v})}
 function snapGet(){try{return JSON.parse(lsGet(FSNAP)||'{}')}catch(e){return {}}}
-function snapSet(){var s={};['records','contests','scores'].forEach(function(c){(data[c]||[]).forEach(function(it){s[it.id]=jstr(it)})});s.__child=jstr(data.child);lsSet(FSNAP,JSON.stringify(s))}
+function snapSet(){var s={};['records','contests','scores','illness','meds'].forEach(function(c){(data[c]||[]).forEach(function(it){s[it.id]=jstr(it)})});s.__child=jstr(data.child);lsSet(FSNAP,JSON.stringify(s))}
 function stamp(){
   var snap=snapGet(),now=Date.now(),cur={};
   if(!data.tomb)data.tomb={};
-  ['records','contests','scores'].forEach(function(c){(data[c]||[]).forEach(function(it){cur[it.id]=1;if(snap[it.id]!==jstr(it))it.u=now})});
+  ['records','contests','scores','illness','meds'].forEach(function(c){(data[c]||[]).forEach(function(it){cur[it.id]=1;if(snap[it.id]!==jstr(it))it.u=now})});
   if(snap.__child!==jstr(data.child))data.child.u=now;
   Object.keys(snap).forEach(function(id){if(id!=='__child'&&!cur[id]&&!data.tomb[id])data.tomb[id]=now});
 }
@@ -2601,10 +2720,10 @@ function fkHash(code,cb){
 }
 function api(q,opt){opt=opt||{};opt.headers=Object.assign({'x-fk':lsGet(FKEY)||''},firstMode?{'x-mode':firstMode}:{},opt.headers||{});opt.cache='no-store';return fetch('/.netlify/functions/sync'+q,opt)}
 function applyMerged(m){
-  var before=jstr({c:data.child,r:data.records,k:data.contests||[],s:data.scores||[]});
-  data.child=m.child||data.child;data.records=m.records||[];data.contests=m.contests||[];if(Array.isArray(m.scores))data.scores=m.scores;data.tomb=m.tomb||{};
+  var before=jstr({c:data.child,r:data.records,k:data.contests||[],s:data.scores||[],i:data.illness||[],m:data.meds||[]});
+  data.child=m.child||data.child;data.records=m.records||[];data.contests=m.contests||[];if(Array.isArray(m.scores))data.scores=m.scores;if(Array.isArray(m.illness))data.illness=m.illness;if(Array.isArray(m.meds))data.meds=m.meds;data.tomb=m.tomb||{};
   snapSet();rawSave();lsSet(FLAST,String(Date.now()));
-  return before!==jstr({c:data.child,r:data.records,k:data.contests||[],s:data.scores||[]});
+  return before!==jstr({c:data.child,r:data.records,k:data.contests||[],s:data.scores||[],i:data.illness||[],m:data.meds||[]});
 }
 function syncReports(m,local){
   var have={};(m.have||[]).forEach(function(id){have[id]=1});
@@ -2633,7 +2752,7 @@ function doSync(done){
   repAll(function(all){
     all=all||[];
     var metas={};all.forEach(function(r){metas[r.id]={id:r.id,date:r.date,kind:r.kind,name:r.name,type:r.type,size:r.size,ts:r.ts}});
-    var doc={child:data.child,records:data.records,contests:data.contests||[],scores:data.scores||[],tomb:data.tomb||{},reports:metas};
+    var doc={child:data.child,records:data.records,contests:data.contests||[],scores:data.scores||[],illness:data.illness||[],meds:data.meds||[],tomb:data.tomb||{},reports:metas};
     var dataChanged=false;
     api('?a=doc',{method:'POST',body:JSON.stringify(doc)}).then(function(r){
       if(r.status===404||r.status===405)throw new Error('noendpoint');
@@ -2936,11 +3055,12 @@ function render(){
   if(tab==='study')bindStudy(v);
   if(tab==='set'){bindSet();bindExport(v,'xmsg2')}
   bindEdits(v);
-  if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;adding=true;editing=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-y0)};
+  if(tab==='home'&&$('g_new'))$('g_new').onclick=function(){var y0=this.getBoundingClientRect().top;if(y0>window.innerHeight*0.6)y0=window.innerHeight*0.3;if(y0<12)y0=12;adding=true;editing=null;iedit=null;render();var gf=$('growForm');if(gf)window.scrollTo(0,gf.getBoundingClientRect().top+window.pageYOffset-y0)};
   if(tab==='home')bindRef(v);
   if(tab==='home')bindPah();
   if(tab==='home')bindBk();
   if(tab==='home')bindRem();
+  if(tab==='home')bindIllN();
   if(tab==='home'&&data.records.length)bindTrend();
   uiFx();
 }
