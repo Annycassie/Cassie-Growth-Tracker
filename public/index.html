@@ -65,12 +65,19 @@ textarea{width:100%;height:110px;font:12px/1.4 ui-monospace,monospace;border:2.5
 .eg .lb small{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-top:1px}
 .chartwrap{position:relative;outline:none}
 .chartwrap svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.tip{position:absolute;pointer-events:none;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 6px 16px rgba(80,50,20,.15);font-size:13px;min-width:130px;z-index:5}
-.tip .d{color:var(--mute);font-size:12px;margin-bottom:4px}
-.tip .r{display:flex;align-items:center;gap:6px;line-height:1.7}
-.tip .k{display:inline-block;width:12px;height:3px;border-radius:2px;flex:none}
-.tip b{font-weight:800}
-.tip .n{color:var(--mute);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:linear-gradient(160deg,#fff 0%,#fbf7ff 100%);border:none;border-radius:20px;padding:11px 14px 9px;box-shadow:0 0 0 1.5px #ece3f7,0 12px 28px rgba(110,70,170,.22);font-size:13px;min-width:158px;z-index:5}
+.tip .th{display:flex;align-items:center;gap:6px;padding-bottom:8px;margin-bottom:6px;border-bottom:1.5px dashed #eadff5;flex-wrap:wrap}
+.tip .dt{font-weight:800;font-size:13px;color:var(--ink);letter-spacing:.2px}
+.tip .wd{font-size:11.5px;font-weight:700;color:var(--mute)}
+.tip .wd.we{color:#ff5f98}
+.tip .tg{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 7px;border-radius:999px;background:#f1ecf8;color:#8a7aa6}
+.tip .tg.hs{background:#ece4ff;color:#7a4fe0;margin-left:5px}
+.tip .th .tg.hs{margin-left:0}
+.tip .r{display:flex;align-items:center;gap:8px;line-height:1.9}
+.tip .k{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;margin:0 3px 0 3px}
+.tip .n{color:var(--mute);font-size:12px;font-weight:600;flex:1}
+.tip b{font-weight:800;font-size:15px;color:var(--ink);text-align:right}
+.tip b small{font-size:10.5px;font-weight:700;color:var(--mute);margin-left:2px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .pillrow{display:flex;background:#fff;border-radius:999px;padding:3px;border:2.5px solid var(--line)}
 .pillrow button{margin:0;width:auto;padding:6px 14px;font-size:13px;background:none;color:var(--ink);font-weight:700;border-radius:999px;box-shadow:none}
@@ -326,7 +333,7 @@ button.ghost{background:#f4ecff;color:var(--ink);box-shadow:0 3px 0 #ddd0f5}
 .gform{margin:14px 0 22px}
 .gform .addtabs{margin-bottom:12px}
 .gform .addtabs button.on{background:#f5a623;color:#fff}
-.tr-t{display:flex;align-items:center;gap:8px;margin:18px 4px 10px}.tr-t svg{width:24px;height:24px}.tr-t b{font-size:18px;color:var(--ink)}
+.tr-t{display:flex;align-items:center;gap:8px;margin:18px 4px 10px}.tr-t svg{width:24px;height:24px;flex:none}.tr-t b{font-size:18px;color:var(--ink);white-space:nowrap;flex:none}
 .fpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 132px);background:#3b2f55;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:800;z-index:60;box-shadow:0 6px 18px rgba(40,20,70,.3);max-width:86vw;text-align:center;animation:pop .35s}
 .fpop.out{opacity:0;transition:opacity .45s}
 #g_new{margin:6px 0 22px}
@@ -559,6 +566,18 @@ h1.stt.c{background:linear-gradient(90deg,#ffb23c,#ff7aa8 60%,#a56cf0);-webkit-b
 .ptsrule .lvg em{display:block;font-style:normal;font-size:17px;line-height:1.2;margin-bottom:1px}
 .ptsrule .lvg b{display:block;color:#6b5a8a;font-size:12px}
 .ptsrule .rn{margin-top:8px;font-size:11px;color:#b9afc9;text-align:center}
+.bkn3{font-weight:600;font-size:12px;color:var(--mute);margin-left:8px}
+.bksec{padding:14px 0 4px;border-top:1.5px dashed #f0e8dc;margin-top:12px}
+.bksec:first-of-type{margin-top:8px}
+.bksec>b{font-size:14px}
+.slnote{margin:6px 4px 2px;font-size:11px;line-height:1.5;color:#b0a5c2}
+.filters .pillrow[data-f=range]{flex:5 1 0}
+.filters .pillrow[data-f=tod]{flex:2 1 0}
+.filters .pillrow[data-f=range] button,.filters .pillrow[data-f=tod] button{padding:7px 2px;font-size:12px}
+.rnav{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0}
+.rnav span{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rnav button{margin:0;width:26px;flex:none;padding:2px 0 4px;font-size:16px;line-height:1;background:#fff;color:var(--ink);border-radius:999px;box-shadow:0 0 0 1.5px #f0e8dc}
+.rnav button:disabled{opacity:.3}
 .rpbtns{display:flex;gap:8px}
 .brow{display:flex;gap:10px;margin-top:16px}
 .brow button{margin:0;min-width:0}
@@ -627,6 +646,17 @@ function bmiCut(a){
   return BMIT[data.child.sex==='女'?'f':'m'][i];
 }
 function bmiLevel(v,a){var c=bmiCut(a);if(!c||v==null)return 0;return v>=c[1]?2:(v>=c[0]?1:0)}
+var hospHs=[];
+function hospH(date){
+  var v=null;
+  for(var i=0;i<hospHs.length;i++){if(hospHs[i].date<=date)v=hospHs[i].h;else{if(v==null)v=hospHs[i].h;break}}
+  return v;
+}
+function bmiHome(r){
+  if(r.w==null)return null;
+  var h=r.h!=null?r.h:hospH(r.date);
+  return h!=null?r.w/Math.pow(h/100,2):null;
+}
 function bmi(r){return r.h!=null&&r.w!=null?(r.w/Math.pow(r.h/100,2)):null}
 function age(){
   if(!data.child.birth)return '';
@@ -646,12 +676,24 @@ function ageBadge(){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(v,d){return v==null||v===''?'-':Number(v).toFixed(d)}
+function latMin(){var v=data&&data.child?data.child.lat:null;return v==null||v===''||isNaN(+v)?15:Math.max(0,Math.min(60,+v))}
+function aggMean(rs,f){var t=0,c=0;rs.forEach(function(x){var v=f(x);if(v!=null){t+=v;c++}});return c?t/c:null}
 function sleepH(r){
+  if(r&&r.__rs)return aggMean(r.__rs,sleepH);
   if(!r||!r.sb||!r.sw)return null;
   var a=r.sb.split(':'),b=r.sw.split(':');if(a.length<2||b.length<2)return null;
   var m=((+b[0])*60+(+b[1]))-((+a[0])*60+(+a[1]));if(m<=0)m+=1440;
+  m-=latMin();if(m<0)m=0;
   return Math.round(m/6)/10;
 }
+function sleepMin(r){
+  if(!r||!r.sb||!r.sw)return null;
+  var a=r.sb.split(':'),b=r.sw.split(':');if(a.length<2||b.length<2)return null;
+  var m=((+b[0])*60+(+b[1]))-((+a[0])*60+(+a[1]));if(m<=0)m+=1440;return m;
+}
+function bedV(r){if(r&&r.__rs)return aggMean(r.__rs,bedV);var m=sleepMin(r);if(m==null)return null;var a=r.sb.split(':'),h=(+a[0])+(+a[1])/60;if(h<12)h+=24;return h}
+function wakeV(r){if(r&&r.__rs)return aggMean(r.__rs,wakeV);var m=sleepMin(r);if(m==null)return null;return bedV(r)+m/60}
+function hhmm(v){var t=Math.round(v*60)%1440,h=Math.floor(t/60),m=t%60;return h+':'+(m<10?'0':'')+m}
 function durTxt(h){if(h==null)return '';var m=Math.round(h*60);return Math.floor(m/60)+' 小时'+(m%60?' '+(m%60)+' 分':'')}
 function degIn(v){return v==null?'':Math.round(0-Number(v)*100)}
 function degTxt(v){if(v==null)return '-';var n=Math.round(Math.abs(Number(v))*100);return (v>0&&n?'远视':'')+n}
@@ -985,7 +1027,7 @@ function itemHtml(r,view){
   if(r.h!=null)hw.push('身高 '+fmt(r.h,1)+' cm');
   if(r.w!=null)hw.push('体重 '+fmt(r.w,1)+' kg');
   if(hw.length)pushL(hw.join(' · ')+(r.src==='hospital'?' (医院)':'')+(r.tod?' · '+r.tod:''));
-  if(r.sb&&r.sw)pushL('😴 入睡 '+r.sb+' · 起床 '+r.sw+' · 睡眠 '+durTxt(sleepH(r)));
+  if(r.sb&&r.sw)pushL('😴 关灯 '+r.sb+' · 起床 '+r.sw+' · 睡眠 '+durTxt(sleepH(r)));
   cg='eye';
   var e=[];
   if(r.vl!=null||r.vr!=null)e.push('裸眼 '+fmt(r.vl,1)+'/'+fmt(r.vr,1));
@@ -1039,6 +1081,14 @@ function addView(){
   var rs=sorted();
   function lastVal(k){var i=idxWith(rs,function(x){return x[k]!=null});return i>=0?rs[i][k]:null}
   function ph(k,t){var v=lastVal(k);return v!=null?String(v):t}
+  var hDef=null,sbDef=null,swDef=null;
+  if(!editing){
+    var yd=new Date();yd.setDate(yd.getDate()-1);var ys=yd.getFullYear()+'-'+String(yd.getMonth()+1).padStart(2,'0')+'-'+String(yd.getDate()).padStart(2,'0');
+    var yi=idxWith(rs,function(x){return x.date===ys&&x.h!=null});
+    hDef=yi>=0?rs[yi].h:lastVal('h');
+    var si=idxWith(rs,function(x){return x.date===ys&&x.sb&&x.sw});
+    sbDef=si>=0?rs[si].sb:lastVal('sb');swDef=si>=0?rs[si].sw:lastVal('sw');
+  }
   r=r||{};
   hwSrc=r.src||'self';hwTod=r.tod||'晚上';
   var h='<div id="growForm" class="gform">'+(editing?'<div class="gf-t">'+ic('star')+'<b>编辑 '+d+'</b></div>':'');
@@ -1048,12 +1098,12 @@ function addView(){
   h+='<div class="card addc" data-t="hw" id="c_hw"><h2>'+ic('ruler')+'身高体重</h2>'+
   '<div class="row"><div><label>日期</label><input id="a_date" type="date" value="'+d+'"></div>'+
   '<div><label>测量方式</label><select id="a_src"><option value="self"'+(hwSrc==='self'?' selected':'')+'>自己测量</option><option value="hospital"'+(hwSrc==='hospital'?' selected':'')+'>医院检查</option></select></div></div>'+
-  '<div class="row r3h"><div><label>身高 (cm)</label><input id="a_h" type="number" inputmode="decimal" step="0.1" value="'+val(r.h)+'" placeholder="'+ph('h','如 128.5')+'"></div>'+
+  '<div class="row r3h"><div><label>身高 (cm)</label><input id="a_h" type="number" inputmode="decimal" step="0.1" value="'+(editing?val(r.h):val(hDef))+'" placeholder="'+ph('h','如 128.5')+'"></div>'+
   '<div><label>体重 (kg)</label><input id="a_w" type="number" inputmode="decimal" step="0.1" value="'+val(r.w)+'" placeholder="'+ph('w','如 26.4')+'"></div>'+
   '<div><label>测量时间</label><select id="a_tod"><option value="早晨"'+(hwTod==='早晨'?' selected':'')+'>早晨</option><option value="晚上"'+(hwTod==='晚上'?' selected':'')+'>晚上</option></select></div></div>'+
-  '<div class="row sleeprow"><div><label>入睡时间(前一晚)</label>'+tsel('a_sb',r.sb)+'</div>'+
-  '<div><label>起床时间(当天)</label>'+tsel('a_sw',r.sw)+'</div></div>'+
-  '<div class="axh" id="a_sl">'+(sleepH(r)!=null?'睡眠时长 <b>'+durTxt(sleepH(r))+'</b>':'填写入睡和起床时间,自动算睡眠时长')+'</div>'+
+  '<div class="row sleeprow"><div><label>关灯时间(前一晚)</label>'+tsel('a_sb',editing?r.sb:sbDef)+'</div>'+
+  '<div><label>起床时间(当天)</label>'+tsel('a_sw',editing?r.sw:swDef)+'</div></div>'+
+  '<div class="axh" id="a_sl">'+(sleepH(editing?r:{sb:sbDef,sw:swDef})!=null?'睡眠时长 <b>'+durTxt(sleepH(editing?r:{sb:sbDef,sw:swDef}))+'</b>':'填写关灯和起床时间,自动算睡眠时长')+'</div>'+
   '<div class="brow"><button id="a_save" class="save">'+ic('star')+'保存身高体重</button><button class="ghost aback">'+(editing?'返回':'收起')+'</button></div>'+
   (editing&&hasAny(r,['h','w','sb','sw'])?'<button id="a_del" class="danger">清除这天的身高体重和睡眠</button>':'')+
   '</div>';
@@ -1178,7 +1228,7 @@ function pop(msg){
 }
 function gotoTrend(view,date,tod,msg){
   tview=view;
-  if(range!=='all'){var lim=new Date(today()).getTime()-parseInt(range,10)*864e5;if(new Date(date).getTime()<lim)range='all'}
+  roff=0;tsem=null;if(range!=='all'){var wn=rangeWin();if(wn&&new Date(date).getTime()<wn[0])range='all'}
   if(view==='body'&&todf!=='all'&&tod)todf=tod;
   if(view==='eye')vsf='all';
   flash='';adding=false;editing=null;tab='home';render();
@@ -1196,7 +1246,7 @@ function bindAdd(){
   $('a_tod').onchange=function(){hwTod=this.value};
   bindTsel('a_sb');bindTsel('a_sw');
   (function(){var sb=$('a_sb'),sw=$('a_sw'),sl=$('a_sl');
-    function up(){var h=sleepH({sb:sb.value,sw:sw.value});sl.className='axh';sl.innerHTML=h!=null?'睡眠时长 <b>'+durTxt(h)+'</b>':'填写入睡和起床时间,自动算睡眠时长';if(h!=null&&(h<4||h>14))sl.className='axh warn'}
+    function up(){var h=sleepH({sb:sb.value,sw:sw.value});sl.className='axh';sl.innerHTML=h!=null?'睡眠时长 <b>'+durTxt(h)+'</b>':'填写关灯和起床时间,自动算睡眠时长';if(h!=null&&(h<4||h>14))sl.className='axh warn'}
     sb.addEventListener('input',up);sw.addEventListener('input',up);up()})();
 
   $('a_save').onclick=function(){
@@ -1204,7 +1254,7 @@ function bindAdd(){
     if(!date)return toast('c_hw','请选择日期');
     if(Number.isNaN(hh)||Number.isNaN(ww))return toast('c_hw','数字格式不对');
     var sbv=($('a_sb').value||'').slice(0,5)||null,swv=($('a_sw').value||'').slice(0,5)||null;
-    if((sbv&&!swv)||(!sbv&&swv))return toast('c_hw','入睡和起床时间请一起填写');
+    if((sbv&&!swv)||(!sbv&&swv))return toast('c_hw','关灯和起床时间请一起填写');
     if(hh==null&&ww==null&&!sbv)return toast('c_hw','请至少填写身高、体重或睡眠时间');
     if(hh!=null&&(hh<60||hh>200))return toast('c_hw','身高数值看起来不对,请检查');
     if(ww!=null&&(ww<8||ww>120))return toast('c_hw','体重数值看起来不对,请检查');
@@ -1297,7 +1347,7 @@ function bindDel(btnId,keys){
 }
 
 /* ---------- trend ---------- */
-var tview='body', range='30', todf='晚上', vsf='医院眼科', srcf='all';
+var tview='body', range='30', roff=0, tsem=null, todf='晚上', vsf='医院眼科', srcf='all';
 var C1='#3fa7ff',C2='#2cc08a',C3='#f5b719',CP='#ff7aa8';
 var CV='#8a5be0';
 function pubPanels(){
@@ -1317,9 +1367,9 @@ function pubPanels(){
 var PANELS={
   body:[
     {t:'身高',ic:'ruler',u:'cm',d:1,s:[{n:'身高',c:C1,g:function(r){return r.h}}]},
-    {t:'体重',ic:'run',u:'kg',d:1,s:[{n:'体重',c:C2,g:function(r){return r.w}}]},
-    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'BMI',c:C3,g:bmi}]},
-    {t:'睡眠时长',ic:'moon',u:'小时',d:1,nt:true,s:[{n:'睡眠',c:CP,g:sleepH}]}
+    {t:'体重',ic:'run',u:'kg',d:1,s:[{n:'自己',c:C2,fill:1,g:function(r){return r.src==='hospital'?null:r.w}},{n:'医院',c:CV,hosp:1,g:function(r){return r.src==='hospital'?r.w:null}}]},
+    {t:'BMI',ic:'star',u:'',d:1,s:[{n:'自己',c:C3,fill:1,g:function(r){return r.src==='hospital'?null:bmiHome(r)}},{n:'医院',c:CV,hosp:1,g:function(r){return r.src==='hospital'?bmi(r):null}}]},
+    {t:'睡眠时长',ic:'moon',u:'小时',d:1,nt:true,sl:true,s:[{n:'关灯',c:CV,g:bedV},{n:'起床',c:CP,g:wakeV}]}
   ],
   eye:[
     {t:'裸眼视力',ic:'eye',u:'',d:1,s:[{n:'左眼',c:C1,g:function(r){return r.vl}},{n:'右眼',c:CP,g:function(r){return r.vr}}]},
@@ -1336,12 +1386,42 @@ function niceScale(mn,mx,n){
   var dec=0;while(dec<4&&Math.abs(Math.round(step*Math.pow(10,dec))-step*Math.pow(10,dec))>1e-6)dec++;
   return {lo:Math.floor(mn/step+1e-9)*step,hi:Math.ceil(mx/step-1e-9)*step,step:step,dec:dec};
 }
+function snOf(ds){var d=new Date(ds),y=d.getUTCFullYear(),m=d.getUTCMonth()+1;return m>=9?y*2:m===1?(y-1)*2:(y-1)*2+1}
+function semWin(sn){var ay=Math.floor(sn/2);return sn%2===0?[Date.UTC(ay,8,1),Date.UTC(ay+1,0,31)]:[Date.UTC(ay+1,1,1),Date.UTC(ay+1,7,31)]}
+function fmtYMD(ms){var d=new Date(ms);return d.getUTCFullYear()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCDate()}
+function semLabel(sn){
+  var w=semWin(sn),nowSn=snOf(today()),gi=GRADES.indexOf((data.child&&data.child.grade)||''),t0=(data.child&&data.child.term)==='下学期'?1:0,nm='';
+  if(gi>=0){var pp=gi*2+t0-(nowSn-sn),g=Math.floor(pp/2);if(g>=0&&g<GRADES.length)nm=GRADES[g]+(pp%2?'下学期':'上学期')}
+  var a=new Date(w[0]),b=new Date(w[1]);
+  return nm||(a.getUTCFullYear()+'.'+(a.getUTCMonth()+1)+' – '+b.getUTCFullYear()+'.'+(b.getUTCMonth()+1));
+}
+function rangeWin(){
+  if(range==='all')return null;
+  if(range==='term')return semWin(tsem==null?snOf(today()):tsem);
+  var td=new Date(today()).getTime(),d=parseInt(range,10),end=td-roff*d*864e5;
+  return [end-d*864e5,end];
+}
+function rangeNav(){
+  if(range==='all')return '';
+  var w=rangeWin(),lab,prevOk=false,nextOk,ds=data.records.map(function(r){return r.date}).sort(),e0=ds.length?new Date(ds[0]).getTime():null;
+  if(range==='term'){var cs=tsem==null?snOf(today()):tsem;lab=semLabel(cs);nextOk=cs<snOf(today());prevOk=e0!=null&&cs>snOf(ds[0])}
+  else{var ea=new Date(w[0]),eb=new Date(w[1]);lab=fmtYMD(w[0])+'–'+(ea.getUTCFullYear()===eb.getUTCFullYear()?(eb.getUTCMonth()+1)+'.'+eb.getUTCDate():fmtYMD(w[1]));nextOk=roff>0;prevOk=e0!=null&&w[0]>e0}
+  return '<div class="rnav"><button type="button" data-rn="-1"'+(prevOk?'':' disabled')+' aria-label="更早">‹</button><span>'+lab+'</span><button type="button" data-rn="1"'+(nextOk?'':' disabled')+' aria-label="更近">›</button></div>';
+}
+function bucketize(list,mode){
+  var g={},ord=[];
+  list.forEach(function(r){var d=new Date(r.date),t=d.getTime(),k=mode==='m'?d.getUTCFullYear()*12+d.getUTCMonth():Math.floor((t-Date.UTC(2020,0,6))/(7*864e5));if(!g[k]){g[k]=[];ord.push(k)}g[k].push(r)});
+  return ord.map(function(k){
+    var rs=g[k],lab;
+    if(mode==='m'){var y=Math.floor(k/12),m=k%12;lab=y+'年'+(m+1)+'月 月平均'}
+    else{var a=Date.UTC(2020,0,6)+k*7*864e5,b=a+6*864e5,da=new Date(a),db=new Date(b);lab=da.getUTCFullYear()+' '+(da.getUTCMonth()+1)+'/'+da.getUTCDate()+'–'+(db.getUTCMonth()+1)+'/'+db.getUTCDate()+' 周平均'}
+    return {date:rs[Math.floor(rs.length/2)].date,__rs:rs,__lab:lab};
+  });
+}
 function viewRecords(noTod){
   var rs=sorted();
-  if(range!=='all'){
-    var lim=new Date(today()).getTime()-parseInt(range,10)*864e5;
-    rs=rs.filter(function(r){return new Date(r.date).getTime()>=lim});
-  }
+  var rw=rangeWin();
+  if(rw)rs=rs.filter(function(r){var t=new Date(r.date).getTime();return t>=rw[0]&&t<=rw[1]});
   if(tview==='body'&&srcf!=='all'){
     rs=rs.filter(function(r){return (r.src||'self')===srcf});
   }
@@ -1388,12 +1468,19 @@ function nestedIcon(name,x,y,size){
   return ic(name).replace('<svg viewBox','<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox');
 }
 function buildChart(host){
+  hospHs=sorted().filter(function(r){return r.h!=null});
   var panels=tview==='pub'?pubPanels():PANELS[tview],rs=viewRecords(tview==='body');
-  if(tview==='body')panels.forEach(function(p){if(p.nt)return;p.s.forEach(function(s){if(s.w)return;var g0=s.g;s.g=function(r){return (todf==='all'||r.tod===todf)?g0(r):null};s.w=1})});
+  if(tview==='body')panels.forEach(function(p){if(p.nt)return;p.s.forEach(function(s){if(s.w)return;if(s.hosp||s.ntod){s.w=1;return}var g0=s.g;s.g=function(r){return (todf==='all'||r.tod===todf)?g0(r):null};s.w=1})});
+  panels.forEach(function(p){p.s.forEach(function(s){if(!s.bg)s.bg=s.g;s.g=s.bg})});
   var dated=rs.filter(function(r){return panels.some(function(p){return p.s.some(function(s){return s.g(r)!=null})})});
   if(dated.length<2){host.innerHTML='<div class="empty">这段时间内至少需要 2 天的记录才能画趋势,试试上面选「全部」</div>';return}
+  var spanD=(new Date(dated[dated.length-1].date)-new Date(dated[0].date))/864e5,aggMode=tview==='body'&&spanD>180?(spanD>1100?'m':'w'):null;
+  if(aggMode){
+    dated=bucketize(dated,aggMode);
+    panels.forEach(function(p){p.s.forEach(function(s){var g0=s.bg;s.g=function(r){return r.__rs?aggMean(r.__rs,g0):g0(r)}})});
+  }
   function uq(s){var o=[],ex=[];dated.forEach(function(r){if(s.g(r)==null)return;var l=o[o.length-1];if(l&&l.date===r.date){ex.push(l);o[o.length-1]=r}else o.push(r)});return {o:o,ex:ex}}
-  var W=360,L=40,R=(tview==='eye'||tview==='pub'?30:16),TT=30,PH=84,GAP=30,BLK=TT+PH+GAP,H=panels.length*BLK-GAP+26;
+  var W=360,L=40,R=30,TT=30,PH=84,GAP=30,BLK=TT+PH+GAP,H=panels.length*BLK-GAP+26;
   var t0=new Date(dated[0].date).getTime(),t1=new Date(dated[dated.length-1].date).getTime();
   var X=function(t){return L+(t-t0)/Math.max(1,t1-t0)*(W-L-R)};
   var svg=se('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':panels.map(function(p){return p.t}).join('、')+'趋势图'});
@@ -1406,12 +1493,16 @@ function buildChart(host){
     g.appendChild(se('stop',{offset:'100%','stop-color':s.c,'stop-opacity':0.02}));
     defs.appendChild(g);
   })});
+  (function(){var g=se('linearGradient',{id:'slband',x1:0,y1:0,x2:0,y2:1});g.appendChild(se('stop',{offset:'0%','stop-color':'#b69cff','stop-opacity':.42}));g.appendChild(se('stop',{offset:'100%','stop-color':'#ffa6c9','stop-opacity':.42}));defs.appendChild(g)})();
   svg.appendChild(defs);
+  var slTop=null;
   var layout=panels.map(function(p,i){
     var vals=[];dated.forEach(function(r){p.s.forEach(function(s){var v=s.g(r);if(v!=null)vals.push(v)})});
     var top=i*BLK+TT;
     if(!vals.length)return {p:p,top:top,none:true};
     var ns=niceScale(Math.min.apply(null,vals),Math.max.apply(null,vals),3);
+    if(p.sl){var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),sp=mx-mn,stp=sp>8?3:sp>4?2:1,pd=Math.max(.8,sp*.2),lo=mn-pd,hi=mx+pd;
+      return {p:p,top:top,ns:{lo:lo,hi:hi,step:stp,dec:0},Y:function(v){return top+((v-lo)/(hi-lo))*PH}}}
     if(p.u==='期'){var mx5=Math.max(2,Math.ceil(Math.max.apply(null,vals)));ns={lo:0,hi:Math.min(5,mx5+1),step:1,dec:0}}
     return {p:p,top:top,ns:ns,Y:function(v){return top+(1-(v-ns.lo)/(ns.hi-ns.lo))*PH}};
   });
@@ -1421,19 +1512,37 @@ function buildChart(host){
     var tx=L+26;
     svg.appendChild(se('rect',{x:L-4,y:top-4,width:W-L-R+8,height:PH+8,rx:16,fill:p.s.length===1?p.s[0].c:'#b9a6ff','fill-opacity':0.07}));
     svg.insertAdjacentHTML('beforeend',nestedIcon(p.ic,L-4,top-27,22));
-    svg.appendChild(se('text',{x:tx,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c'},p.t+(p.u?' ('+p.u+')':'')));
+    var tte=se('text',{x:tx,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c'},p.t+(p.u?' ('+p.u+')':''));
+    if(p.sl){tte.appendChild(se('tspan',{fill:'#8a5be0','font-size':12,'font-weight':700},'  ⓘ'));slTop=top}
+    svg.appendChild(tte);
     if(ly.none){svg.appendChild(se('text',{x:L,y:top+PH/2,'font-size':12,fill:'#85799a'},'此区间没有数据'));return}
     var right=[];
-    p.s.forEach(function(s){
+    if(p.sl){
+      var sq=dated.filter(function(r){return sleepH(r)!=null});
+      var um=[];sq.forEach(function(r){var l=um[um.length-1];if(l&&l.date===r.date)um[um.length-1]=r;else um.push(r)});
+      if(um.length){var sl1=sleepH(um[um.length-1]),sf1=sleepH(um[0]);
+        var st=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},fmt(sl1,1));
+        if(um.length>1){var dd1=sl1-sf1;st.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  较起点 '+(dd1>0?'+':'')+dd1.toFixed(1)))}
+        svg.appendChild(st)}
+    }
+    else p.s.forEach(function(s){
       var pts=uq(s).o;
       if(!pts.length)return;
       var last=s.g(pts[pts.length-1]),first=s.g(pts[0]);
-      right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date});
+      right.push({n:s.n,last:last,diff:last-first,single:p.s.length===1,cnt:pts.length,ld:pts[pts.length-1].date,hosp:s.hosp});
     });
-    var tspans=right.map(function(x){
+    if(p.sl)right=[];
+    if(tview==='body'&&!p.sl&&right.length===1)right[0].single=true;
+    var bodyDual=tview==='body'&&!p.sl&&right.length===2;
+    var tspans=bodyDual?fmt(right[0].last,p.d):right.map(function(x){
       return (x.single?'':x.n.charAt(0)+' ')+(p.u==='D'?sgn(x.last,p.d):fmt(x.last,p.d));
     }).join('  ·  ');
     var tt=se('text',{x:W-R,y:top-9,'font-size':13,'font-weight':600,fill:'#4a3b5c','text-anchor':'end'},tspans);
+    if(bodyDual){
+      var rs0=right[0],rh=right[1];
+      if(rs0.cnt>1)tt.appendChild(se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  较起点 '+(rs0.diff>0?'+':'')+rs0.diff.toFixed(p.d)));
+      tt.appendChild(se('tspan',{'font-weight':700,fill:CV,'font-size':12},'  医 '+fmt(rh.last,p.d)));
+    }
     if(right.length===1&&right[0].cnt>1){
       var df=right[0].diff,sp=se('tspan',{'font-weight':400,fill:'#85799a','font-size':12},'  较起点 '+(df>0?'+':'')+df.toFixed(p.d));
       tt.appendChild(sp);
@@ -1442,13 +1551,13 @@ function buildChart(host){
       var rl=right[0],lv2=bmiLevel(rl.last,ageAtDate(rl.ld));
       if(lv2>0)tt.appendChild(se('tspan',{'font-weight':700,fill:lv2>1?'#e0452f':'#e8782f','font-size':12},lv2>1?'  高':'  略高'));
     }
-    svg.appendChild(tt);
+    if(!p.sl)svg.appendChild(tt);
     // grid + ticks
     var ns=ly.ns;
-    for(var v=ns.lo;v<=ns.hi+ns.step/2;v+=ns.step){
+    for(var v=(p.sl?Math.ceil(ns.lo/ns.step)*ns.step:ns.lo);v<=ns.hi+(p.sl?1e-9:ns.step/2);v+=ns.step){
       var y=ly.Y(v);
       svg.appendChild(se('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#e6cfb4','stroke-width':2,'stroke-dasharray':'0.1 6','stroke-linecap':'round'}));
-      svg.appendChild(se('text',{x:L-6,y:y+3.5,'font-size':10,fill:'#85799a','text-anchor':'end'},(p.u==='D'?sgn(v,ns.dec):v.toFixed(ns.dec))));
+      svg.appendChild(se('text',{x:L-6,y:y+3.5,'font-size':10,fill:'#85799a','text-anchor':'end'},(p.sl?hhmm(v):p.u==='D'?sgn(v,ns.dec):v.toFixed(ns.dec))));
     }
     if(p.t==='BMI'&&right.length){
       var ct=bmiCut(ageAtDate(right[0].ld));
@@ -1458,24 +1567,31 @@ function buildChart(host){
     }
     // series
     var ends=[];
+    if(p.sl){
+      var br=dated.filter(function(r){return bedV(r)!=null});var bu=[];br.forEach(function(r){var l=bu[bu.length-1];if(l&&l.date===r.date)bu[bu.length-1]=r;else bu.push(r)});
+      if(bu.length>1){
+        var XA=bu.map(function(r){return [X(new Date(r.date).getTime()),ly.Y(bedV(r))]}),XB=bu.map(function(r){return [X(new Date(r.date).getTime()),ly.Y(wakeV(r))]});
+        svg.appendChild(se('path',{d:smoothPath(XA)+' L'+XB[XB.length-1][0].toFixed(1)+' '+XB[XB.length-1][1].toFixed(1)+' '+smoothPath(XB.slice().reverse()).replace(/^M[^C L]* [^C L]*/,'').replace(/^/,'')+' Z',fill:'url(#slband)'}));
+      }
+    }
     p.s.forEach(function(s){
       var UQ=uq(s),pts=UQ.o.map(function(r){return {t:new Date(r.date).getTime(),v:s.g(r)}});
       if(!pts.length)return;
       var XY=pts.map(function(q){return [X(q.t),ly.Y(q.v)]});
       var d=smoothPath(XY);
-      if(p.s.length===1&&pts.length>1){
+      if((p.s.length===1||s.fill)&&pts.length>1){
         svg.appendChild(se('path',{d:d+' L'+XY[XY.length-1][0].toFixed(1)+' '+(top+PH)+' L'+XY[0][0].toFixed(1)+' '+(top+PH)+' Z',fill:'url(#gr'+s.c.slice(1)+')'}));
       }
-      svg.appendChild(se('path',{d:d,fill:'none',stroke:s.c,'stroke-width':3.4,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      svg.appendChild(se('path',{d:d,fill:'none',stroke:s.c,'stroke-width':s.hosp?2.6:3.4,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.hosp?'7 6':'none'}));
       UQ.ex.forEach(function(r){svg.appendChild(se('circle',{cx:X(new Date(r.date).getTime()).toFixed(1),cy:ly.Y(s.g(r)).toFixed(1),r:5.2,fill:'#fff',stroke:s.c,'stroke-width':2.4}))});
       var dense=pts.length>40;
       XY.forEach(function(q,k){
         var last=k===XY.length-1;
-        if(last){svg.appendChild(se('path',{d:starPath(q[0],q[1],9.5,4.4),fill:s.c,stroke:'#fff','stroke-width':2.4,'stroke-linejoin':'round'}));return}
+        if(last){svg.appendChild(se('path',{d:starPath(q[0],q[1],9.5,4.4),fill:s.hosp?'#fff':s.c,stroke:s.hosp?s.c:'#fff','stroke-width':s.hosp?2.4:2.4,'stroke-linejoin':'round'}));return}
         if(dense)return;
-        svg.appendChild(se('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:4.6,fill:s.c,stroke:'#fff','stroke-width':2.6}));
+        svg.appendChild(se('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:s.hosp?5:4.6,fill:s.hosp?'#fff':s.c,stroke:s.hosp?s.c:'#fff','stroke-width':s.hosp?2.8:2.6}));
       });
-      if(p.s.length>1&&/^[左右]/.test(s.n))ends.push({n:s.n.charAt(0),c:s.c,x:XY[XY.length-1][0],y:XY[XY.length-1][1]});
+      if(p.s.length>1&&(/^[左右]/.test(s.n)||p.sl))ends.push({n:s.n.charAt(0),c:s.c,x:XY[XY.length-1][0],y:XY[XY.length-1][1]});
     });
     ends.sort(function(a,b){return a.y-b.y});
     for(var ei=1;ei<ends.length;ei++){if(ends[ei].ly==null)ends[ei].ly=ends[ei].y;var pv=ends[ei-1].ly==null?ends[ei-1].y:ends[ei-1].ly;if(ends[ei].ly-pv<14)ends[ei].ly=pv+14}
@@ -1487,7 +1603,7 @@ function buildChart(host){
     var ay=ly.top+PH+16;
     for(var k=0;k<=3;k++){
       var tm=t0+(t1-t0)*k/3,dd=new Date(tm);
-      svg.appendChild(se('text',{x:X(tm),y:ay,'font-size':9,fill:'#b9afc9','text-anchor':k===0?'start':k===3?'end':'middle'},(dd.getMonth()+1)+'/'+dd.getDate()));
+      var longSp=(t1-t0)/864e5>200,wk=!longSp&&(dd.getDay()===0||dd.getDay()===6);svg.appendChild(se('text',{x:X(tm),y:ay,'font-size':9,fill:wk?'#ff5f98':'#b9afc9','font-weight':wk?800:400,'text-anchor':k===0?'start':k===3?'end':'middle'},longSp?String(dd.getFullYear()).slice(2)+'年'+(dd.getMonth()+1)+'月':(dd.getMonth()+1)+'/'+dd.getDate()));
     }
   });
   // hover layer
@@ -1507,7 +1623,18 @@ function buildChart(host){
   wrap.setAttribute('aria-label','可用左右方向键查看每天的数值');
   var tip=document.createElement('div');tip.className='tip';tip.style.display='none';
   svg.appendChild(se('rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'}));
+  var slNote=null;
+  if(slTop!=null&&dated.some(function(r){return sleepH(r)!=null})){
+    slNote=document.createElement('div');slNote.className='slnote';slNote.style.display='none';
+    slNote.textContent='睡眠时长 = 起床时间 减 关灯时间 再减 '+latMin()+' 分钟(关灯后入睡所需时间,可在设置里修改)。阴影是关灯到起床之间躺在床上的时间。';
+    var hit=se('rect',{x:L-4,y:slTop-30,width:150,height:26,fill:'transparent',style:'cursor:pointer'});
+    hit.addEventListener('pointerdown',function(ev){ev.stopPropagation()});
+    hit.addEventListener('pointermove',function(ev){ev.stopPropagation()});
+    hit.addEventListener('click',function(){slNote.style.display=slNote.style.display==='none'?'block':'none'});
+    svg.appendChild(hit);
+  }
   wrap.appendChild(svg);wrap.appendChild(tip);host.appendChild(wrap);
+  if(slNote)host.appendChild(slNote);
   var cur=-1;
   function show(i){
     cur=i;var r=dated[i],x=X(times[i]);
@@ -1518,17 +1645,28 @@ function buildChart(host){
       o.m.setAttribute('cx',x);o.m.setAttribute('cy',o.ly.Y(v));o.m.setAttribute('visibility','visible');
     });
     tip.innerHTML='';
-    var d=document.createElement('div');d.className='d';
-    d.textContent=r.date+(tview==='body'&&r.tod?' '+r.tod:'')+(tview==='body'&&r.src==='hospital'?' 医院':'');
-    tip.appendChild(d);
-    panels.forEach(function(p){p.s.forEach(function(s){
-      var v=s.g(r);if(v==null)return;
+    var wd=new Date(r.date).getDay(),wkd=wd===0||wd===6,hd=document.createElement('div');hd.className='th';
+    if(r.__rs){hd.innerHTML='<span class="dt">'+r.__lab+'</span>'}
+    else{
+      var dp=r.date.split('-');
+      hd.innerHTML='<span class="dt">'+dp[0]+'.'+(+dp[1])+'.'+(+dp[2])+'</span><span class="wd'+(wkd?' we':'')+'">周'+'日一二三四五六'.charAt(wd)+'</span>'+
+        (tview==='body'&&r.tod?'<em class="tg">'+r.tod+'</em>':'')+(tview==='body'&&r.src==='hospital'?'<em class="tg hs">医院</em>':'');
+    }
+    tip.appendChild(hd);
+    function trow(c,name,val,unit,tag){
       var row=document.createElement('div');row.className='r';
-      var k=document.createElement('i');k.className='k';k.style.background=s.c;
-      var b=document.createElement('b');b.textContent=(p.u==='D'?sgn(v,p.d):fmt(v,p.d))+(p.u&&p.u!=='D'?' '+p.u:p.u==='D'?' D':'');
-      var n=document.createElement('span');n.className='n';n.textContent=(p.s.length>1?s.n+' ':'')+p.t;
-      row.appendChild(k);row.appendChild(b);row.appendChild(n);tip.appendChild(row);
-    })});
+      row.innerHTML='<i class="k" style="background:'+c+';box-shadow:0 0 0 3px '+c+'33"></i><span class="n">'+name+(tag?'<em class="tg hs">'+tag+'</em>':'')+'</span><b>'+val+(unit?'<small>'+unit+'</small>':'')+'</b>';
+      tip.appendChild(row);
+    }
+    panels.forEach(function(p){
+      if(tview==='body'&&p.t==='BMI')return;
+      if(p.sl){var sh=sleepH(r);if(sh==null)return;var mm=Math.round(sh*60);trow('#c9a8ff','睡眠时长',Math.floor(mm/60)+'<small>小时</small> '+(mm%60)+'<small>分</small>','');return}
+      p.s.forEach(function(s){
+        var v=s.g(r);if(v==null)return;
+        var nm=tview==='body'?p.t:(p.s.length>1?s.n+' ':'')+p.t;
+        trow(s.c,nm,(p.u==='D'?sgn(v,p.d):fmt(v,p.d)),(p.u&&p.u!=='D'?p.u:p.u==='D'?'D':''),tview==='body'&&s.hosp?'医院':'');
+      });
+    });
     tip.style.display='block';
     var wr=wrap.getBoundingClientRect(),px=x/W*wr.width,tw=tip.offsetWidth;
     var left=px+12;if(left+tw>wr.width)left=px-tw-12;if(left<0)left=0;
@@ -1559,11 +1697,12 @@ function pill(name,opts,cur,cls){
   return '<div class="pillrow'+(cls?' '+cls:'')+'" data-f="'+name+'">'+opts.map(function(o){return '<button data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>';
 }
 function trendBody(){
-  var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b></div>';
+  var h='<div class="tr-t" id="trendTop">'+ic('star')+'<b>成长趋势</b>'+rangeNav()+'</div>';
   h+='<div class="filters">'+pill('view',[['body','身高体重'],['eye','眼睛视力'],['pub','青春发育']],tview)+'</div>';
-  h+='<div class="filters">'+pill('range',[['all','全部'],['90','近90天'],['30','近30天']],range,'q')+
-     (tview==='body'?pill('tod',[['all','全天'],['早晨','早晨'],['晚上','晚上']],todf,'q'):'')+'</div>';
-  if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>空心圈=医院</span>':'')+'</div>';
+  if(todf==='all')todf='晚上';
+  h+='<div class="filters">'+pill('range',[['30','近30天'],['180','近半年'],['365','近1年'],['term','按学期'],['all','全部']],range,'q')+
+     (tview==='body'?pill('tod',[['早晨','早晨'],['晚上','晚上']],todf,'q'):'')+'</div>';
+  if(tview==='body')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('srcf',[['all','全部'],['self','自己'],['hospital','医院']],srcf,'q2')+(srcf==='all'?'<span class="lg"><i></i>虚线空心圈=医院</span>':'')+'</div>';
   if(tview==='eye')h+='<div class="srcrow"><span class="lb">来源</span>'+pill('vsrc',[['all','全部'],['医院眼科','医院'],['眼镜店/视光中心','视光'],['学校筛查','学校']],vsf,'q2')+'</div>';
   h+='<div class="card" id="chartHost"></div>';
   h+='<details class="card" id="allRec"><summary>'+({body:'身高体重',eye:'视力',pub:'青春发育'})[tview]+'记录(共 '+data.records.filter(function(r){return itemGroup(r,tview)}).length+' 条)<span class="chev">点击展开</span></summary><div id="allBody"></div></details>';
@@ -1584,10 +1723,15 @@ function bindTrend(){
   Array.prototype.forEach.call(document.querySelectorAll('.pillrow[data-f]'),function(row){
     Array.prototype.forEach.call(row.children,function(b){b.onclick=function(){
       var f=row.dataset.f,v=b.dataset.v;
-      if(f==='view'){tview=v;range=v==='body'?'30':'all'}else if(f==='range')range=v;else if(f==='vsrc')vsf=v;else if(f==='srcf')srcf=v;else todf=v;
-      render();
+      if(f==='view'){tview=v;range=v==='body'?'30':'all'}else if(f==='range'){range=v;roff=0;tsem=null}else if(f==='vsrc')vsf=v;else if(f==='srcf')srcf=v;else todf=v;
+      var y0=window.pageYOffset;render();window.scrollTo(0,y0);
     }});
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.rnav [data-rn]'),function(b){b.onclick=function(){
+    var dlt=+b.dataset.rn,y0=window.pageYOffset;
+    if(range==='term'){tsem=(tsem==null?snOf(today()):tsem)+dlt}else roff-=dlt;
+    render();window.scrollTo(0,y0);
+  }});
 }
 
 /* ---------- export ---------- */
@@ -1597,7 +1741,7 @@ var COLS=[
   ['测量方式',function(r){return r.h!=null||r.w!=null?(r.src==='hospital'?'医院检查':'自己测量'):null}],
   ['身高(cm)',function(r){return r.h}],
   ['体重(kg)',function(r){return r.w}],
-  ['入睡时间',function(r){return r.sb}],
+  ['关灯时间',function(r){return r.sb}],
   ['起床时间',function(r){return r.sw}],
   ['睡眠时长(小时)',function(r){return sleepH(r)}],
   ['BMI',function(r){var b=bmi(r);return b==null?null:Math.round(b*100)/100}],
@@ -1938,20 +2082,23 @@ function setView(){
   '<label>孩子昵称</label><input id="s_name" value="'+esc(c.name)+'" placeholder="如 小明">'+
   '<label>出生日期</label><input id="s_birth" type="date" value="'+c.birth+'">'+
   '<label>性别</label><select id="s_sex"><option'+(c.sex==='男'?' selected':'')+'>男</option><option'+(c.sex==='女'?' selected':'')+'>女</option></select>'+
+  '<label>关灯后大约多久睡着(分钟)</label><input id="s_lat" type="number" inputmode="numeric" min="0" max="60" step="5" value="'+latMin()+'"><div class="hint">睡眠时长 = 起床时间 减 关灯时间 再减这个时间,改动后所有历史睡眠时长一起重新计算。</div>'+
   '<button id="s_save">保存信息</button></div>'+
   famCard()+
-  '<div class="card"><b>导出表格</b><div class="hint">把全部记录导出成 Excel 文件,可以发给医生或自己存档。</div>'+exportButtons('xmsg2')+'</div>'+
-  '<div class="card"><b>完整备份(含检查报告)</b><div class="hint">把全部记录和上传的报告打包成一个文件,存到「文件」App 或发给自己。换手机、清理浏览器数据前请先备份。</div>'+
+  '<details class="card scgrp" id="bkGrp"><summary>数据备份<small class="bkn3">3 种方式</small><span class="chev">点击展开</span></summary>'+
+  '<div class="bksec"><b>📊 导出表格</b><div class="hint">把全部记录导出成 Excel 文件,可以发给医生或自己存档。</div>'+exportButtons('xmsg2')+'</div>'+
+  '<div class="bksec"><b>📦 完整备份(含检查报告)</b><div class="hint">把全部记录和上传的报告打包成一个文件,存到「文件」App 或发给自己。换手机、清理浏览器数据前请先备份。</div>'+
   '<div class="row"><button id="s_zip" class="ghost">导出完整备份</button><button id="s_zipin" class="ghost">导入备份</button></div><input id="s_zipf" type="file" accept=".zip,application/zip" style="display:none"><div id="s_zmsg" class="hint"></div></div>'+
-  '<div class="card"><b>数据备份(仅文字记录)</b><div class="hint">数据只存在这台手机的浏览器里。换手机或清理浏览器数据前,请先复制备份文本保存到备忘录。</div>'+
+  '<div class="bksec"><b>📝 文字备份(仅文字记录)</b><div class="hint">数据只存在这台手机的浏览器里。换手机或清理浏览器数据前,请先复制备份文本保存到备忘录。</div>'+
   '<textarea id="s_io" placeholder="备份文本会显示在这里;恢复时把备份粘贴到这里"></textarea>'+
   '<div class="row"><button id="s_exp" class="ghost">生成备份</button><button id="s_imp" class="ghost">从文本恢复</button></div>'+
-  '<div id="s_msg" class="hint"></div></div>';
+  '<div id="s_msg" class="hint"></div></div></details>';
 }
 function bindSet(){
   bindFam();
+  var bg=$('bkGrp');if(bg)bg.addEventListener('toggle',function(){var c=bg.querySelector('.chev');if(c)c.textContent=bg.open?'点击收起':'点击展开'});
   $('s_save').onclick=function(){
-    data.child=Object.assign({},data.child,{name:$('s_name').value.trim(),birth:$('s_birth').value,sex:$('s_sex').value});
+    data.child=Object.assign({},data.child,{name:$('s_name').value.trim(),birth:$('s_birth').value,sex:$('s_sex').value,lat:(function(){var v=parseInt($('s_lat').value,10);return isNaN(v)?15:Math.max(0,Math.min(60,v))})()});
     save();$('s_save').textContent='已保存 ✓';setTimeout(function(){tab='home';render()},500);
   };
   $('s_zip').onclick=function(){doBackup($('s_zmsg'))};
