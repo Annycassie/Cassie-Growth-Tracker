@@ -8,7 +8,7 @@ export function mergeDocs(a, b) {
   const tomb = {};
   [a.tomb, b.tomb].forEach(t => Object.keys(t || {}).forEach(id => { tomb[id] = Math.max(tomb[id] || 0, t[id]); }));
   const out = { tomb };
-  ['records', 'contests', 'scores'].forEach(coll => {
+  ['records', 'contests', 'scores', 'illness', 'meds'].forEach(coll => {
     const m = {};
     [a[coll], b[coll]].forEach(list => (list || []).forEach(it => {
       if (!it || !it.id) return;
