@@ -8,7 +8,7 @@ export function mergeDocs(a, b) {
   const tomb = {};
   [a.tomb, b.tomb].forEach(t => Object.keys(t || {}).forEach(id => { tomb[id] = Math.max(tomb[id] || 0, t[id]); }));
   const out = { tomb };
-  ['records', 'contests'].forEach(coll => {
+  ['records', 'contests', 'scores'].forEach(coll => {
     const m = {};
     [a[coll], b[coll]].forEach(list => (list || []).forEach(it => {
       if (!it || !it.id) return;
@@ -20,7 +20,8 @@ export function mergeDocs(a, b) {
   // 同一天出现两条记录(两台设备分别新增)时合并成一条
   const byDate = {};
   const keep = [];
-  out.records.forEach(r => { (byDate[r.date] = byDate[r.date] || []).push(r); });
+  // 同一天允许有多条:自己测/医院测、早晨/晚上各一条;只有日期、来源、早晚都相同才算重复
+  out.records.forEach(r => { const g = r.date + '|' + (r.src || 'self') + '|' + (r.tod || ''); (byDate[g] = byDate[g] || []).push(r); });
   Object.keys(byDate).forEach(d => {
     const L = byDate[d].sort((x, y) => (y.u || 0) - (x.u || 0));
     if (L.length === 1) { keep.push(L[0]); return; }
